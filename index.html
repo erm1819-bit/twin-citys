@@ -87,7 +87,8 @@
         "https://www.facebook.com/twincitys.co",
         "https://www.youtube.com/@twincitysmiami",
         "https://maps.google.com/?cid=1861668075067573854",
-        "https://clutch.co/profile/twin-citys"
+        "https://clutch.co/profile/twin-citys",
+        "https://www.crunchbase.com/organization/twin-citys"
       ],
       "alternateName": [
         "Twin Citys Miami",
@@ -196,7 +197,23 @@
             }
           }
         ]
-      }
+      },
+      "legalName": "Twin Citys LLC",
+      "foundingDate": "2026",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Eric Martinez",
+          "jobTitle": "Co-founder",
+          "email": "eric@twincitys.net"
+        },
+        {
+          "@type": "Person",
+          "name": "Kevin Butchers",
+          "jobTitle": "Co-founder",
+          "email": "k.butchers@twincitys.net"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -699,6 +716,18 @@ html.has-case { overflow: hidden; }
 .start__body .start__link:hover::after { width: auto; transform: translateX(4px); }
 .start__body .start__also { margin-top: 2px; max-width: none; color: var(--stone); font-family: var(--font-display); font-size: 10px; font-weight: 500; letter-spacing: .22em; line-height: 1.8; text-transform: uppercase; }
 
+.facts { background: var(--black); }
+.facts .split { align-items: start; }
+.facts .label { color: var(--stone); padding-top: 6px; }
+.facts__list { margin: 0; display: grid; gap: 0; }
+.facts__row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 24px; padding: 14px 0; border-top: 1px solid var(--stone-dim); }
+.facts__row:last-child { border-bottom: 1px solid var(--stone-dim); }
+.facts__row dt { margin: 0; color: var(--stone); font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: .2em; line-height: 1.9; text-transform: uppercase; }
+.facts__row dd { margin: 0; color: var(--ivory); font-size: 16px; line-height: 1.55; }
+.facts__row dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--stone); }
+.facts__more { display: inline-block; margin-top: 22px; }
+@media (max-width: 640px) { .facts__row { grid-template-columns: minmax(0, 1fr); } }
+
 .plate {
   position: relative; overflow: hidden; background: var(--charcoal); color: var(--ivory);
   padding: 56px var(--gutter) 28px; min-height: 62svh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
@@ -1085,6 +1114,16 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
   requestAnimationFrame(frame);
 })();
 </script>
+
+    <section class="facts band" id="facts" aria-labelledby="facts-h">
+      <div class="split">
+        <h2 class="label to-spine" id="facts-h">The facts</h2>
+        <div>
+          <dl class="facts__list" aria-label="Twin Citys facts"><div class="facts__row"><dt>Who we are</dt><dd>A brother-run marketing agency and web design studio in Miami, founded in 2026 by Eric Martinez and Kevin Butchers.</dd></div><div class="facts__row"><dt>Who you work with</dt><dd>The two founders, directly. We do the work ourselves, in-house. No account managers, no outsourcing.</dd></div><div class="facts__row"><dt>What we do</dt><dd>Websites, SEO and Google Business Profile, Google and Facebook ads, social media, photo and video, and lead follow-up.</dd></div><div class="facts__row"><dt>Who it's for</dt><dd>Anyone who wants to grow: local businesses of every kind, and people starting their first one.</dd></div><div class="facts__row"><dt>Languages</dt><dd>English and Spanish.</dd></div><div class="facts__row"><dt>Reviews</dt><dd>5.0 on Google from 16 reviews. <a href="https://www.google.com/maps?cid=1861668075067573854" target="_blank" rel="noopener">Read them</a></dd></div><div class="facts__row"><dt>Try us first</dt><dd>A free demo of your new homepage before you pay anything. If you don't go ahead, it's yours to keep.</dd></div><div class="facts__row"><dt>Price</dt><dd>Quoted after a short call, because every project is custom. Ad spend is paid to Google or Meta directly.</dd></div><div class="facts__row"><dt>Timeline</dt><dd>Most websites go live in two to four weeks.</dd></div><div class="facts__row"><dt>Where</dt><dd>All of Miami-Dade, by appointment. We come to you.</dd></div><div class="facts__row"><dt>Contact</dt><dd><a href="tel:+13059866414">(305) 986-6414</a> · <a href="mailto:eric@twincitys.net">eric@twincitys.net</a> · every day, 9 AM to 9 PM</dd></div></dl>
+          <a class="start__link facts__more" href="/facts/">All the facts</a>
+        </div>
+      </div>
+    </section>
 
     <section class="start band" id="start">
       <div class="split">
