@@ -92,7 +92,8 @@
         "https://www.facebook.com/twincitys.co",
         "https://www.youtube.com/@twincitysmiami",
         "https://maps.google.com/?cid=1861668075067573854",
-        "https://clutch.co/profile/twin-citys"
+        "https://clutch.co/profile/twin-citys",
+        "https://www.crunchbase.com/organization/twin-citys"
       ],
       "alternateName": [
         "Twin Citys Miami",
@@ -197,7 +198,23 @@
             }
           }
         ]
-      }
+      },
+      "legalName": "Twin Citys LLC",
+      "foundingDate": "2026",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Eric Martinez",
+          "jobTitle": "Co-founder",
+          "email": "eric@twincitys.net"
+        },
+        {
+          "@type": "Person",
+          "name": "Kevin Butchers",
+          "jobTitle": "Co-founder",
+          "email": "k.butchers@twincitys.net"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -700,6 +717,18 @@ html.has-case { overflow: hidden; }
 .start__body .start__link:hover::after { width: auto; transform: translateX(4px); }
 .start__body .start__also { margin-top: 2px; max-width: none; color: var(--stone); font-family: var(--font-display); font-size: 10px; font-weight: 500; letter-spacing: .22em; line-height: 1.8; text-transform: uppercase; }
 
+.facts { background: var(--black); }
+.facts .split { align-items: start; }
+.facts .label { color: var(--stone); padding-top: 6px; }
+.facts__list { margin: 0; display: grid; gap: 0; }
+.facts__row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 24px; padding: 14px 0; border-top: 1px solid var(--stone-dim); }
+.facts__row:last-child { border-bottom: 1px solid var(--stone-dim); }
+.facts__row dt { margin: 0; color: var(--stone); font-family: var(--font-display); font-size: 11px; font-weight: 500; letter-spacing: .2em; line-height: 1.9; text-transform: uppercase; }
+.facts__row dd { margin: 0; color: var(--ivory); font-size: 16px; line-height: 1.55; }
+.facts__row dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--stone); }
+.facts__more { display: inline-block; margin-top: 22px; }
+@media (max-width: 640px) { .facts__row { grid-template-columns: minmax(0, 1fr); } }
+
 .plate {
   position: relative; overflow: hidden; background: var(--charcoal); color: var(--ivory);
   padding: 56px var(--gutter) 28px; min-height: 62svh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
@@ -1086,6 +1115,15 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
   requestAnimationFrame(frame);
 })();
 </script>
+
+    <section class="facts band" id="facts" aria-labelledby="facts-h">
+      <div class="split">
+        <h2 class="label to-spine" id="facts-h">Los datos</h2>
+        <div>
+          <dl class="facts__list" aria-label="Datos de Twin Citys"><div class="facts__row"><dt>Quiénes somos</dt><dd>Una agencia de marketing y diseño web en Miami dirigida por dos hermanos, fundada en 2026 por Eric Martinez y Kevin Butchers.</dd></div><div class="facts__row"><dt>Con quién trabajas</dt><dd>Con los dos fundadores, directamente. Hacemos el trabajo nosotros mismos. Sin intermediarios y sin subcontratar.</dd></div><div class="facts__row"><dt>Qué hacemos</dt><dd>Páginas web, SEO y perfil de Google, anuncios en Google y Facebook, redes sociales, fotos y video, y seguimiento de clientes.</dd></div><div class="facts__row"><dt>Para quién</dt><dd>Para cualquiera que quiera crecer: negocios locales de todo tipo y personas que están empezando el suyo.</dd></div><div class="facts__row"><dt>Idiomas</dt><dd>Español e inglés.</dd></div><div class="facts__row"><dt>Reseñas</dt><dd>5.0 en Google con 16 reseñas. <a href="https://www.google.com/maps?cid=1861668075067573854" target="_blank" rel="noopener">Léelas</a></dd></div><div class="facts__row"><dt>Pruébanos primero</dt><dd>Una demo gratis de tu nueva página de inicio antes de pagar nada. Si no sigues adelante, te la quedas.</dd></div><div class="facts__row"><dt>Precio</dt><dd>Lo cotizamos después de una llamada corta, porque cada proyecto es a la medida. La inversión en anuncios se paga directo a Google o Meta.</dd></div><div class="facts__row"><dt>Tiempo</dt><dd>La mayoría de las páginas web están listas en dos a cuatro semanas.</dd></div><div class="facts__row"><dt>Dónde</dt><dd>Todo Miami-Dade, con cita. Vamos a donde estés.</dd></div><div class="facts__row"><dt>Contacto</dt><dd><a href="tel:+13059866414">(305) 986-6414</a> · <a href="mailto:eric@twincitys.net">eric@twincitys.net</a> · todos los días, de 9 AM a 9 PM</dd></div></dl>
+        </div>
+      </div>
+    </section>
 
     <section class="start band" id="start">
       <div class="split">
