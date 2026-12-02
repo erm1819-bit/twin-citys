@@ -26,14 +26,14 @@ header p.sub { margin: 16px 0 0; max-width: 44ch; color: #6b655a; }
 <p class="hint" id="hint">Scroll fast</p>
 
 <div class="wrap">
-  <header><p class="tagline">Photos from our client work</p><h1>Scroll it like you mean it.</h1><p class="sub">Every card bends with your scroll and settles when you stop. It makes a plain photo grid feel alive without getting in the way.</p></header>
+  <header><p class="tagline">Sunny Side Tours · made-up company</p><h1>Fourteen stops. One long weekend.</h1><p class="sub">Scroll fast. Every card bends with your scroll and settles when you stop.</p></header>
   <div class="grid" id="grid"></div>
-  <p class="end">The food photos are from Lucerne Bakery and the lights are Maison Exterior Co., both clients of ours.</p>
+  <p class="end">Sunny Side Tours and these photos are made up for this demo.</p>
 </div>
 
 <script>
 (function () {
-  var items = [['01', 'Pan con bistec', 'Lucerne Bakery'], ['12', 'Roofline lights', 'Maison Exterior Co.'], ['02', 'Café con leche', 'Lucerne Bakery'], ['16', 'Brickell at dusk', 'Miami'], ['05', 'Croqueta preparada', 'Lucerne Bakery'], ['13', 'Front entry', 'Maison Exterior Co.'], ['06', 'Medianoche', 'Lucerne Bakery'], ['18', 'The drive in', 'Miami'], ['10', 'Party trays', 'Lucerne Bakery'], ['14', 'Garage and palms', 'Maison Exterior Co.'], ['09', 'Tostada', 'Lucerne Bakery'], ['04', 'The counter', 'Lucerne Bakery'], ['15', 'Side windows', 'Maison Exterior Co.'], ['11', 'Pastelito de guayaba', 'Lucerne Bakery']];
+  var items = [['01', 'Ocean Drive mornings', 'South Beach'], ['04', 'The skyline at blue hour', 'Downtown'], ['03', 'Lifeguard tower', 'Mid-Beach'], ['08', 'Cafecito stop', 'Little Havana'], ['02', 'Umbrella rows', 'South Beach'], ['06', 'The convertible', 'Calle Ocho'], ['10', 'The long bridge', 'Florida Keys'], ['11', 'Mural walk', 'Arts district'], ['13', 'Rooftop pool', 'Brickell'], ['14', 'Fruit stand', 'Homestead'], ['07', 'Sunset sail', 'Coconut Grove'], ['15', 'Sawgrass sunset', 'Everglades'], ['16', 'Villa gardens', 'Coconut Grove'], ['17', 'Sandbar run', 'Biscayne Bay']];
   var grid = document.getElementById('grid'), cards = [];
   items.forEach(function (it, i) {
     var f = document.createElement('figure'); f.className = 'card';

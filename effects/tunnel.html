@@ -26,7 +26,7 @@
 
 <div class="track" id="track">
   <div class="stage" id="stage">
-    <div class="copy"><p class="tagline">Photos from our client work</p><h1>Every shot we've taken.</h1></div>
+    <div class="copy"><p class="tagline">Sunny Side Tours · made-up company</p><h1>Every trip you ever took.</h1></div>
     <p class="num"><b id="num">0</b><span>photos flown past</span></p>
     <div class="list" id="list"></div>
   </div>
@@ -34,7 +34,7 @@
 
 <script type="module">
 const stage = document.getElementById('stage'), track = document.getElementById('track'), numEl = document.getElementById('num');
-const files = Array.from({ length: 19 }, (_, i) => 'media/p' + String(i + 1).padStart(2, '0') + '.webp');
+const files = Array.from({ length: 17 }, (_, i) => 'media/p' + String(i + 1).padStart(2, '0') + '.webp');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   files.forEach(f => { const im = new Image(); im.src = f; im.alt = ''; document.getElementById('list').appendChild(im); });
 } else {

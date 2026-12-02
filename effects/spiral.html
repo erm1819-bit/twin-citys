@@ -9,11 +9,11 @@
 <script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
 <style>
 html, body { height: 100%; overflow: hidden; }
-.stage { position: fixed; inset: 0; background: #e9efe2; color: #16210f; overflow: hidden; touch-action: none; cursor: grab; perspective: 2200px; user-select: none; -webkit-user-select: none; }
+.stage { position: fixed; inset: 0; background: #fbeee0; color: #23120c; overflow: hidden; touch-action: none; cursor: grab; perspective: 2200px; user-select: none; -webkit-user-select: none; }
 .stage.drag { cursor: grabbing; }
 .scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-9deg) rotateZ(-7deg); }
 .title { position: absolute; left: 0; top: 0; margin: 0; width: 90vw; translate: -50% -50%; text-align: center; font-size: clamp(64px, 15vw, 240px); font-weight: 800; letter-spacing: -.05em; line-height: .82; pointer-events: none; }
-.card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); border-radius: 6px; overflow: hidden; background: #cfd8c4; box-shadow: 0 10px 30px rgba(22,33,15,.18); will-change: transform; }
+.card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); border-radius: 6px; overflow: hidden; background: #ead6c2; box-shadow: 0 10px 30px rgba(35,18,12,.2); will-change: transform; }
 .card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .who { position: absolute; left: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
 .list { display: none; }
@@ -25,8 +25,8 @@ html, body { height: 100%; overflow: hidden; }
 <p class="hint" id="hint">Drag to spin</p>
 
 <div class="stage" id="stage">
-  <div class="scene" id="scene"><h1 class="title">Fresh<br>daily</h1></div>
-  <p class="tagline who">Photos from our client work</p>
+  <div class="scene" id="scene"><h1 class="title">Wish you<br>were here</h1></div>
+  <p class="tagline who">Sunny Side Tours · made-up company</p>
   <div class="list" id="list"></div>
 </div>
 
@@ -36,7 +36,7 @@ html, body { height: 100%; overflow: hidden; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var N = 30, STEP = 36, cards = [], angle = 0, vel = 0.25, dragging = false, lastX = 0, idle = 0, R, CW, CH, PITCH;
   for (var i = 0; i < N; i++) {
-    var n = ('0' + (i % 19 + 1)).slice(-2);
+    var n = ('0' + (i % 17 + 1)).slice(-2);
     if (reduce) { var im = new Image(); im.src = 'media/p' + n + '.webp'; im.alt = ''; document.getElementById('list').appendChild(im); continue; }
     var d = document.createElement('div'); d.className = 'card'; d.innerHTML = '<img src="media/p' + n + '.webp" alt="" draggable="false">'; scene.appendChild(d); cards.push(d);
   }
