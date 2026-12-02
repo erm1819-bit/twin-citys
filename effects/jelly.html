@@ -37,7 +37,7 @@ header p.sub { margin: 16px 0 0; max-width: 44ch; color: #6b655a; }
   var grid = document.getElementById('grid'), cards = [];
   items.forEach(function (it, i) {
     var f = document.createElement('figure'); f.className = 'card';
-    f.innerHTML = '<img src="media/p' + it[0] + '.webp" alt="' + it[1] + '" width="640" height="480"' + (i > 3 ? ' loading="lazy"' : '') + '><figcaption>' + it[1] + '<span>' + it[2] + '</span></figcaption>';
+    f.innerHTML = '<img src="media/p' + it[0] + '.webp" alt="' + it[1] + '" width="1168" height="876"' + (i > 3 ? ' loading="lazy"' : '') + '><figcaption>' + it[1] + '<span>' + it[2] + '</span></figcaption>';
     grid.appendChild(f); cards.push(f);
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
