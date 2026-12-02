@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Twin Citys Effects Gallery</title>
-<meta name="description" content="Nine website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone.">
+<meta name="description" content="Ten website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone.">
 <link rel="canonical" href="https://twincitys.net/effects/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Website effects you can try · Twin Citys">
-<meta property="og:description" content="Scroll, drag, tap and throw. Nine effects we build for Miami businesses.">
+<meta property="og:description" content="Scroll, drag, tap and throw. Ten effects we build for Miami businesses.">
 <meta property="og:url" content="https://twincitys.net/effects/">
 <meta property="og:image" content="https://twincitys.net/og.jpg">
 <meta name="theme-color" content="#0b0b0b">
@@ -52,6 +52,7 @@ video, img { display: block; max-width: 100%; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .tile { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--ink); text-decoration: none; color: #fff; isolation: isolate; }
 .tile.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.tile.wide { grid-column: span 2; aspect-ratio: auto; }
 .tile video, .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
 .tile:hover video, .tile:focus-visible video { scale: 1.04; }
 .tile:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
@@ -64,7 +65,7 @@ video, img { display: block; max-width: 100%; }
 .cap span span { margin-top: 3px; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.3; }
 .cap i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #0b0b0b; font-style: normal; font-size: 16px; translate: 0 6px; opacity: 0; transition: opacity .3s, translate .3s var(--ease); }
 .tile:hover .cap i, .tile:focus-visible .cap i { opacity: 1; translate: 0 0; }
-@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile.big { grid-row: auto; aspect-ratio: 16 / 10; } }
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile.big { grid-row: auto; aspect-ratio: 16 / 10; } .tile.wide { aspect-ratio: 2 / 1; } .tile.wide-d { grid-column: auto; aspect-ratio: 16 / 10; } }
 @media (max-width: 560px) { .cap span span { display: none; } .big .cap span span { display: block; } .cap b { font-size: 14px; } .how { left: 8px; top: 8px; padding: 5px 9px; font-size: 9px; } .cap { left: 10px; right: 10px; bottom: 9px; } .cap i { display: none; } }
 
 .close { padding-block: clamp(72px, 10vw, 130px); text-align: center; }
@@ -88,20 +89,21 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ivory); }
 
 <main>
   <section class="intro wrap">
-    <div><p class="label">Effects gallery</p><h1>Nine things your website could do.</h1></div>
+    <div><p class="label">Effects gallery</p><h1>Ten things your website could do.</h1></div>
     <p class="lede">Tap any one to try it yourself. Every site we build gets one moment like these. Everything else stays fast and simple, so your phone number and booking button are always one tap away.</p>
   </section>
 
   <div class="wrap">
     <div class="grid" id="grid">
       <a class="tile big" href="spin.html"><video muted loop playsinline preload="metadata" poster="media/prev-spin.jpg" src="media/prev-spin.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Flavor spin</b><span>One scroll spins the can, swaps the label and changes the whole page color. For drinks, sauces and anything in a package.</span></span><i aria-hidden="true">→</i></span></a>
+      <a class="tile" href="burger.html"><video muted loop playsinline preload="metadata" poster="media/prev-burger.jpg" src="media/prev-burger.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Burger breakdown</b><span>The burger lifts apart to show every ingredient.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="split.html"><video muted loop playsinline preload="metadata" poster="media/prev-split.jpg" src="media/prev-split.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Comes apart</b><span>The product opens up to show what's inside.</span></span><i aria-hidden="true">→</i></span></a>
-      <a class="tile" href="portal.html"><video muted loop playsinline preload="metadata" poster="media/prev-portal.jpg" src="media/prev-portal.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Letter portal</b><span>Fly through one word into your best photo.</span></span><i aria-hidden="true">→</i></span></a>
+      <a class="tile wide" href="portal.html"><video muted loop playsinline preload="metadata" poster="media/prev-portal.jpg" src="media/prev-portal.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Letter portal</b><span>Fly through one word into your best photo.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="gravity.html"><video muted loop playsinline preload="metadata" poster="media/prev-gravity.jpg" src="media/prev-gravity.mp4" aria-hidden="true"></video><span class="how">Tap and throw</span><span class="cap"><span><b>Gravity page</b><span>One tap and the whole page falls down.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="particles.html"><video muted loop playsinline preload="metadata" poster="media/prev-particles.jpg" src="media/prev-particles.mp4" aria-hidden="true"></video><span class="how">Move</span><span class="cap"><span><b>Particle scatter</b><span>Your logo in 22,000 dots you can blow through.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="blueprint.html"><video muted loop playsinline preload="metadata" poster="media/prev-blueprint.jpg" src="media/prev-blueprint.mp4" aria-hidden="true"></video><span class="how">Move</span><span class="cap"><span><b>Blueprint wipe</b><span>Wipe the drawing away to see the finished job.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="spiral.html"><video muted loop playsinline preload="metadata" poster="media/prev-spiral.jpg" src="media/prev-spiral.mp4" aria-hidden="true"></video><span class="how">Drag</span><span class="cap"><span><b>Spiral gallery</b><span>Your photos wrap into a ribbon you can spin.</span></span><i aria-hidden="true">→</i></span></a>
-      <a class="tile" href="tunnel.html"><video muted loop playsinline preload="metadata" poster="media/prev-tunnel.jpg" src="media/prev-tunnel.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Photo tunnel</b><span>Fly through your photos to warp speed.</span></span><i aria-hidden="true">→</i></span></a>
+      <a class="tile wide wide-d" href="tunnel.html"><video muted loop playsinline preload="metadata" poster="media/prev-tunnel.jpg" src="media/prev-tunnel.mp4" aria-hidden="true"></video><span class="how">Scroll</span><span class="cap"><span><b>Photo tunnel</b><span>Fly through your photos to warp speed.</span></span><i aria-hidden="true">→</i></span></a>
       <a class="tile" href="jelly.html"><video muted loop playsinline preload="metadata" poster="media/prev-jelly.jpg" src="media/prev-jelly.mp4" aria-hidden="true"></video><span class="how">Scroll fast</span><span class="cap"><span><b>Jelly scroll</b><span>Photo cards that bend when you scroll.</span></span><i aria-hidden="true">→</i></span></a>
     </div>
   </div>
