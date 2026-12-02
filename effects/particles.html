@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Particle scatter · Twin Citys effects</title>
+<meta name="description" content="A logo made of thousands of dots. Your cursor or finger blows right through it.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; overflow: hidden; }
+.stage { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 40%, #1a1815 0%, #0b0b0b 70%); touch-action: none; cursor: crosshair; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.copy { position: absolute; left: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.copy h1 { margin: 10px 0 0; max-width: 11ch; font-size: clamp(34px, 5vw, 72px); font-weight: 500; letter-spacing: -.035em; line-height: .98; }
+.copy .tagline { color: var(--stone); }
+.count { position: absolute; right: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: 20ch; text-align: right; color: var(--stone); font-size: 13px; pointer-events: none; }
+@media (max-width: 640px) { .count { display: none; } .copy { bottom: calc(11vh + env(safe-area-inset-bottom, 0px)); } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-particles">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Move through the logo</p>
+
+<div class="stage" id="stage">
+  <canvas id="c" aria-label="The Twin Citys mark drawn with thousands of dots that scatter around the pointer"></canvas>
+  <div class="copy"><p class="tagline">Twin Citys</p><h1>Go ahead. Touch it.</h1></div>
+  <p class="count"><span id="n">0</span> dots make this logo. Your cursor blows right through it.</p>
+</div>
+
+<script>
+(function () {
+  var cv = document.getElementById('c'), g = cv.getContext('2d'), stage = document.getElementById('stage');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, N, hx, hy, x, y, vx, vy, tone, sz;
+  var polys = [[[0,0],[70,96],[280,97],[280,632],[407,742],[407,1]], [[892,0],[463,1],[463,756],[802,581],[582,580],[582,97],[813,96]]];
+  var ptr = { x: -9999, y: -9999, px: 0, py: 0, on: false, last: -9999 };
+
+  function build() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    // draw the mark once, off screen, and keep the pixels that landed inside it
+    var s = Math.min(W * 0.62 / 892, H * 0.5 / 756), ox = (W - 892 * s) / 2, oy = H * 0.44 - 378 * s;
+    var off = document.createElement('canvas'); off.width = W; off.height = H; var o = off.getContext('2d');
+    o.fillStyle = '#fff'; polys.forEach(function (p) { o.beginPath(); p.forEach(function (q, i) { o[i ? 'lineTo' : 'moveTo'](ox + q[0] * s, oy + q[1] * s); }); o.closePath(); o.fill(); });
+    var data = o.getImageData(0, 0, W, H).data;
+    N = W < 640 ? 9000 : 22000;
+    hx = new Float32Array(N); hy = new Float32Array(N); x = new Float32Array(N); y = new Float32Array(N); vx = new Float32Array(N); vy = new Float32Array(N); tone = new Float32Array(N); sz = new Float32Array(N);
+    var i = 0, guard = 0;
+    while (i < N && guard++ < N * 60) {
+      var px = ox + Math.random() * 892 * s, py = oy + Math.random() * 756 * s;
+      if (data[((py | 0) * W + (px | 0)) * 4 + 3] > 128) {
+        hx[i] = px; hy[i] = py; x[i] = px + (Math.random() - 0.5) * W; y[i] = py + (Math.random() - 0.5) * H;
+        // lighter toward the upper left, like light falling on carved stone
+        tone[i] = 0.35 + 0.65 * Math.min(1, Math.max(0, 1 - ((px - ox) / (892 * s) * 0.55 + (py - oy) / (756 * s) * 0.45))) * (0.7 + Math.random() * 0.3);
+        sz[i] = Math.random() < 0.08 ? 2 : 1.2; i++;
+      }
+    }
+    N = i; document.getElementById('n').textContent = N.toLocaleString('en-US');
+    if (reduce) { for (var k = 0; k < N; k++) { x[k] = hx[k]; y[k] = hy[k]; } }
+  }
+
+  function move(e) { ptr.px = ptr.x; ptr.py = ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; ptr.last = performance.now(); document.getElementById('hint').classList.add('gone'); }
+  stage.addEventListener('pointermove', move); stage.addEventListener('pointerdown', move);
+  stage.addEventListener('pointerleave', function () { ptr.on = false; });
+  addEventListener('resize', build); build();
+
+  function frame(t) {
+    // when nobody is touching it, a ghost pointer sweeps through so the page is never still
+    var mx = ptr.x, my = ptr.y, mvx = ptr.x - ptr.px, mvy = ptr.y - ptr.py; ptr.px = ptr.x; ptr.py = ptr.y;
+    if (!reduce && t - ptr.last > 2200) {
+      var a = t / 1500; mx = W / 2 + Math.sin(a) * W * 0.26; my = H * 0.44 + Math.sin(a * 1.7) * H * 0.2;
+      mvx = Math.cos(a) * 9; mvy = Math.cos(a * 1.7) * 9;
+    } else if (!ptr.on) { mx = -9999; }
+    var R = Math.max(90, Math.min(W, H) * 0.17), R2 = R * R;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    for (var i = 0; i < N; i++) {
+      var dx = x[i] - mx, dy = y[i] - my, d2 = dx * dx + dy * dy;
+      if (d2 < R2) {
+        var d = Math.sqrt(d2) || 1, f = (1 - d / R); f = f * f * 2.6;
+        // push away, plus a sideways curl and a share of the pointer's own speed, so it flows like sand
+        vx[i] += dx / d * f - dy / d * f * 0.7 + mvx * f * 0.12; vy[i] += dy / d * f + dx / d * f * 0.7 + mvy * f * 0.12;
+      }
+      vx[i] += (hx[i] - x[i]) * 0.012; vy[i] += (hy[i] - y[i]) * 0.012;
+      vx[i] *= 0.9; vy[i] *= 0.9; x[i] += vx[i]; y[i] += vy[i];
+      var sp = Math.min(1, (vx[i] * vx[i] + vy[i] * vy[i]) * 0.03), l = tone[i];
+      g.fillStyle = 'rgba(' + (232 + 23 * sp | 0) + ',' + (227 - 20 * sp | 0) + ',' + (217 - 80 * sp | 0) + ',' + (l + sp * 0.4) + ')';
+      g.fillRect(x[i], y[i], sz[i], sz[i]);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flipping menu · Twin Citys effects</title>
+<meta name="description" content="A menu that opens and turns its pages like the real one on the table.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+.track { position: relative; height: 420vh; }
+@media (max-width: 759px) { .track { height: 640vh; } }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; background: radial-gradient(90% 80% at 50% 40%, #3a2418 0%, #170e09 75%); perspective: 2400px; }
+.book { position: relative; width: calc(var(--pw) * 2); height: calc(var(--pw) * 1.38); transform-style: preserve-3d; will-change: transform; }
+.leaf { position: absolute; left: 50%; top: 0; width: var(--pw); height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; inset: 0; padding: 9% 10%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #f6ecdc; color: #2b1a10; border-radius: 3px 10px 10px 3px; box-shadow: inset 12px 0 22px -14px rgba(60,30,10,.55); font-size: calc(var(--pw) * 0.036); line-height: 1.35; }
+.face.b { transform: rotateY(180deg); border-radius: 10px 3px 3px 10px; box-shadow: inset -12px 0 22px -14px rgba(60,30,10,.55); }
+.face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--sh, 0); pointer-events: none; }
+.cover { display: flex; flex-direction: column; justify-content: space-between; background: #7d2118; color: #f6ecdc; }
+.cover h1 { margin: 0; font-size: 3.6em; font-weight: 800; letter-spacing: -.04em; line-height: .88; }
+.cover p { margin: 0; font-size: .85em; letter-spacing: .24em; text-transform: uppercase; }
+.cover .rule { width: 22%; height: 2px; background: #e9a23b; }
+.face h2 { margin: 0 0 .2em; font-size: 2em; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.face h2 + p { margin: 0 0 1.3em; color: #9a6b3d; font-size: .82em; letter-spacing: .2em; text-transform: uppercase; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 0 1em; margin-bottom: 1.05em; }
+.item b { font-weight: 700; } .item i { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.item span { grid-column: 1 / -1; color: #6f5a48; font-size: .86em; }
+.pg { position: absolute; bottom: 5%; left: 10%; right: 10%; display: flex; justify-content: space-between; color: #9a6b3d; font-size: .75em; letter-spacing: .2em; text-transform: uppercase; }
+.dots { position: absolute; left: 0; right: 0; bottom: calc(7vh + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; gap: 10px; }
+.dots button { width: 34px; height: 5px; padding: 0; border: 0; border-radius: 3px; background: rgba(246,236,220,.25); cursor: pointer; }
+.dots button.on { background: #e9a23b; }
+.dots button:focus-visible { outline: 2px solid #f6ecdc; outline-offset: 4px; }
+.clean .dots { display: none; }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: auto; display: block; padding: 90px 20px 40px; perspective: none; } .book { width: auto; height: auto; transform: none !important; } .leaf { position: static; width: auto; transform: none !important; } .face, .face.b { position: relative; transform: none; margin-bottom: 14px; min-height: 60vw; backface-visibility: visible; } .dots { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-menu">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll to turn the page</p>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <div class="book" id="book"></div>
+    <div class="dots" id="dots" aria-label="Menu pages"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function items(a) { return a.map(function (x) { return '<div class="item"><b>' + x[0] + '</b><i>' + x[2] + '</i><span>' + x[1] + '</span></div>'; }).join(''); }
+  function page(t, sub, a, n) { return '<h2>' + t + '</h2><p>' + sub + '</p>' + items(a) + '<div class="pg"><span>Casa Brisa</span><span>' + n + '</span></div>'; }
+  var FACES = [
+    '<div><p>Coral Way · Miami</p></div><div><h1>Casa<br>Brisa</h1><div class="rule" style="margin-top:1.2em"></div></div><p>Made-up restaurant · Menu</p>',
+    page('Para picar', 'To start', [['Croquetas de jamón', 'Four, fried to order, with lime mayo', '9'], ['Tostones rellenos', 'Green plantain cups, garlic shrimp', '13'], ['Ceviche del día', 'Local catch, leche de tigre, sweet potato', '16'], ['Yuca frita', 'Cilantro mojo for dipping', '8']], '1'),
+    page('Platos fuertes', 'Mains', [['Vaca frita', 'Crisped shredded beef, onions, sour orange', '24'], ['Pargo entero', 'Whole fried snapper, coconut rice', '34'], ['Lechón asado', 'Twelve-hour pork shoulder, black beans', '22'], ['Arroz con mariscos', 'Shrimp, mussels and squid in saffron rice', '29']], '2'),
+    page('Al lado', 'Sides', [['Maduros', 'Sweet plantains, sea salt', '6'], ['Moros', 'Black beans and rice cooked together', '6'], ['Ensalada de aguacate', 'Avocado, red onion, olive oil', '9'], ['Pan cubano', 'Pressed with butter', '4']], '3'),
+    page('Postres y café', 'Sweets and coffee', [['Flan de la casa', 'Caramel, a little orange zest', '8'], ['Tres leches', 'Toasted meringue on top', '9'], ['Pastelito de guayaba', 'Guava and cream cheese, baked today', '5'], ['Cortadito', 'Espresso cut with steamed milk', '4']], '4'),
+    '<div><p>Open daily</p></div><div><h1 style="font-size:2.3em">Come<br>hungry.</h1><div class="rule" style="margin-top:1.2em"></div></div><p>Reserve a table online</p>'
+  ];
+  var book = document.getElementById('book'), stage = document.getElementById('stage'), track = document.getElementById('track'), dots = document.getElementById('dots');
+  var N = FACES.length / 2, leaves = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (var i = 0; i < N; i++) {
+    var l = document.createElement('div'); l.className = 'leaf';
+    l.innerHTML = '<div class="face f' + (i === 0 ? ' cover' : '') + '">' + FACES[i * 2] + '</div><div class="face b' + (i === N - 1 ? ' cover' : '') + '">' + FACES[i * 2 + 1] + '</div>';
+    book.appendChild(l); leaves.push(l);
+  }
+  for (var d = 0; d <= N; d++) (function (d) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', d === 0 ? 'Cover' : 'Pages ' + (d * 2 - 1) + ' and ' + d * 2);
+    b.onclick = function () { var max = track.offsetHeight - innerHeight; scrollTo({ top: track.offsetTop + max * d / N, behavior: 'smooth' }); }; dots.appendChild(b);
+  })(d);
+  if (reduce) return;
+  var to = 0, now = 0, narrow = false;
+  function size() { var W = stage.clientWidth, H = stage.clientHeight; narrow = W < 760; var pw = narrow ? Math.min(W * 0.84, H * 0.56) : Math.min(W * 0.36, H * 0.56); stage.style.setProperty('--pw', pw + 'px'); }
+  function onScroll() { var max = track.offsetHeight - innerHeight; to = max > 0 ? Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max)) : 0; if (to > 0.03) document.getElementById('hint').classList.add('gone'); }
+  addEventListener('resize', size); addEventListener('scroll', onScroll, { passive: true }); size(); onScroll();
+  var ease = function (x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  (function frame() {
+    now += (to - now) * 0.1; var f = now * N;
+    for (var i = 0; i < N; i++) {
+      // each leaf turns during its own share of the scroll, with a short rest between turns
+      var k = ease(Math.min(1, Math.max(0, (f - i) * (narrow ? 2 : 1.25)))), a = -180 * k;
+      leaves[i].style.transform = 'rotateY(' + a + 'deg)'; leaves[i].style.zIndex = k > 0.5 ? i + 1 : N - i;
+      var sh = Math.sin(k * Math.PI) * 0.28; leaves[i].firstChild.style.setProperty('--sh', sh); leaves[i].lastChild.style.setProperty('--sh', sh);
+    }
+    // closed, the cover sits in the middle; open, the spine does; a phone shows one page at a time and slides across the spread
+    var shift;
+    if (narrow) { var u = Math.min(N - 1, Math.floor(f)), fr = f - u, last = u === N - 1; shift = fr < 0.5 ? -25 + 50 * ease(fr * 2) : last ? 25 : 25 - 50 * ease((fr - 0.5) * 2); if (f >= N) shift = 25; }
+    else shift = -25 + 25 * Math.min(1, f) + 25 * Math.max(0, f - (N - 1));
+    book.style.transform = 'translateX(' + shift + '%) rotateX(' + (narrow ? 4 : 9) + 'deg)';
+    var on = Math.round(f); [].forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === on); });
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

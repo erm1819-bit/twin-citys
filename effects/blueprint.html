@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blueprint wipe · Twin Citys effects</title>
+<meta name="description" content="Your cursor or finger wipes the drawing away and shows the finished job underneath.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; overflow: hidden; }
+.stage { position: fixed; inset: 0; background: #123c7c; touch-action: none; cursor: none; }
+.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.copy { position: absolute; left: max(24px, 5vw); bottom: calc(10vh + env(safe-area-inset-bottom, 0px)); pointer-events: none; color: #fff; text-shadow: 0 2px 24px rgba(0,20,60,.55); }
+.copy h1 { margin: 10px 0 0; max-width: 12ch; font-size: clamp(36px, 5.6vw, 84px); font-weight: 700; letter-spacing: -.035em; line-height: .96; }
+.dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; }
+@media (hover: none) { .dot { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-blueprint">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Wipe the drawing away</p>
+
+<div class="stage" id="stage">
+  <img src="media/built.webp" alt="The finished view: the causeway into Brickell at dusk">
+  <canvas id="c" aria-label="A blueprint drawing of the same view. Move across it to wipe it away."></canvas>
+  <div class="copy"><p class="tagline">Bayline Builders · made-up company</p><h1>First the plan. Then the place.</h1></div>
+  <span class="dot" id="dot" aria-hidden="true"></span>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d'), dot = document.getElementById('dot');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var plan = new Image(), W, H, dpr, pts = [], last = -9999, lx = null, ly = null;
+  plan.src = 'media/plan.webp';
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+  addEventListener('resize', size); size();
+
+  function add(px, py, t) {
+    // fill the gap between two pointer samples so a fast swipe leaves one smooth stroke
+    if (lx !== null) { var d = Math.hypot(px - lx, py - ly), n = Math.min(12, d / 18 | 0); for (var i = 1; i <= n; i++) pts.push({ x: lx + (px - lx) * i / (n + 1), y: ly + (py - ly) * i / (n + 1), t: t, r: 0.8 + Math.random() * 0.5 }); }
+    pts.push({ x: px, y: py, t: t, r: 0.8 + Math.random() * 0.5 }); lx = px; ly = py;
+    if (pts.length > 260) pts.splice(0, pts.length - 260);
+  }
+  function move(e) { last = performance.now(); add(e.clientX, e.clientY, last); dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; document.getElementById('hint').classList.add('gone'); }
+  stage.addEventListener('pointermove', move); stage.addEventListener('pointerdown', move);
+
+  var LIFE = 2600;
+  function frame(t) {
+    if (!reduce && t - last > 2000) {                       // idle: wander on its own
+      var a = t / 1300; add(W / 2 + Math.sin(a) * W * 0.3 + Math.sin(a * 2.3) * W * 0.06, H * 0.48 + Math.sin(a * 1.6) * H * 0.2, t);
+      dot.style.transform = 'translate(' + lx + 'px,' + ly + 'px)';
+    }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over';
+    if (plan.complete && plan.naturalWidth) {               // paint the drawing, sized like object-fit: cover
+      var s = Math.max(W / plan.naturalWidth, H / plan.naturalHeight), w = plan.naturalWidth * s, h = plan.naturalHeight * s;
+      g.drawImage(plan, (W - w) / 2, (H - h) / 2, w, h);
+    } else { g.fillStyle = '#123c7c'; g.fillRect(0, 0, W, H); }
+    g.globalCompositeOperation = 'destination-out';         // then rub holes in it where the pointer has been
+    var R = Math.max(80, Math.min(W, H) * 0.19);
+    pts = pts.filter(function (p) { return t - p.t < LIFE; });
+    pts.forEach(function (p) {
+      var k = (t - p.t) / LIFE, grow = Math.min(1, k * 9), r = R * p.r * grow * (1 - k * k);
+      if (r < 2) return;
+      var gr = g.createRadialGradient(p.x, p.y, r * 0.55, p.x, p.y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product turntable · Twin Citys effects</title>
+<meta name="description" content="Drag to spin the product all the way around. Notes pop up on the side facing you.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; overflow: hidden; }
+.stage { position: fixed; inset: 0; background: radial-gradient(80% 70% at 50% 45%, #fff7ee 0%, #f1dfcf 100%); color: #2a1318; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage.drag { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.copy { position: absolute; left: max(24px, 5vw); top: calc(92px + env(safe-area-inset-top, 0px)); pointer-events: none; }
+.copy h1 { margin: 10px 0 0; max-width: 9ch; font-size: clamp(34px, 5vw, 72px); font-weight: 800; letter-spacing: -.04em; line-height: .94; }
+.copy .tagline { color: #a8243f; }
+.deg { position: absolute; right: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: right; pointer-events: none; }
+.deg b { display: block; font-size: clamp(40px, 6vw, 88px); font-weight: 800; letter-spacing: -.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+.deg span { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+.spot { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .35s; pointer-events: none; will-change: transform; white-space: nowrap; }
+.spot.on { opacity: 1; }
+.spot i { width: 12px; height: 12px; border-radius: 50%; background: #a8243f; box-shadow: 0 0 0 5px rgba(168,36,63,.2); }
+.spot span { padding: 8px 12px; border-radius: 999px; background: #2a1318; color: #fff7ee; font-size: 13px; font-weight: 600; }
+@media (max-width: 640px) { .copy h1 { font-size: 34px; } .spot span { font-size: 11px; padding: 6px 10px; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-turntable">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Drag to spin</p>
+
+<div class="stage" id="stage">
+  <div class="copy"><p class="tagline">Ola · made-up brand</p><h1>Look at it from every side.</h1></div>
+  <p class="deg"><b id="deg">0°</b><span>turned</span></p>
+</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { makeCan, makeEnv, labelTextures, softShadow } from './can.js';
+
+const stage = document.getElementById('stage'), degEl = document.getElementById('deg');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+stage.insertBefore(renderer.domElement, stage.firstChild);
+const scene = new THREE.Scene(); scene.environment = makeEnv(THREE, renderer);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+const can = makeCan(THREE, labelTextures(THREE, renderer)[0]); scene.add(can.group);
+const tilt = new THREE.Group(); scene.add(tilt); tilt.add(can.group);
+const shadow = softShadow(THREE); shadow.position.y = -2.2; scene.add(shadow);
+
+// notes pinned to points on the can; each one shows only while its side faces you
+const SPOTS = [
+  { p: [0, 0.35, 1.02], t: 'Real guava, no added sugar' },
+  { p: [-1.02, -0.2, 0], t: 'Ingredients you can read' },
+  { p: [0, 1.82, 0.2], t: 'Easy-pull tab' },
+  { p: [1.02, -0.9, 0], t: 'Canned in Miami' }
+].map(s => { const el = document.createElement('div'); el.className = 'spot'; el.innerHTML = '<i></i><span>' + s.t + '</span>'; stage.appendChild(el); return { v: new THREE.Vector3(...s.p), el }; });
+
+let rot = 0.4, vel = reduce ? 0 : 0.012, tx = 0.12, txTo = 0.12, dragging = false, lx = 0, ly = 0, turned = 0, W = 1, H = 1;
+stage.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); document.getElementById('hint').classList.add('gone'); });
+stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; vel = dx * 0.011; rot += vel; turned += Math.abs(vel); txTo = Math.max(-0.25, Math.min(0.6, txTo + dy * 0.004)); });
+const up = () => { dragging = false; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+const size = () => { W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.position.set(0, 0.3, W / H < 0.8 ? 13 : 8.8); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); };
+addEventListener('resize', size); size();
+
+const v = new THREE.Vector3(), n = new THREE.Vector3();
+(function frame() {
+  if (!dragging) { rot += vel; turned += Math.abs(vel); vel *= 0.96; if (!reduce && Math.abs(vel) < 0.006) vel += (0.006 * (vel < 0 ? -1 : 1) - vel) * 0.04; }
+  tx += (txTo - tx) * 0.12; can.group.rotation.y = rot; tilt.rotation.x = tx;
+  degEl.textContent = Math.round(turned * 180 / Math.PI).toLocaleString('en-US') + '°';
+  can.group.updateWorldMatrix(true, false);
+  SPOTS.forEach(s => {
+    v.copy(s.v).applyMatrix4(can.group.matrixWorld); n.copy(s.v).setY(0).normalize().transformDirection(can.group.matrixWorld);
+    const facing = s.v.y > 1.7 ? tx > 0.2 : n.z > 0.45; v.project(camera);
+    const px = (v.x * 0.5 + 0.5) * W, flip = px > W * 0.6; s.el.style.flexDirection = flip ? 'row-reverse' : 'row';
+    s.el.style.transform = 'translate(' + (flip ? px + 6 - s.el.offsetWidth : px - 6) + 'px,' + ((-v.y * 0.5 + 0.5) * H - 16) + 'px)'; s.el.classList.toggle('on', facing);
+  });
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

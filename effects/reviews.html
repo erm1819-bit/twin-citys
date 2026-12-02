@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reviews wall · Twin Citys effects</title>
+<meta name="description" content="Your reviews drift past as a wall of cards. The one under your finger grows so people can read it.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; overflow: hidden; }
+.stage { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.4vh, 16px); padding-top: calc(64px + env(safe-area-inset-top, 0px)); background: #0b0b0b; overflow: hidden; }
+.headline { padding: 0 max(20px, 5vw); margin-bottom: clamp(8px, 2vh, 26px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 40px; }
+.headline h1 { margin: 8px 0 0; font-size: clamp(26px, 3.6vw, 52px); font-weight: 500; letter-spacing: -.035em; line-height: .98; }
+.headline .tagline { color: var(--stone); }
+.score { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+.score b { font-size: clamp(36px, 4.4vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+.score span { color: var(--stone); font-size: 14px; }
+.stars { color: #f4b63f; letter-spacing: 2px; }
+.row { display: flex; gap: clamp(10px, 1.2vw, 16px); width: max-content; will-change: transform; }
+.card { flex: none; width: clamp(230px, 24vw, 330px); margin: 0; padding: 13px 16px; border-radius: 14px; background: #e8e3d9; color: #14110d; transition: scale .35s var(--ease), opacity .35s, background .35s; cursor: default; }
+.card p { margin: 6px 0 10px; font-size: clamp(13px, 1.15vw, 15px); line-height: 1.4; }
+.card footer { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #5f5b55; }
+.card footer i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 700; font-size: 12px; }
+.card .stars { font-size: 13px; }
+.stage.focus .card { opacity: .35; }
+.stage.focus .card.hot { opacity: 1; scale: 1.1; background: #fff; position: relative; z-index: 2; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.note { margin: clamp(8px, 2vh, 22px) 0 0; padding: 0 max(20px, 5vw); color: var(--stone-dim); font-size: 12px; }
+@media (max-height: 700px) { .row.r3 { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-reviews">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Touch a review</p>
+
+<div class="stage" id="stage">
+  <div class="headline">
+    <div><p class="tagline">Paleta Club · made-up shop</p><h1>The neighborhood has spoken.</h1></div>
+    <p class="score"><b id="score">0.0</b><span><span class="stars">★★★★★</span><br>from <span id="count">0</span> Google reviews</span></p>
+  </div>
+  <div class="row r1" data-speed="-0.35"></div>
+  <div class="row r2" data-speed="0.28"></div>
+  <div class="row r3" data-speed="-0.22"></div>
+  <p class="note">Sample reviews written for this demo. On your site these would be your real Google reviews.</p>
+</div>
+
+<script>
+(function () {
+  var R = [
+    ['Marisol G.', 'The guava and cream cheese paleta tastes exactly like my abuela\'s pastelitos. I drove back the next day.', '#b8324d'],
+    ['Andre P.', 'Ordered four dozen for my daughter\'s quince. They showed up early with a cooler and stayed to hand them out.', '#2f7a3b'],
+    ['Katie L.', 'Mango chile lime. That is the whole review.', '#c06a00'],
+    ['Luis R.', 'Parking is easy, the line moves fast and the kid at the counter remembered my order from last week.', '#3a5ba0'],
+    ['Dana W.', 'We tried every flavor on the board between the five of us. Coconut won, mamey was a close second.', '#7d4aa1'],
+    ['Reggie T.', 'Open till ten on weeknights, which is rare around here. Great stop after the gym.', '#0f766e'],
+    ['Sofia M.', 'They made a sugar-free batch for my dad when I asked. Nobody does that anymore.', '#b45309'],
+    ['Carlos V.', 'Best two for seven dollars I spend all week.', '#9f1239'],
+    ['Priya S.', 'Booked the cart for our office party from the website in about a minute. Zero back and forth.', '#4338ca'],
+    ['Ben H.', 'Key lime with the graham crust on the outside. I have thought about it every day since.', '#3f6212'],
+    ['Yanet C.', 'Clean shop, friendly people, and they let my son pick the music.', '#be185d'],
+    ['Omar D.', 'Found them on Google Maps, the photos were real and so were the hours. Refreshing.', '#1d4ed8']
+  ];
+  var stage = document.getElementById('stage'), rows = [].slice.call(document.querySelectorAll('.row')), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rows.forEach(function (row, ri) {
+    var html = '';
+    for (var rep = 0; rep < 2; rep++) for (var i = 0; i < 6; i++) {            // each row holds its six cards twice, so it can loop forever
+      var r = R[(ri * 4 + i) % R.length];
+      html += '<figure class="card"' + (rep ? ' aria-hidden="true"' : '') + '><span class="stars">★★★★★</span><p>' + r[1] + '</p><footer><i style="background:' + r[2] + '">' + r[0][0] + '</i>' + r[0] + '</footer></figure>';
+    }
+    row.innerHTML = html; row._x = 0; row._speed = +row.dataset.speed;
+  });
+  var hot = null, lastTouch = -9999;
+  function pick(e) {
+    var c = e.target.closest ? e.target.closest('.card') : null;
+    if (hot && hot !== c) hot.classList.remove('hot'); hot = c; if (c) { c.classList.add('hot'); document.getElementById('hint').classList.add('gone'); lastTouch = performance.now(); }
+    stage.classList.toggle('focus', !!c);
+  }
+  stage.addEventListener('pointermove', pick); stage.addEventListener('pointerdown', pick);
+  stage.addEventListener('pointerleave', function () { pick({ target: stage }); });
+
+  // the score counts up once
+  var t0 = performance.now();
+  (function count(t) { var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); document.getElementById('score').textContent = (4.9 * e).toFixed(1); document.getElementById('count').textContent = Math.round(212 * e); if (k < 1) requestAnimationFrame(count); })(t0);
+
+  var last = performance.now();
+  (function frame(t) {
+    var dt = Math.min(50, t - last); last = t;
+    rows.forEach(function (row) {
+      var half = row.scrollWidth / 2, paused = hot && hot.parentNode === row;
+      if (!reduce && !paused) row._x += row._speed * dt * 0.1;
+      if (row._x <= -half) row._x += half; if (row._x > 0) row._x -= half;
+      row.style.transform = 'translateX(' + row._x + 'px)';
+    });
+    // left alone for a while, it shows off one review at a time
+    if (!reduce && t - lastTouch > 3000 && Math.floor(t / 2200) !== frame.k) {
+      frame.k = Math.floor(t / 2200); var cards = [].filter.call(document.querySelectorAll('.card'), function (c) { var r = c.getBoundingClientRect(); return r.left > 40 && r.right < innerWidth - 40 && r.top > 0; });
+      if (cards.length) { if (hot) hot.classList.remove('hot'); hot = cards[frame.k % cards.length]; hot.classList.add('hot'); stage.classList.add('focus'); }
+    }
+    requestAnimationFrame(frame);
+  })(last);
+})();
+</script>
+</body>
+</html>

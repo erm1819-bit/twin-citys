@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jelly scroll · Twin Citys effects</title>
+<meta name="description" content="Scroll fast and every card bends like jelly, then settles when you stop.">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { background: #f1ede4; color: #17140f; }
+.wrap { width: min(1080px, 100%); margin: 0 auto; padding: calc(96px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
+header h1 { margin: 10px 0 0; max-width: 12ch; font-size: clamp(40px, 7vw, 96px); font-weight: 800; letter-spacing: -.045em; line-height: .92; }
+header p.sub { margin: 16px 0 0; max-width: 44ch; color: #6b655a; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 28px); margin-top: clamp(32px, 6vw, 64px); perspective: 1200px; }
+.grid > :nth-child(even) { margin-top: clamp(28px, 7vw, 90px); }
+.card { margin: 0; transform-origin: 50% 50%; will-change: transform; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #d9d3c6; }
+.card figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; }
+.card figcaption span { color: #6b655a; font-weight: 400; text-align: right; }
+.end { margin: 80px 0 0; text-align: center; color: #6b655a; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-jelly">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll fast</p>
+
+<div class="wrap">
+  <header><p class="tagline">Sunny Side Tours · made-up company</p><h1>Fourteen stops. One long weekend.</h1><p class="sub">Scroll fast. Every card bends with your scroll and settles when you stop.</p></header>
+  <div class="grid" id="grid"></div>
+  <p class="end">Sunny Side Tours and these photos are made up for this demo.</p>
+</div>
+
+<script>
+(function () {
+  var items = [['01', 'Ocean Drive mornings', 'South Beach'], ['04', 'The skyline at blue hour', 'Downtown'], ['03', 'Lifeguard tower', 'Mid-Beach'], ['08', 'Cafecito stop', 'Little Havana'], ['02', 'Umbrella rows', 'South Beach'], ['06', 'The convertible', 'Calle Ocho'], ['10', 'The long bridge', 'Florida Keys'], ['11', 'Mural walk', 'Arts district'], ['13', 'Rooftop pool', 'Brickell'], ['14', 'Fruit stand', 'Homestead'], ['07', 'Sunset sail', 'Coconut Grove'], ['15', 'Sawgrass sunset', 'Everglades'], ['16', 'Villa gardens', 'Coconut Grove'], ['17', 'Sandbar run', 'Biscayne Bay']];
+  var grid = document.getElementById('grid'), cards = [];
+  items.forEach(function (it, i) {
+    var f = document.createElement('figure'); f.className = 'card';
+    f.innerHTML = '<img src="media/p' + it[0] + '.webp" alt="' + it[1] + '" width="1168" height="876"' + (i > 3 ? ' loading="lazy"' : '') + '><figcaption>' + it[1] + '<span>' + it[2] + '</span></figcaption>';
+    grid.appendChild(f); cards.push(f);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // a spring chases the scroll speed, so the bend overshoots a little and wobbles to rest
+  var lastY = scrollY, bend = 0, bv = 0, lastT = performance.now();
+  (function frame(t) {
+    var dt = Math.max(8, Math.min(40, t - lastT)); lastT = t;
+    var v = (scrollY - lastY) / dt * 16; lastY = scrollY;
+    var target = Math.max(-60, Math.min(60, v));
+    bv += (target - bend) * 0.16; bv *= 0.72; bend += bv;
+    if (Math.abs(v) > 20) document.getElementById('hint').classList.add('gone');
+    var b = Math.abs(bend) < 0.05 ? 0 : bend;
+    for (var i = 0; i < cards.length; i++) {
+      var side = i % 2 ? -1 : 1;
+      cards[i].style.transform = b ? 'rotateX(' + (-b * 0.45) + 'deg) skewY(' + (b * 0.16 * side) + 'deg) scaleY(' + (1 + Math.abs(b) * 0.0035) + ')' : '';
+      cards[i].firstChild.style.borderRadius = (10 + Math.abs(b) * 0.9) + 'px';
+    }
+    requestAnimationFrame(frame);
+  })(lastT);
+})();
+</script>
+</body>
+</html>
