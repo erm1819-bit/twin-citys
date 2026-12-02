@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digna Insurance · Version A</title>
+<meta name="description" content="Digna Insurance in Miami (SW 127th Ave): auto, home, business, life and health insurance. Call for a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#ffffff;--ink:#102a43;--rule:#bfd3e6;--wash:#eef4fa;--stamp:#c62828;--muted:#486581}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
+.skip:focus{left:16px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Archivo Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid var(--ink);border-radius:2px}
+.btn.pri{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn.pri:hover{background:#a51f1f;border-color:#a51f1f}
+.btn.sec{background:#fff}
+.btn.sec:hover{background:var(--wash)}
+header.top{border-bottom:3px double var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.word{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:24px;text-decoration:none;letter-spacing:.01em}
+.word span{color:var(--stamp)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:15px;display:inline-block;padding:10px 0}
+nav a:hover{text-decoration:underline}
+.top .btn{min-height:44px}
+@media(max-width:820px){nav{display:none}.top .btn{display:none}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,6vw,80px)}
+.hero h1{font-size:clamp(44px,6.4vw,84px)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.phone-txt{font-family:"IBM Plex Mono",monospace;font-size:15px;margin-top:14px}
+.sheet{position:relative;border:2px solid var(--ink);background:#fff;padding:22px 22px 26px;background-image:repeating-linear-gradient(#fff 0 39px,var(--rule) 39px 40px)}
+.sheet h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;background:#fff}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:10px;align-items:end;height:40px;border-bottom:1px solid var(--rule)}
+.row b{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stamp{position:absolute;right:18px;bottom:22px;transform:rotate(-9deg);border:3px solid var(--stamp);color:var(--stamp);padding:8px 14px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:22px;line-height:1.05;text-align:center;background:rgba(255,255,255,.85)}
+.stamp small{display:block;font-size:12px;font-family:"IBM Plex Mono",monospace;font-weight:500}
+@media (prefers-reduced-motion:no-preference){
+.js .stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .9s both}
+@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(2.2)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.row{grid-template-columns:8em 1fr}}
+.proof{background:var(--ink);color:#fff}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:0}
+.proof div{padding:28px 24px;border-left:1px solid rgba(255,255,255,.25)}
+.proof div:first-child{border-left:0;padding-left:0}
+.proof .lbl{color:#9fb3c8}
+.proof p{margin:6px 0 0;font-size:18px}
+@media(max-width:820px){.proof .wrap{grid-template-columns:1fr}.proof div{border-left:0;border-top:1px solid rgba(255,255,255,.25);padding-left:0}.proof div:first-child{border-top:0}}
+section{scroll-margin-top:20px}
+.band{padding-block:clamp(48px,7vw,96px)}
+.band h2{font-size:clamp(34px,4.2vw,52px);max-width:16em}
+.band .intro{max-width:38em;margin:12px 0 28px;color:var(--muted)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.tabs button{font:600 16px "Public Sans",sans-serif;min-height:48px;padding:0 18px;border:2px solid var(--ink);border-bottom:0;background:var(--wash);color:var(--ink);cursor:pointer;border-radius:6px 6px 0 0;position:relative;top:2px}
+.tabs button[aria-selected=true]{background:#fff;border-bottom:2px solid #fff}
+.panel{border:2px solid var(--ink);border-top:0;padding:clamp(18px,3vw,34px)}
+.panel h3{font-size:30px}
+.panel .line{color:var(--muted);margin:6px 0 20px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{border:1px solid var(--rule);display:flex;flex-direction:column}
+.tile{aspect-ratio:4/3;background:var(--wash);background-image:repeating-linear-gradient(var(--wash) 0 23px,var(--rule) 23px 24px);display:flex;align-items:flex-end;padding:14px;border-bottom:1px solid var(--rule)}
+.tile span{font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:30px;line-height:1;background:#fff;padding:4px 8px;border:2px solid var(--ink)}
+.item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item h4{margin:0;font:600 18px "Public Sans",sans-serif}
+.item p{margin:0;font-size:15.5px;color:#334e68}
+.item .price{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--stamp)}
+.no-js-list{display:none}
+.img-off{visibility:hidden}
+.catph{margin:0 0 20px;aspect-ratio:21/9;background:var(--wash);border:2px solid var(--ink);overflow:hidden}
+.catph img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.gal figure{margin:0;background:#fff;border:2px solid var(--ink);padding:10px 10px 12px}
+.gal figure div{aspect-ratio:4/5;background:var(--wash);overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:820px){.gal .row3{grid-template-columns:1fr}.gal figure div{aspect-ratio:4/3}}
+.story{background:var(--wash)}
+.story ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.story li{background:#fff;border:2px solid var(--ink);padding:22px;counter-increment:s}
+.story li::before{content:"Clause " counter(s);display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--stamp);margin-bottom:8px}
+.story h3{font-size:26px;margin-bottom:8px}
+.story p{margin:0}
+@media(max-width:820px){.story ol{grid-template-columns:1fr}}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.visit dl{margin:0;border-top:2px solid var(--ink)}
+.visit dt{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);padding-top:14px}
+.visit dd{margin:2px 0 0;padding-bottom:14px;border-bottom:1px solid var(--rule);font-size:18px}
+.visit ul{list-style:none;margin:0;padding:0}
+.muted{color:var(--muted);font-size:14px}
+@media(max-width:820px){.visit .grid{grid-template-columns:1fr}}
+.final{background:var(--stamp);color:#fff;text-align:left}
+.final .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(36px,5vw,64px)}
+.final h2{font-size:clamp(32px,4vw,48px)}
+.final .btn{background:#fff;color:var(--stamp);border-color:#fff}
+footer{border-top:3px double var(--ink);padding-block:36px 110px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:28px}
+footer ul{list-style:none;margin:0;padding:0;columns:2}
+footer li a{display:inline-block;padding:6px 0;font-size:15px}
+footer p{margin:0 0 6px;font-size:15px}
+.credit{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:none;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:#fff;border-top:2px solid var(--ink)}
+.bar .btn{flex:1}
+@media(max-width:820px){.bar{display:flex}footer{padding-bottom:120px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="word" href="#top" aria-label="Digna Insurance, top of page">DIGNA <span>Insurance</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul></nav>
+    <a class="btn pri" data-tel href="tel:+18889738220">Call for a free quote</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1 data-f="name">Digna Insurance</h1>
+        <p class="lead">Auto, home, business, life and health coverage for South Florida families. One call, and an agent reads the fine print with you.</p>
+        <div class="ctas">
+          <a class="btn pri" data-tel href="tel:+18889738220">Call for a free quote</a>
+          <a class="btn sec" data-href="links.quote" href="https://dignainsurance.com/get-covered/">Start a quote online</a>
+        </div>
+        <p class="phone-txt">Phone <span data-f="phone.display">(888) 973-8220</span></p>
+      </div>
+      <div class="sheet" aria-label="Example policy sheet">
+        <h2>Declarations · Your family</h2>
+        <div class="row"><span class="lbl">Policyholder</span><b>You and your family</b></div>
+        <div class="row"><span class="lbl">Agency</span><b data-f="name">Digna Insurance</b></div>
+        <div class="row"><span class="lbl">Office</span><b data-f="address.oneLine">12460 SW 127th Ave, Miami</b></div>
+        <div class="row"><span class="lbl">Lines</span><b>Auto · Home · Business · Life · Health</b></div>
+        <div class="row"><span class="lbl">Quote</span><b>Free, by phone</b></div>
+        <div class="row"><span class="lbl">Motto</span><b>Pa'lante</b></div>
+        <div class="stamp" aria-hidden="true">QUOTED<small>in under 10 min</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Why Digna">
+    <div class="wrap">
+      <div><span class="lbl">Carriers</span><p data-f="carriersClaim"></p></div>
+      <div><span class="lbl">Speed</span><p data-f="quoteSpeed"></p></div>
+      <div><span class="lbl">Community</span><p data-f="community"></p></div>
+    </div>
+  </section>
+
+  <section class="band" id="coverage" aria-labelledby="cov-h">
+    <div class="wrap">
+      <h2 id="cov-h">Pick a line of coverage</h2>
+      <p class="intro">Every line is quoted free by phone. Prices depend on you, your car, your home or your business, so an agent gives you the real number on the call.</p>
+      <div class="tabs" role="tablist" aria-label="Coverage lines" id="tabs"></div>
+      <div id="panels"></div>
+    </div>
+  </section>
+
+  <section class="band story" id="about" aria-labelledby="ab-h">
+    <div class="wrap">
+      <h2 id="ab-h">The terms we work by</h2>
+      <p class="intro" data-f="tagline"></p>
+      <ol id="story"></ol>
+    </div>
+  </section>
+
+  <section class="band gal" aria-labelledby="ga-h">
+    <div class="wrap">
+      <h2 id="ga-h">Covering South Florida life</h2>
+      <div class="row3" id="gal"></div>
+    </div>
+  </section>
+
+  <section class="band visit" id="visit" aria-labelledby="vi-h">
+    <div class="wrap grid">
+      <div>
+        <h2 id="vi-h">Come by the office</h2>
+        <p class="intro">Bring your current policy and your questions. Or call first, and we can start the quote over the phone.</p>
+        <div class="ctas">
+          <a class="btn pri" data-tel href="tel:+18889738220">Call now</a>
+          <a class="btn sec" data-href="links.directions" href="#" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <dl>
+        <dt>Address</dt><dd data-f="address.oneLine"></dd>
+        <dt>Phone</dt><dd><a data-tel href="tel:+18889738220" data-f="phone.display"></a></dd>
+        <dt>Local line</dt><dd><a data-tel-local href="tel:+13056077103" data-f="phoneLocal.display"></a></dd>
+        <dt>Email</dt><dd><a data-mail href="#" data-f="email"></a></dd>
+        <dt>Hours</dt><dd><ul data-hours></ul><span class="muted">From the public listing. Please confirm with the office before visiting.</span></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="final" aria-label="Call Digna">
+    <div class="wrap">
+      <h2>Ready when you are. Pa'lante.</h2>
+      <a class="btn" data-tel href="tel:+18889738220">Call&nbsp;<span data-f="phone.display">(888) 973-8220</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="word" href="#top">DIGNA <span>Insurance</span></a>
+      <p class="muted" data-f="tagline"></p>
+    </div>
+    <div>
+      <p data-f="address.oneLine"></p>
+      <p><a data-tel href="tel:+18889738220" data-f="phone.display"></a></p>
+      <p><a data-mail href="#" data-f="email"></a></p>
+    </div>
+    <div>
+      <ul data-footer-links></ul>
+      <p class="credit">© <span data-year></span> Digna Insurance · <a href="https://twincitys.net">Site by Twin Citys</a></p>
+      <p class="credit" data-credits></p>
+    </div>
+  </div>
+</footer>
+<div class="bar"><a class="btn pri" data-tel href="tel:+18889738220">Call for a free quote</a></div>
+<script src="../data/facts.js"></script>
+<script src="../data/catalog.js"></script>
+<script src="../data/media.js"></script>
+<script>
+{
+  document.documentElement.classList.add("js");
+  const E = window.DIGNA_ESC;
+  window.DIGNA_FILL();
+  const groups = window.DIGNA_ITEMS_BY_CATEGORY();
+  const tabs = document.getElementById("tabs");
+  const panels = document.getElementById("panels");
+  tabs.innerHTML = groups.map((g, i) => `<button role="tab" id="t-${E(g.category.id)}" aria-controls="p-${E(g.category.id)}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${E(g.category.name)}</button>`).join("");
+  panels.innerHTML = groups.map((g, i) => `<div class="panel" role="tabpanel" id="p-${E(g.category.id)}" aria-labelledby="t-${E(g.category.id)}" ${i ? "hidden" : ""}>
+    ${window.DIGNA_CAT_IMAGE(g.category.id) ? `<figure class="catph">${window.DIGNA_IMG(window.DIGNA_CAT_IMAGE(g.category.id), { ratio: 21 / 9, sizes: "(min-width:1240px) 1100px, 90vw" })}</figure>` : ""}
+    <h3>${E(g.category.title)}</h3><p class="line">${E(g.category.line)}</p>
+    <div class="items">${g.items.map(it => `<article class="item"><div class="tile" aria-hidden="true"><span>${E(it.name)}</span></div><div class="body"><h4>${E(it.name)}</h4><p>${E(it.description)}</p><span class="price">${E(it.priceLabel)}</span></div></article>`).join("")}</div>
+  </div>`).join("");
+  const btns = [...tabs.querySelectorAll("button")];
+  const select = (b) => {
+    btns.forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => select(b));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      n.focus(); select(n);
+    });
+  });
+  document.getElementById("gal").innerHTML = ["street", "familyField", "park"].map((k, i) => `<figure><div>${window.DIGNA_IMG(k, { ratio: 4 / 5, sizes: "(min-width:820px) 32vw, 90vw", widths: [400, 700, 1000] })}</div><figcaption>Exhibit ${i + 1}. ${E(window.DIGNA_MEDIA.images[k].alt)}</figcaption></figure>`).join("");
+  document.querySelectorAll("[data-credits]").forEach(el => el.textContent = window.DIGNA_CREDITS());
+  document.getElementById("story").innerHTML = window.DIGNA_FACTS.story.map(s => `<li><h3>${E(s.title)}</h3><p>${E(s.text)}</p></li>`).join("");
+}
+</script>
+</body>
+</html>

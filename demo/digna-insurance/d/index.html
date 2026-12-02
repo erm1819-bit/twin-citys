@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Digna Insurance · Version D</title>
+<meta name="description" content="Digna Insurance in Miami (SW 127th Ave): auto, home, commercial, life and health insurance. Call for a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--base:#fbf7f0;--pri:#1d3c78;--tint:#e8eef8;--a1:#f2a33a;--a2:#d9483b;--ink:#1a2238;--muted:#4b5570;--white:#fff;--shadow:0 10px 28px rgba(29,60,120,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--ink);font:500 17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pri);color:#fff;padding:10px 14px;z-index:30}
+.skip:focus{left:16px}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3,.serif{font-family:"Bodoni Moda",Didot,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--pri)}
+.label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid var(--pri);transition:transform .15s}
+.pill:hover,.pill:active{transform:scale(1.03)}
+.pill.pri{background:var(--pri);color:#fff}
+.pill.sec{background:transparent;color:var(--pri)}
+.lift{transition:transform .2s,box-shadow .2s}
+.lift:hover,.lift:active{transform:translateY(-4px);box-shadow:var(--shadow)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,247,240,.96);border-bottom:1px solid var(--tint)}
+header.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.word{font-family:"Bodoni Moda",serif;font-weight:700;font-size:24px;color:var(--pri);text-decoration:none}
+.top nav{display:flex;gap:6px}
+.top nav a{text-decoration:none;color:var(--pri);padding:12px 10px}
+.top nav a:hover{text-decoration:underline}
+@media(max-width:820px){.top nav,.top .pill{display:none}}
+.hero{position:relative;overflow:hidden;background:var(--tint);min-height:min(88svh,760px);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:-6%;background:radial-gradient(60% 70% at 78% 30%,rgba(242,163,58,.28),transparent 60%),radial-gradient(50% 60% at 15% 85%,rgba(217,72,59,.16),transparent 60%),var(--tint)}
+.img-off{visibility:hidden}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scrim{position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(251,247,240,.93) 0 45%,rgba(251,247,240,.72) 75%,rgba(251,247,240,.5))}
+.fcard .ph{position:relative;overflow:hidden}
+.fcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(29,60,120,.75))}
+.fcard .ph span{position:relative;z-index:1}
+.scard{position:sticky}
+.scard .sp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(16,30,60,.85))}
+.scard>div{position:relative;z-index:1}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.gallery div{height:min(60vh,520px);overflow:hidden;background:var(--tint)}
+.gallery img{width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery div{height:46vw}}
+.hero .in{position:relative;text-align:center;padding-block:clamp(48px,8vw,110px)}
+.mark{width:76px;height:76px;display:block;margin:0 auto 18px}
+.mark text{font-family:"Bodoni Moda",serif;font-weight:700;font-size:72px;fill:var(--pri);stroke:var(--pri);stroke-width:1.2}
+.mark .ring{fill:none;stroke:var(--a1);stroke-width:4}
+.hero h1{font-size:clamp(46px,7.4vw,96px)}
+.hero h1 .w{display:inline-block}
+.hero p{font-size:clamp(18px,1.7vw,22px);max-width:32em;margin:18px auto 28px;color:var(--ink)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .tel{margin-top:14px;font-size:15px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+.intro .mark text{stroke-dasharray:300;stroke-dashoffset:300;fill-opacity:0;animation:draw .9s ease forwards,fill .4s ease .7s forwards}
+.intro .mark .ring{stroke-dasharray:340;stroke-dashoffset:340;animation:draw .9s ease forwards}
+.intro .hero .bg{opacity:0;animation:fadeup .8s ease .3s forwards}
+.intro .hero h1 .w{opacity:0;transform:translateY(24px);animation:rise .5s ease forwards}
+.intro .hero .ctas{opacity:0;animation:fadeup .4s ease 1.6s forwards}
+.hero .bg.kb{animation:kb 30s ease-in-out infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fill{to{fill-opacity:1}}
+@keyframes fadeup{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,1%)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+}
+.band{padding-block:clamp(56px,8vw,110px)}
+.band h2{font-size:clamp(38px,5vw,64px)}
+.band .lede{max-width:36em;color:var(--muted);margin:14px 0 30px}
+.center{text-align:center}
+.center .lede{margin-inline:auto}
+.chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--a1);color:var(--ink)}
+.chip.r{background:var(--a2);color:#fff}
+.proof .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.proof .card{background:#fff;border-radius:22px;padding:26px}
+.proof h3{font-size:28px;margin:12px 0 8px}
+.proof p{margin:0;color:var(--muted)}
+@media(max-width:860px){.proof .in{grid-template-columns:1fr}}
+.featured{background:var(--tint);overflow-x:clip}
+.fan{position:relative;height:440px;perspective:1400px;margin-top:20px;touch-action:pan-y}
+.fcard{position:absolute;left:50%;top:10px;width:min(300px,70vw);margin-left:calc(min(300px,70vw) / -2);background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s;cursor:grab}
+.fcard .ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:flex-end;padding:18px}
+.fcard .ph span{font-family:"Bodoni Moda",serif;font-weight:700;font-size:40px;color:#fff;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fcard .bd{padding:16px 18px 20px}
+.fcard .bd p{margin:8px 0 0;font-size:15.5px;color:var(--muted)}
+.fctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
+.rnd{width:52px;height:52px;border-radius:50%;border:2px solid var(--pri);background:#fff;color:var(--pri);font-size:20px;cursor:pointer;transition:transform .15s}
+.rnd:hover{transform:scale(1.03);background:var(--pri);color:#fff}
+.fcount{font-weight:800;color:var(--pri);min-width:10em;text-align:center}
+.fdots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.fdots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--pri);background:transparent;padding:0;cursor:pointer;position:relative}
+.fdots button::after{content:"";position:absolute;inset:-16px}
+.fdots button[aria-current=true]{background:var(--pri)}
+.static-fan .fan{height:auto;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;perspective:none}
+.static-fan .fcard{position:static;margin:0;flex:0 0 min(280px,78vw);transform:none!important;opacity:1!important;scroll-snap-align:start}
+.static-fan .fctrl,.static-fan .fdots{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--pri);background:transparent;color:var(--pri);font:800 13px "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+.tabs button:hover{transform:scale(1.03)}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff}
+.book{position:relative;max-width:1060px;margin:0 auto;perspective:2200px}
+.spread{display:grid;grid-template-columns:1fr 1.25fr;background:#fff;border-radius:10px;box-shadow:0 24px 50px rgba(26,34,56,.16);min-height:480px;position:relative}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:44.4%;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(26,34,56,.10),transparent);pointer-events:none}
+.pageL{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:center;background:var(--tint);border-radius:10px 0 0 10px}
+.pageL h3{font-size:clamp(40px,5vw,64px)}
+.pageL p{color:var(--muted);margin:14px 0 0}
+.pageR{padding:clamp(20px,3vw,40px);position:relative}
+.pageR ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.it{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center}
+.thumb{width:88px;aspect-ratio:1;border-radius:12px;background:var(--base);border:1px solid var(--tint);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-family:"Bodoni Moda",serif;font-weight:700;font-size:13px;line-height:1.1;color:var(--pri)}
+.it h4{margin:0;font-family:"Bodoni Moda",serif;font-size:20px;color:var(--pri)}
+.it p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.it .pr{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--a2);white-space:nowrap}
+@media (hover:hover) and (pointer:fine){
+.it .thumb{opacity:0;transform:translateX(-10px);transition:opacity .2s ease,transform .2s ease}
+.it:hover .thumb,.it:focus-within .thumb{opacity:1;transform:none;transition-duration:.25s}
+}
+.turn{position:absolute;top:0;right:0;width:55.6%;height:100%;transform-origin:left center;background:linear-gradient(90deg,#fff 70%,#eef1f7);border-radius:0 10px 10px 0;box-shadow:-8px 0 20px rgba(26,34,56,.12);pointer-events:none;backface-visibility:hidden}
+.turn.go{animation:turn .6s ease-in forwards}
+.turn.back{left:0;right:auto;transform-origin:right center;border-radius:10px 0 0 10px;animation:turnb .6s ease-in forwards}
+@keyframes turn{0%{transform:rotateY(0);border-top-left-radius:0 40px}60%{border-top-left-radius:0 120px}100%{transform:rotateY(-180deg);opacity:.2}}
+@keyframes turnb{0%{transform:rotateY(0)}100%{transform:rotateY(180deg);opacity:.2}}
+.bookctrl{display:flex;justify-content:space-between;max-width:1060px;margin:16px auto 0}
+@media(max-width:760px){
+.spread{grid-template-columns:1fr;min-height:0}
+.spread::after{display:none}
+.pageL{border-radius:10px 10px 0 0}
+.it{grid-template-columns:72px 1fr}
+.thumb{width:72px}
+.it .pr{grid-column:2}
+.turn{display:none}
+}
+.plain .turn{display:none}
+.stackwrap{position:relative}
+.scard{position:sticky;top:90px;min-height:min(64vh,520px);border-radius:26px;margin-bottom:6vh;display:flex;align-items:flex-end;padding:clamp(24px,4vw,56px);overflow:hidden}
+.scard:nth-child(1){background:linear-gradient(160deg,var(--pri),#2d5aa8)}
+.scard:nth-child(2){background:linear-gradient(160deg,#16305f,var(--pri));top:110px}
+.scard:nth-child(3){background:linear-gradient(160deg,#2d5aa8,#16305f);top:130px}
+.scard h3{color:#fff;font-size:clamp(34px,5vw,64px);max-width:12em}
+.scard p{color:#e8eef8;margin:14px 0 0;max-width:34em;font-size:18px}
+@media (prefers-reduced-motion:reduce){.scard{position:static}}
+.trust{background:var(--tint)}
+.rr{font-size:clamp(44px,6vw,72px)}
+.rr span:nth-child(4n+1){color:#4285F4}
+.rr span:nth-child(4n+2){color:#EA4335}
+.rr span:nth-child(4n+3){color:#FBBC05}
+.rr span:nth-child(4n+4){color:#34A853}
+.gbtn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;color:var(--ink);margin-top:22px}
+.gbtn .g{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(26,34,56,.16);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.gbtn:hover .g{transform:scale(1.03)}
+.visit .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.visit{background:var(--tint)}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.vcard{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.vcard .ph{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--tint),#d3def1);display:flex;align-items:center;justify-content:center}
+.vcard .ph .serif{font-size:26px;opacity:.55}
+.vcard .ph .pill{position:absolute;right:16px;bottom:16px;background:#fff}
+.vcard .bd{padding:22px 24px 26px}
+.vcard h3{font-size:30px}
+.vcard p,.vcard ul{margin:8px 0 0;padding:0;list-style:none}
+.muted{color:var(--muted);font-size:14px}
+@media(max-width:860px){.visit .in{grid-template-columns:1fr}}
+.final .in{text-align:center}
+.final h2{font-size:clamp(38px,5vw,64px)}
+.final .ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{border-top:1px solid #e6dfd2;padding-block:36px}
+footer .row1{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+footer .addr{text-align:right}
+footer .addr p{margin:0 0 4px}
+footer .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:22px;padding:0;list-style:none}
+footer .links a,footer .links button{display:inline-block;padding:8px 0;font:600 15px "Nunito",sans-serif;color:var(--pri);background:none;border:0;cursor:pointer;text-decoration:underline}
+.credit{font-size:13px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){footer .addr{text-align:left}footer{padding-bottom:120px}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--base);border-top:1px solid var(--tint)}
+.bar .pill{flex:1}
+@media(max-width:820px){.bar{display:flex}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top pad">
+  <div class="in">
+    <a class="word" href="#top" data-f="name">Digna Insurance</a>
+    <nav aria-label="Main"><a href="#featured">Coverage</a><a href="#book">Services</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
+    <a class="pill pri" data-tel href="tel:+18889738220">Call now</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="bg" id="herobg"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="in pad">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="54"/><text x="60" y="84" text-anchor="middle">D</text></svg>
+      <h1 id="h1"><span class="w">Digna</span> <span class="w">Insurance</span></h1>
+      <p>Providers of insurance and peace of mind for South Florida families: auto, home, commercial, life and health.</p>
+      <div class="ctas">
+        <a class="pill pri" data-tel href="tel:+18889738220">Call now</a>
+        <a class="pill sec" data-href="links.quote" href="https://dignainsurance.com/get-covered/">Get a free quote</a>
+      </div>
+      <p class="tel">Call&nbsp;<span data-f="phone.display">(888) 973-8220</span></p>
+    </div>
+  </section>
+
+  <section class="band proof pad" aria-labelledby="pr-h">
+    <div class="in">
+      <h2 id="pr-h" class="reveal" style="grid-column:1/-1">Simply the best for you</h2>
+      <div class="card lift reveal"><span class="chip">Carriers</span><h3>Compared for you</h3><p data-f="carriersClaim"></p></div>
+      <div class="card lift reveal"><span class="chip r">Speed</span><h3>Quoted fast</h3><p data-f="quoteSpeed"></p></div>
+      <div class="card lift reveal"><span class="chip">Community</span><h3>Pa'lante</h3><p data-f="community"></p></div>
+    </div>
+  </section>
+
+  <section class="band featured pad" id="featured" aria-labelledby="fe-h">
+    <div class="in center">
+      <h2 id="fe-h" class="reveal">Coverage for every part of life</h2>
+      <p class="lede reveal">Five lines of insurance, each quoted free by phone.</p>
+      <div id="fanwrap">
+        <div class="fan" id="fan" tabindex="0" aria-roledescription="carousel" aria-label="Featured coverage"></div>
+        <div class="fctrl"><button class="rnd" id="fprev" aria-label="Previous">←</button><span class="fcount" id="fcount" aria-live="polite"></span><button class="rnd" id="fnext" aria-label="Next">→</button></div>
+        <div class="fdots" id="fdots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad" id="book" aria-labelledby="bk-h">
+    <div class="in">
+      <div class="center"><h2 id="bk-h" class="reveal">The services book</h2><p class="lede reveal">Choose a chapter. Every service is quoted free with an agent.</p></div>
+      <div class="tabs" role="tablist" id="btabs" aria-label="Service categories"></div>
+      <div class="book" id="bookel"></div>
+      <div class="bookctrl"><button class="rnd" id="bprev" aria-label="Previous chapter">←</button><button class="rnd" id="bnext" aria-label="Next chapter">→</button></div>
+    </div>
+  </section>
+
+  <section class="band pad" id="story" aria-labelledby="st-h">
+    <div class="in">
+      <h2 id="st-h" class="reveal">Pa'lante. Together we can lift our community.</h2>
+      <div class="stackwrap" id="stack" style="margin-top:30px"></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery" aria-label="South Florida"></section>
+
+  <section class="band trust pad" aria-labelledby="rr-h">
+    <div class="in center">
+      <h2 id="rr-h" class="rr" aria-label="Real Reviews"></h2>
+      <a class="gbtn" data-href="links.googleReviews" href="#" target="_blank" rel="noopener">
+        <span class="g"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></span>
+        Read reviews on Google
+      </a>
+    </div>
+  </section>
+
+  <section class="band visit pad" id="visit" aria-labelledby="vi-h">
+    <div class="in">
+      <div>
+        <h2 id="vi-h" class="reveal">Make your next stop <span data-f="name">Digna Insurance</span></h2>
+        <p class="lede reveal">Bring your current policy to the office on SW 127th Ave and leave with a plan that fits.</p>
+        <div class="ctas">
+          <a class="pill pri" data-tel href="tel:+18889738220">Call now</a>
+          <a class="pill sec" data-href="links.directions" href="#" target="_blank" rel="noopener">Get directions</a>
+          <a class="pill sec" data-tel-local href="tel:+13056077103">Call local line</a>
+        </div>
+      </div>
+      <div class="vcard lift">
+        <div class="ph"><span class="serif" aria-hidden="true">12460 SW 127th Ave</span><a class="pill sec" data-href="links.directions" href="#" target="_blank" rel="noopener">Show map</a></div>
+        <div class="bd">
+          <h3 data-f="name">Digna Insurance</h3>
+          <p data-f="address.oneLine"></p>
+          <ul data-hours></ul>
+          <p class="muted">Hours from the public listing; please confirm.</p>
+          <p><a data-tel href="tel:+18889738220" data-f="phone.display"></a> · <a data-mail href="#" data-f="email"></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band final pad" aria-labelledby="fi-h">
+    <div class="in">
+      <h2 id="fi-h" class="reveal">Peace of mind is one call away</h2>
+      <div class="ctas"><a class="pill pri" data-tel href="tel:+18889738220">Call&nbsp;<span data-f="phone.display">(888) 973-8220</span></a><a class="pill sec" data-href="links.quote" href="#">Get a free quote</a></div>
+    </div>
+  </section>
+</main>
+<footer class="pad">
+  <div class="in">
+    <div class="row1">
+      <a class="word" href="#top" data-f="name">Digna Insurance</a>
+      <div class="addr"><p data-f="address.oneLine"></p><p><a data-tel href="tel:+18889738220" data-f="phone.display"></a></p></div>
+    </div>
+    <ul class="links" id="flinks">
+      <li><a href="#featured">Coverage</a></li><li><a href="#book">Services</a></li><li><a href="#visit">Visit</a></li>
+      <li><button type="button" id="replay">Replay entrance</button></li>
+    </ul>
+    <ul class="links" data-footer-links></ul>
+    <p class="credit">© <span data-year></span> Digna Insurance · <a href="https://twincitys.net">Site by Twin Citys</a></p><p class="credit" data-credits></p>
+  </div>
+</footer>
+<div class="bar"><a class="pill pri" data-tel href="tel:+18889738220">Call now</a></div>
+<script src="../data/facts.js"></script>
+<script src="../data/catalog.js"></script>
+<script src="../data/media.js"></script>
+<script>
+{
+  const E = window.DIGNA_ESC;
+  const F = window.DIGNA_FACTS;
+  window.DIGNA_FILL();
+  document.getElementById("herobg").innerHTML = window.DIGNA_IMG("palmsHouse", { eager: true, sizes: "100vw", widths: [800, 1200, 1600, 2000] });
+  document.querySelectorAll("[data-credits]").forEach(el => el.textContent = window.DIGNA_CREDITS());
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conn = navigator.connection || {};
+  const LITE = RM || conn.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  const root = document.documentElement;
+
+  const h1 = document.getElementById("h1");
+  const words = F.name.split(" ");
+  h1.innerHTML = words.map((w, i) => `<span class="w" style="animation-delay:${(1 + i * .18).toFixed(2)}s">${E(w)}</span>`).join(" ");
+  const playIntro = () => {
+    if (LITE) return;
+    root.classList.remove("intro"); void root.offsetWidth; root.classList.add("intro");
+    setTimeout(() => root.classList.remove("intro"), 2400);
+  };
+  playIntro();
+  document.getElementById("replay").addEventListener("click", () => { scrollTo({ top: 0 }); playIntro(); });
+  const bg = document.getElementById("herobg");
+  if (!LITE) {
+    bg.classList.add("kb");
+    let tick = false;
+    addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { const y = scrollY; if (y < innerHeight) bg.style.translate = `0 ${y * 0.3}px`; tick = false; }); }, { passive: true });
+  }
+
+  const groups = window.DIGNA_ITEMS_BY_CATEGORY();
+  const feats = groups.map(g => ({ cat: g.category, item: g.items.find(i => i.featured) || g.items[0] }));
+  const fan = document.getElementById("fan");
+  fan.innerHTML = feats.map((f, i) => `<article class="fcard" aria-roledescription="slide" aria-label="${i + 1} of ${feats.length}: ${E(f.cat.name)}"><div class="ph">${window.DIGNA_CAT_IMAGE(f.cat.id) ? window.DIGNA_IMG(window.DIGNA_CAT_IMAGE(f.cat.id), { ratio: 4 / 3, sizes: "300px", widths: [400, 700] }) : ""}<span>${E(f.cat.name)}</span></div><div class="bd"><span class="chip">${E(f.cat.name)}</span><p>${E(f.cat.line)}</p></div></article>`).join("");
+  const cards = [...fan.children];
+  const fdots = document.getElementById("fdots");
+  fdots.innerHTML = feats.map(f => `<button aria-label="Show ${E(f.cat.name)}"></button>`).join("");
+  const dots = [...fdots.children];
+  let cur = 0;
+  const layout = () => {
+    const n = cards.length;
+    cards.forEach((c, i) => {
+      let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      const a = Math.abs(d);
+      c.style.transform = `translateX(${d * 62}%) rotateY(${-d * 14}deg) scale(${1 - a * 0.12})`;
+      c.style.zIndex = 10 - a; c.style.opacity = a > 2 ? 0 : 1 - a * 0.15;
+      c.setAttribute("aria-hidden", d !== 0);
+    });
+    document.getElementById("fcount").textContent = `${cur + 1} of ${n} · ${feats[cur].cat.name}`;
+    dots.forEach((d, i) => d.setAttribute("aria-current", i === cur));
+  };
+  const go = i => { cur = (i + cards.length) % cards.length; layout(); };
+  if (LITE) { document.getElementById("fanwrap").classList.add("static-fan"); }
+  else {
+    layout();
+    document.getElementById("fprev").onclick = () => go(cur - 1);
+    document.getElementById("fnext").onclick = () => go(cur + 1);
+    dots.forEach((d, i) => d.onclick = () => go(i));
+    fan.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+    let sx = null, paused = false, vis = true;
+    fan.addEventListener("pointerdown", e => { sx = e.clientX; paused = true; });
+    addEventListener("pointerup", e => { if (sx !== null) { const dx = e.clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; } });
+    ["mouseenter", "focusin", "touchstart"].forEach(ev => fan.addEventListener(ev, () => paused = true, { passive: true }));
+    ["mouseleave", "focusout"].forEach(ev => fan.addEventListener(ev, () => paused = false));
+    new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting)).observe(fan);
+    setInterval(() => { if (!paused && vis && !document.hidden) go(cur + 1); }, 5000);
+  }
+
+  const book = document.getElementById("bookel");
+  const tabs = document.getElementById("btabs");
+  tabs.innerHTML = groups.map((g, i) => `<button role="tab" aria-selected="${i === 0}" data-i="${i}">${E(g.category.name)}</button>`).join("");
+  const spreadHTML = g => `<div class="spread"><div class="pageL"><span class="label" style="color:var(--a2)">Chapter</span><h3>${E(g.category.title)}</h3><p>${E(g.category.line)}</p></div><div class="pageR"><ul>${g.items.map(it => `<li class="it" tabindex="0"><div class="thumb" aria-hidden="true">${E(it.name)}</div><div><h4>${E(it.name)}</h4><p>${E(it.description)}</p></div><span class="pr">${E(it.priceLabel)}</span></li>`).join("")}</ul></div></div>`;
+  let page = 0;
+  const showPage = (i, dir) => {
+    page = (i + groups.length) % groups.length;
+    [...tabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === page));
+    book.innerHTML = spreadHTML(groups[page]);
+    if (!LITE && dir && innerWidth > 760) {
+      const t = document.createElement("div"); t.className = "turn " + (dir > 0 ? "go" : "back");
+      book.appendChild(t); setTimeout(() => t.remove(), 620);
+    }
+  };
+  if (LITE) {
+    book.classList.add("plain");
+    book.innerHTML = groups.map(spreadHTML).join('<div style="height:20px"></div>');
+    document.querySelector(".bookctrl").hidden = true;
+    tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; book.querySelectorAll(".spread")[+b.dataset.i].scrollIntoView(); });
+  } else {
+    showPage(0, 0);
+    tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; if (i !== page) showPage(i, i > page ? 1 : -1); });
+    document.getElementById("bprev").onclick = () => showPage(page - 1, -1);
+    document.getElementById("bnext").onclick = () => showPage(page + 1, 1);
+    let bx = null;
+    book.addEventListener("touchstart", e => bx = e.touches[0].clientX, { passive: true });
+    book.addEventListener("touchend", e => { if (bx === null) return; const dx = e.changedTouches[0].clientX - bx; if (Math.abs(dx) > 50) showPage(page + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); bx = null; });
+  }
+
+  document.getElementById("stack").innerHTML = F.story.map((s, i) => `<article class="scard">${window.DIGNA_IMG(["familyField", "street", "shoulders"][i], { ratio: 16 / 9, sizes: "92vw", cls: "sp", widths: [800, 1200, 1600] })}<div><h3>${E(s.title)}</h3><p>${E(s.text)}</p></div></article>`).join("");
+
+  const gal = document.getElementById("gallery");
+  gal.innerHTML = window.DIGNA_MEDIA.gallery.map(k => `<div>${window.DIGNA_IMG(k, { ratio: 3 / 4, sizes: "(min-width:760px) 25vw, 50vw", widths: [400, 700, 1000] })}</div>`).join("");
+  if (!LITE) {
+    const gimgs = [...gal.querySelectorAll("img")];
+    let gt = false;
+    addEventListener("scroll", () => { if (gt) return; gt = true; requestAnimationFrame(() => { const r = gal.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { const off = (r.top - innerHeight / 2) * 0.2; gimgs.forEach(im => im.style.transform = `translateY(${-9 + off / 10}%)`); } gt = false; }); }, { passive: true });
+  }
+  document.getElementById("rr-h").innerHTML = [..."Real Reviews"].map(ch => ch === " " ? " " : `<span>${E(ch)}</span>`).join("");
+
+  if (!RM && "IntersectionObserver" in window) {
+    const els = [...document.querySelectorAll(".reveal")].filter(el => el.getBoundingClientRect().top > innerHeight);
+    els.forEach((el, i) => el.style.transitionDelay = (i % 3) * 60 + "ms");
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => io.observe(el));
+    document.querySelectorAll(".reveal").forEach(el => { if (!els.includes(el)) el.classList.add("on"); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("on"));
+  }
+}
+</script>
+</body>
+</html>
