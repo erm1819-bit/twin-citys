@@ -6,11 +6,13 @@
 <title>Wipe it clean · Twin Citys effects</title>
 <meta name="description" content="Rub the photo with your finger and the before turns into the after right under it.">
 <link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
 <style>
 html, body { height: 100%; overflow: hidden; }
 .stage { position: fixed; inset: 0; background: #0b0b0b; touch-action: none; cursor: none; user-select: none; -webkit-user-select: none; }
-.stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic { position: absolute; inset: 0; overflow: hidden; }
+.pic img, .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .copy { position: absolute; left: max(24px, 5vw); bottom: calc(10vh + env(safe-area-inset-bottom, 0px)); pointer-events: none; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
 .copy h1 { margin: 10px 0 0; max-width: 11ch; font-size: clamp(34px, 5.4vw, 80px); font-weight: 700; letter-spacing: -.035em; line-height: .96; }
 .meter { position: absolute; right: max(24px, 5vw); bottom: calc(10vh + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: right; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.6); pointer-events: none; }
@@ -24,6 +26,16 @@ html, body { height: 100%; overflow: hidden; }
 .ring::after { content: ""; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .clean .tabs { display: none; }
 @media (hover: none) { .ring { display: none; } }
+/* on a phone the photo sits in its own wide panel so the whole car or yard fits, with the words above and the score below */
+@media (max-width: 700px) and (orientation: portrait) {
+  .pic { inset: auto 0 auto 0; top: 56%; translate: 0 -50%; aspect-ratio: 4 / 3; }
+  .tabs { top: calc(70px + env(safe-area-inset-top, 0px)); }
+  .copy { left: 20px; right: 20px; bottom: auto; top: calc(120px + env(safe-area-inset-top, 0px)); text-shadow: none; }
+  .copy .tagline { font-size: 9px; letter-spacing: .2em; white-space: nowrap; }
+  .copy h1 { margin-top: 6px; font-size: 23px; max-width: none; white-space: nowrap; }
+  .meter { left: 20px; right: 20px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); text-align: left; text-shadow: none; display: flex; align-items: baseline; gap: 12px; }
+  .meter b { font-size: 48px; }
+}
 </style>
 </head>
 <body>
@@ -31,8 +43,7 @@ html, body { height: 100%; overflow: hidden; }
 <p class="hint" id="hint">Rub the photo</p>
 
 <div class="stage" id="stage">
-  <img id="after" src="media/scrub-car-after.webp" alt="The finished job">
-  <canvas id="c" aria-label="The before photo. Rub across it to reveal the finished job."></canvas>
+  <div class="pic" id="pic"><img id="after" src="media/scrub-car-after.webp" alt="The finished job"><canvas id="c" aria-label="The before photo. Rub across it to reveal the finished job."></canvas></div>
   <div class="tabs" id="tabs"><button type="button" class="on" data-k="car">Car detail</button><button type="button" data-k="lawn">Lawn care</button></div>
   <div class="copy"><p class="tagline" id="who">Shine Lab Detailing · made-up company</p><h1 id="line">Go on, clean it yourself.</h1></div>
   <p class="meter"><b id="pct">0%</b><span id="unit">clean</span></p>
@@ -42,7 +53,7 @@ html, body { height: 100%; overflow: hidden; }
 <script>
 (function () {
   var SETS = { car: { who: 'Shine Lab Detailing · made-up company', line: 'Go on, clean it yourself.', unit: 'clean' }, lawn: { who: 'Green Side Lawn Care · made-up company', line: 'Bring the yard back to life.', unit: 'green' } };
-  var stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d'), after = document.getElementById('after'), ring = document.getElementById('ring');
+  var stage = document.getElementById('stage'), pic = document.getElementById('pic'), box = { left: 0, top: 0 }, cv = document.getElementById('c'), g = cv.getContext('2d'), after = document.getElementById('after'), ring = document.getElementById('ring');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var before = new Image(), W, H, dpr, R, key = 'car', lx = null, ly = null, last = -9999, done = false, fade = 0;
   // a small hidden grid keeps count of how much has been wiped
@@ -53,7 +64,7 @@ html, body { height: 100%; overflow: hidden; }
     if (before.complete && before.naturalWidth) { var s = Math.max(W / before.naturalWidth, H / before.naturalHeight), w = before.naturalWidth * s, h = before.naturalHeight * s; g.drawImage(before, (W - w) / 2, (H - h) / 2, w, h); }
   }
   function reset() { grid.fill(0); wiped = 0; done = false; fade = 0; cv.style.opacity = 1; lx = ly = null; paint(); show(); }
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; R = Math.max(46, Math.min(W, H) * 0.11); ring.style.setProperty('--r', R + 'px'); reset(); }
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = pic.clientWidth; H = pic.clientHeight; box = pic.getBoundingClientRect(); cv.width = W * dpr; cv.height = H * dpr; R = Math.max(40, Math.min(W, H) * 0.12); ring.style.setProperty('--r', R + 'px'); reset(); }
   function load(k) {
     key = k; var s = SETS[k]; document.getElementById('who').textContent = s.who; document.getElementById('line').textContent = s.line; document.getElementById('unit').textContent = s.unit;
     after.src = 'media/scrub-' + k + '-after.webp'; before = new Image(); before.onload = reset; before.src = 'media/scrub-' + k + '-before.webp';
@@ -75,7 +86,7 @@ html, body { height: 100%; overflow: hidden; }
     if (wiped / (GW * GH) > 0.9) done = true;      // nearly there: let the last streaks fade away on their own
   }
   var down = false;
-  function move(e) { ring.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; if (e.target.closest && e.target.closest('.tabs')) return; if (e.pointerType === 'mouse' || down) { last = performance.now(); wipe(e.clientX, e.clientY); document.getElementById('hint').classList.add('gone'); } }
+  function move(e) { ring.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; if (e.target.closest && e.target.closest('.tabs')) return; if (e.pointerType === 'mouse' || down) { last = performance.now(); wipe(e.clientX - box.left, e.clientY - box.top); document.getElementById('hint').classList.add('gone'); } }
   stage.addEventListener('pointerdown', function (e) { down = true; lx = ly = null; move(e); });
   stage.addEventListener('pointermove', move);
   stage.addEventListener('pointerup', function () { down = false; lx = ly = null; }); stage.addEventListener('pointerleave', function () { lx = ly = null; });
