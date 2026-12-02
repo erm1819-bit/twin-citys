@@ -1,0 +1,30 @@
+/* Shared chrome for every effect page: brand tokens, the floating bar and the hint chip. */
+:root {
+  color-scheme: dark;
+  --black: #0b0b0b; --ink: #141311; --ivory: #e8e3d9; --stone: #a19b90; --stone-dim: #5f5b55;
+  --line: rgba(232,227,217,.14);
+  --font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ease: cubic-bezier(.3,.7,.2,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--ivory); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.bar a { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  background: rgba(11,11,11,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(232,227,217,.22);
+  color: #e8e3d9; text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.bar a:hover, .bar a:focus-visible { background: #e8e3d9; color: #0b0b0b; outline: none; }
+.bar a.go { background: #e8e3d9; color: #0b0b0b; }
+@media (max-width: 480px) { .bar a { padding: 0 13px; letter-spacing: .14em; } .bar a.go span { display: none; } }
+
+.hint { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 100; margin: 0; padding: 9px 16px; border-radius: 999px;
+  background: rgba(11,11,11,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(232,227,217,.22);
+  color: #e8e3d9; font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.hint.gone { opacity: 0; }
+.tagline { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
+
+/* ?clean hides the chrome so previews can be recorded */
+.clean .bar, .clean .hint { display: none; }

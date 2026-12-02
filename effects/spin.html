@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flavor spin · Twin Citys effects</title>
+<meta name="description" content="One scroll spins the can, swaps the label and changes the whole page color.">
+<link rel="stylesheet" href="fx.css">
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+.track { position: relative; height: 480vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg, #e8546f); transition: background .7s var(--ease); color: #fff; }
+.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.word { position: absolute; left: 50%; top: 50%; translate: -50% -52%; margin: 0; font-size: clamp(120px, 31vw, 520px); font-weight: 900; letter-spacing: -.06em; line-height: .8; color: rgba(255,255,255,.3); white-space: nowrap; pointer-events: none; transition: opacity .35s, scale .5s var(--ease); }
+.word.swap { opacity: 0; scale: .92; }
+.brand { position: absolute; left: 0; right: 0; top: calc(76px + env(safe-area-inset-top, 0px)); text-align: center; }
+.stat { position: absolute; left: max(24px, 5vw); bottom: 8vh; }
+.stat b { display: block; font-size: clamp(54px, 8vw, 120px); font-weight: 800; letter-spacing: -.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: .9; }
+.info { position: absolute; right: max(24px, 5vw); bottom: 8vh; text-align: right; max-width: 300px; }
+.info h1 { margin: 0; font-size: clamp(24px, 2.6vw, 38px); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.info p { margin: 6px 0 0; font-size: 15px; opacity: .92; }
+.dots { display: flex; gap: 9px; justify-content: flex-end; margin-top: 16px; }
+.dots button { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: transparent; cursor: pointer; }
+.dots button.on { background: #fff; }
+.dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .stat { left: 20px; bottom: 15vh; } .info { right: 20px; bottom: 15vh; max-width: 46vw; } .info p { display: none; }
+  .stat span { max-width: 40vw; letter-spacing: .16em; } .word { font-size: 36vw; }
+}
+@media (prefers-reduced-motion: reduce) { .track { height: 100svh; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-spin">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll to change flavor</p>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <p class="word" id="word" aria-hidden="true">GUAVA</p>
+    <p class="tagline brand">Ola · Miami sparkling · made-up brand</p>
+    <div class="stat"><b id="num">228</b><span>mg vitamin C per 100 g of fruit</span></div>
+    <div class="info" aria-live="polite"><h1 id="name">Guava</h1><p id="note">Pink guava, a little lime.</p><div class="dots" id="dots"></div></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { FLAVORS, makeCan, makeEnv, labelTextures, sliceCanvas, softShadow } from './can.js';
+
+const stage = document.getElementById('stage'), track = document.getElementById('track');
+const word = document.getElementById('word'), nameEl = document.getElementById('name'), noteEl = document.getElementById('note'), numEl = document.getElementById('num'), dots = document.getElementById('dots');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+stage.insertBefore(renderer.domElement, word.nextSibling);
+
+const scene = new THREE.Scene(); scene.environment = makeEnv(THREE, renderer);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+
+const textures = labelTextures(THREE, renderer);
+const can = makeCan(THREE, textures[0]); can.group.rotation.z = -0.14; scene.add(can.group);
+const shadow = softShadow(THREE); shadow.position.y = -2.25; scene.add(shadow);
+
+// floating fruit: flat slices that drift around the can and swap with each flavor
+const sliceTex = FLAVORS.map(f => { const t = new THREE.CanvasTexture(sliceCanvas(f)); t.colorSpace = THREE.SRGBColorSpace; return t; });
+const spots = [[-2.9, 1.5, -1.2, .95], [2.7, 1.9, -1.6, .8], [-3.2, -0.4, 0.8, .7], [3.3, 0.1, 0.6, .9], [-3.9, 0.1, -2.4, .6], [3.9, 0.6, -2.6, .55], [-1.5, 2.5, -2.2, .5], [1.6, -2.3, 1.4, .5], [0.4, 2.7, -3, .42]];
+const fruit = spots.map((s, i) => {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), new THREE.MeshBasicMaterial({ map: sliceTex[0], transparent: true, side: THREE.DoubleSide }));
+  m.userData = { home: s, phase: i * 1.7, k: 1 }; m.scale.setScalar(s[3]); scene.add(m); return m;
+});
+
+let cur = -1, numNow = FLAVORS[0].stat, numTo = numNow, pop = 1;
+FLAVORS.forEach((f, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', f.name);
+  b.onclick = () => { const max = track.offsetHeight - innerHeight; scrollTo({ top: track.offsetTop + max * ((i + 0.5) / FLAVORS.length), behavior: reduce ? 'auto' : 'smooth' }); if (reduce) setFlavor(i); };
+  dots.appendChild(b);
+});
+function setFlavor(i) {
+  if (i === cur) return; const first = cur < 0; cur = i; const f = FLAVORS[i];
+  can.sleeve.map = textures[i]; can.sleeve.needsUpdate = true;
+  fruit.forEach(m => { m.material.map = sliceTex[i]; }); pop = first ? 1 : 0;
+  stage.style.setProperty('--bg', f.bg);
+  if (first) word.textContent = f.name.split(' ')[0].toUpperCase();
+  else { word.classList.add('swap'); setTimeout(() => { word.textContent = f.name.split(' ')[0].toUpperCase(); word.classList.remove('swap'); }, 260); }
+  nameEl.textContent = f.name; noteEl.textContent = f.note; numTo = f.stat;
+  [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
+}
+setFlavor(0);
+
+let spinTo = 0, spinNow = 0, prog = 0;
+function onScroll() {
+  const max = track.offsetHeight - innerHeight; prog = max > 0 ? Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max)) : 0;
+  const n = FLAVORS.length; spinTo = prog * Math.PI * 2 * n; setFlavor(Math.min(n - 1, Math.floor(prog * n)));
+  if (prog > 0.03) document.getElementById('hint').classList.add('gone');
+}
+addEventListener('scroll', onScroll, { passive: true });
+
+function size() {
+  const W = stage.clientWidth, H = stage.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H;
+  camera.position.set(0, 0, W / H < 0.8 ? 13.5 : 8.6); camera.updateProjectionMatrix();
+}
+addEventListener('resize', size); size(); onScroll();
+
+function frame(t) {
+  spinNow += (spinTo - spinNow) * 0.1;
+  can.group.rotation.y = spinNow + Math.PI / 2 - 0.3; can.group.rotation.x = Math.sin(prog * Math.PI * FLAVORS.length) * 0.14;
+  can.group.position.y = reduce ? 0 : Math.sin(t / 900) * 0.07;
+  pop += (1 - pop) * 0.09;
+  const narrow = camera.aspect < 0.8;
+  fruit.forEach(m => {
+    const h = m.userData.home, a = t / 1400 + m.userData.phase, sx = narrow ? 0.55 : 1;
+    m.position.set(h[0] * sx + Math.sin(a) * 0.12, h[1] * (narrow ? 1.35 : 1) + Math.cos(a * 0.8) * 0.16 - (spinTo - spinNow) * 0.12 * h[3], h[2]);
+    m.rotation.set(Math.sin(a * 0.6) * 0.5, Math.cos(a * 0.5) * 0.6 + spinNow * 0.25, a * 0.3);
+    m.scale.setScalar(h[3] * pop);
+  });
+  if (Math.abs(numTo - numNow) > 0.5) { numNow += (numTo - numNow) * 0.12; numEl.textContent = Math.round(numNow); } else if (numNow !== numTo) { numNow = numTo; numEl.textContent = numTo; }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

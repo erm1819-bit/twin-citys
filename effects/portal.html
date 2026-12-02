@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letter portal · Twin Citys effects</title>
+<meta name="description" content="The whole site sits inside one word. Scroll and you fly through a letter into the photo.">
+<link rel="stylesheet" href="fx.css">
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+.track { position: relative; height: 420vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0b0b; }
+.stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage svg text { font-family: var(--font); font-weight: 900; letter-spacing: -.02em; }
+.small { position: absolute; left: 0; right: 0; text-align: center; color: #0b0b0b; transition: opacity .3s; }
+.small.t { top: 24%; } .small.b { bottom: 24%; font-size: 14px; letter-spacing: .02em; text-transform: none; font-weight: 400; }
+.end { position: absolute; left: max(24px, 6vw); right: max(24px, 6vw); bottom: calc(13vh + env(safe-area-inset-bottom, 0px)); color: #fff; opacity: 0; translate: 0 24px; transition: opacity .6s, translate .6s var(--ease); text-shadow: 0 2px 30px rgba(0,0,0,.5); }
+.end.on { opacity: 1; translate: 0 0; }
+.end h1 { margin: 10px 0 0; max-width: 12ch; font-size: clamp(38px, 6.4vw, 96px); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
+.end a { display: inline-flex; align-items: center; min-height: 50px; margin-top: 22px; padding: 0 26px; border-radius: 999px; background: #fff; color: #0b0b0b; text-decoration: none; text-shadow: none; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .track { height: 100svh; } .stage svg, .small { display: none; } .end { opacity: 1; translate: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-portal">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll to step inside</p>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <img id="photo" src="media/built.webp" alt="The causeway into Brickell at dusk">
+    <svg id="svg" aria-hidden="true">
+      <defs><mask id="m"><rect width="100%" height="100%" fill="#fff"/><g id="grp"><text id="word" text-anchor="middle" fill="#000">MIAMI</text></g></mask></defs>
+      <rect width="100%" height="100%" fill="#e8e3d9" mask="url(#m)"/>
+    </svg>
+    <p class="tagline small t" id="s1">Causeway Tours · made-up company</p>
+    <p class="tagline small b" id="s2">The whole city is inside this word.</p>
+    <div class="end" id="end"><p class="tagline">Sunset rides, every evening</p><h1>You're already here.</h1><a href="https://twincitys.net/start/?from=effects-portal">Book a ride</a></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var track = document.getElementById('track'), stage = document.getElementById('stage'), svg = document.getElementById('svg'), word = document.getElementById('word'), grp = document.getElementById('grp');
+  var photo = document.getElementById('photo'), end = document.getElementById('end'), s1 = document.getElementById('s1'), s2 = document.getElementById('s2');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var W, H, ox, oy, now = 0, to = 0;
+  function size() {
+    W = stage.clientWidth; H = stage.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    grp.removeAttribute('transform'); word.setAttribute('font-size', 100); word.setAttribute('x', W / 2); word.setAttribute('y', H / 2);
+    var fs = 100 * (W * 0.9) / word.getBBox().width; word.setAttribute('font-size', fs); word.setAttribute('y', H / 2 + fs * 0.36);
+    // we fly in through the upright of the first "I": it is one solid stroke, so the photo fills the screen
+    var c = word.getExtentOfChar(1); ox = c.x + c.width / 2; oy = H / 2;
+  }
+  function onScroll() { var max = track.offsetHeight - innerHeight; to = max > 0 ? Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max)) : 0; if (to > 0.03) document.getElementById('hint').classList.add('gone'); }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', size);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { size(); onScroll(); });
+  size(); onScroll();
+  (function frame() {
+    now += (to - now) * 0.12; var p = Math.min(1, now / 0.78), s = Math.exp(p * p * Math.log(90));
+    grp.setAttribute('transform', 'translate(' + ox + ' ' + oy + ') scale(' + s + ') translate(' + (-ox) + ' ' + (-oy) + ')');
+    svg.style.display = p >= 1 ? 'none' : '';
+    photo.style.transform = 'scale(' + (1.25 - 0.25 * p) + ')';
+    s1.style.opacity = s2.style.opacity = Math.max(0, 1 - now * 9);
+    end.classList.toggle('on', now > 0.8);
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

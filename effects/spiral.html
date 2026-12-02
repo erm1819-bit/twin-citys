@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiral gallery · Twin Citys effects</title>
+<meta name="description" content="Your photos wrap into a giant spiral that spins when you drag it.">
+<link rel="stylesheet" href="fx.css">
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; overflow: hidden; }
+.stage { position: fixed; inset: 0; background: #e9efe2; color: #16210f; overflow: hidden; touch-action: none; cursor: grab; perspective: 2200px; user-select: none; -webkit-user-select: none; }
+.stage.drag { cursor: grabbing; }
+.scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-9deg) rotateZ(-7deg); }
+.title { position: absolute; left: 0; top: 0; margin: 0; width: 90vw; translate: -50% -50%; text-align: center; font-size: clamp(64px, 15vw, 240px); font-weight: 800; letter-spacing: -.05em; line-height: .82; pointer-events: none; }
+.card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); border-radius: 6px; overflow: hidden; background: #cfd8c4; box-shadow: 0 10px 30px rgba(22,33,15,.18); will-change: transform; }
+.card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.who { position: absolute; left: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.list { display: none; }
+@media (prefers-reduced-motion: reduce) { .scene { display: none; } .stage { overflow: auto; cursor: auto; touch-action: auto; } .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 90px 20px 40px; } .list img { width: 100%; border-radius: 6px; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="https://twincitys.net/start/?from=effects-spiral">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Drag to spin</p>
+
+<div class="stage" id="stage">
+  <div class="scene" id="scene"><h1 class="title">Fresh<br>daily</h1></div>
+  <p class="tagline who">Photos from our client work</p>
+  <div class="list" id="list"></div>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage'), scene = document.getElementById('scene');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = 30, STEP = 36, cards = [], angle = 0, vel = 0.25, dragging = false, lastX = 0, idle = 0, R, CW, CH, PITCH;
+  for (var i = 0; i < N; i++) {
+    var n = ('0' + (i % 19 + 1)).slice(-2);
+    if (reduce) { var im = new Image(); im.src = 'media/p' + n + '.webp'; im.alt = ''; document.getElementById('list').appendChild(im); continue; }
+    var d = document.createElement('div'); d.className = 'card'; d.innerHTML = '<img src="media/p' + n + '.webp" alt="" draggable="false">'; scene.appendChild(d); cards.push(d);
+  }
+  if (reduce) return;
+  function size() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    R = Math.min(W * 0.36, 400, H * 0.5); CW = Math.max(84, Math.min(200, R * 0.5)); CH = CW * 0.75; PITCH = CH * 1.55;   // PITCH = rise per full turn
+    stage.style.setProperty('--cw', CW + 'px'); stage.style.setProperty('--ch', CH + 'px');
+  }
+  addEventListener('resize', size); size();
+  stage.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); document.getElementById('hint').classList.add('gone'); });
+  stage.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.32; angle += vel; });
+  function up() { dragging = false; stage.classList.remove('drag'); idle = performance.now(); }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (e) { vel += (e.deltaY + e.deltaX) * 0.02; }, { passive: true });
+  var TURNS = N * STEP / 360, TOTAL = TURNS * 1;
+  (function frame(t) {
+    if (!dragging) { angle += vel; vel *= 0.955; if (Math.abs(vel) < 0.22) vel += (0.22 * (vel < 0 ? -1 : 1) - vel) * 0.05; }
+    for (var i = 0; i < N; i++) {
+      // each card sits on the spiral; turning it also slides it along, so the ribbon never runs out
+      var turns = ((i * STEP + angle) / 360 % TURNS + TURNS) % TURNS, a = turns * 360, y = (turns - TURNS / 2) * PITCH;
+      var edge = Math.min(1, Math.min(turns, TURNS - turns) * 3);
+      cards[i].style.transform = 'translateY(' + y + 'px) rotateY(' + a + 'deg) translateZ(' + R + 'px)';
+      cards[i].style.opacity = edge;
+    }
+    requestAnimationFrame(frame);
+  })(0);
+})();
+</script>
+</body>
+</html>
