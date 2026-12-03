@@ -43,7 +43,7 @@ T = {
    p='Las marcas de relojes desarman sus relojes en pantalla, pieza por pieza. Podemos hacer lo mismo con lo que tú vendes. Sigue bajando.',
    h2='Armada otra vez, con la taza lista.',
    p2='Esta cafetera es inventada, hecha en 3D para esta página. La tuya sería la de verdad.',
-   cta='Pide un concepto gratis de tu página de inicio', href='/es/empezar/?effect=Breakdown',
+   cta='Pide tu concepto gratis', href='/es/empezar/?effect=Breakdown',
    readout='CAFETAL · marca inventada',
    parts=[('Calientatazas', 'Las tazas siguen calientes entre pedidos'),
           ('Tanque de 2 litros', 'Se llena una vez por turno'),
@@ -81,7 +81,10 @@ CSS = r"""
 .brk__tag[data-side="l"] span { text-align: right; }
 .brk__list { display: none; }
 @media (max-width: 760px) {
-  .brk__copy { right: max(var(--gutter), env(safe-area-inset-right, 0px)); max-width: none; top: max(76px, calc(env(safe-area-inset-top, 0px) + 68px)); }
+  .brk__copy { right: max(var(--gutter), env(safe-area-inset-right, 0px)); max-width: none; top: max(114px, calc(env(safe-area-inset-top, 0px) + 106px)); }
+  .brk.is-open .brk__copy--start { opacity: 0; }
+  .brk__copy h2 { font-size: 28px; }
+  .brk__cta { min-height: 44px; height: auto; padding: 10px 20px; line-height: 1.3; }
   .brk__copy p { font-size: 14px; }
   .brk__tag s, .brk__tag span { display: none; }
   .brk__list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(52px, calc(env(safe-area-inset-bottom, 0px) + 46px)); margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.3; opacity: 0; transition: opacity .35s ease; }
@@ -102,7 +105,7 @@ JS = r"""
   var sec = document.getElementById('brk'); if (!sec || !document.createElement('canvas').getContext) return;
   var cv = sec.querySelector('.brk__cv'), ctx = cv.getContext('2d'), pin = sec.querySelector('.brk__pin');
   var tags = [].slice.call(sec.querySelectorAll('.brk__tag')), count = sec.querySelector('.brk__readout b');
-  var NM = %(nm)d, NC = %(nc)d, IW = 960, IH = 540;
+  var NM = __NM__, NC = __NC__, IW = 960, IH = 540;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var main = [], cup = [], started = false, cur = -1, W = 0, H = 0, dpr = 1, geo = null, edge = null;
   function src(k, i) { return 'media/brk/' + k + '-' + (i < 10 ? '0' : '') + i + '.webp'; }
@@ -125,10 +128,11 @@ JS = r"""
     var r = pin.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var s, narrow = W / H < 1.15;
-    if (!narrow) s = Math.max(W / IW, H / IH); else s = Math.min(W / (IW * 0.44), (H * 0.62) / IH);
+    var top = 64; // keep the top part clear of the menu bar
+    if (!narrow) s = Math.max(W / IW, (H - top) / IH); else s = Math.min(W / (IW * 0.48), (H * 0.56) / IH);
     var dw = IW * s, dh = IH * s, cx = narrow ? 0.555 : 0.5;
     var x = Math.min(0, Math.max(W - dw, W / 2 - cx * dw)); if (dw < W) x = (W - dw) / 2;
-    var y = narrow ? Math.max(0, H * 0.5 - dh * 0.5 + H * 0.02) : (H - dh) / 2;
+    var y = narrow ? H * 0.40 - dh * 0.18 : Math.max(H - dh, Math.min(top, (H - dh) / 2 + top));
     geo = { s: s, x: x, y: y, w: dw, h: dh, narrow: narrow };
     placeTags(); cur = -1; paint(true);
   }
@@ -165,7 +169,7 @@ JS = r"""
     ctx.fillStyle = edge[1]; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = edge[0]; ctx.fillRect(0, 0, W, geo.y + 2);
     ctx.drawImage(im, geo.x, geo.y, geo.w, geo.h);
-    if (geo.narrow) {
+    if (geo.y > 0) {
       var g = ctx.createLinearGradient(0, geo.y, 0, geo.y + 40); g.addColorStop(0, edge[0]); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, geo.y, W, 40);
       g = ctx.createLinearGradient(0, geo.y + geo.h - 40, 0, geo.y + geo.h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, edge[1]); ctx.fillStyle = g; ctx.fillRect(0, geo.y + geo.h - 40, W, 40);
     }
@@ -214,7 +218,7 @@ def block(lang):
       <p class="brk__readout">{t['readout']}<b></b></p>
     </div>
   </section>
-{(JS % dict(nm=N_MAIN, nc=N_CUP)).strip()}
+{JS.replace('__NM__', str(N_MAIN)).replace('__NC__', str(N_CUP)).strip()}
 <!-- brk:end -->"""
     return html
 
