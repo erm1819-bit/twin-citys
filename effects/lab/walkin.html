@@ -48,12 +48,13 @@ html, body { height: 100%; } body { background: #120d0a; overflow: hidden; }
   <section class="page" id="p-visit" aria-labelledby="h-visit"><p class="tagline">Visit</p><h2 id="h-visit">Find the door.</h2><p>Open Tuesday to Sunday, 9 AM to 7 PM. Street parking out front. Look for the pole.</p><button class="back" type="button">← Back to the room</button></section>
 </main>
 
-<script src="lab.js" data-note="Engine preview · real rooms · all four camera moves are 480p drafts · not public"></script>
+<script src="lab.js" data-note="Engine preview · real rooms · 480p drafts · tap during a move to skip · not public"></script>
 <script>
 (function () {
   // One clip in and one clip back per spot. Real art drops in by replacing the files in media/ with the same names.
   var SPOTS = ['menu', 'order', 'about', 'visit'], room = document.getElementById('room'), still = document.getElementById('still'), clip = document.getElementById('clip');
   var cache = {}, at = null, busy = false, reduce = window.LAB.reduce;
+  var RATE = 1.35;   // the clips are filmed slow; on the page they play a little faster
   var HAS = { menu: true, order: true, about: true, visit: true };   // spots that have a camera-move clip
   function file(k, back) { return 'media/walkin-' + k + (back ? '-back' : '') + '.mp4'; }
   // fetch a clip ahead of time so the click plays at once
@@ -64,6 +65,7 @@ html, body { height: 100%; } body { background: #120d0a; overflow: hidden; }
       var pre = new Image(); pre.src = endStill;
       clip.src = src; clip.currentTime = 0;
       clip.onplaying = function () { clip.classList.add('on'); };
+      clip.playbackRate = RATE;
       clip.onended = function () { still.src = endStill; var fin = function () { clip.classList.remove('on'); done(); }; if (still.decode) still.decode().then(fin, fin); else fin(); };
       var p = clip.play(); if (p && p.catch) p.catch(function () { still.src = endStill; clip.classList.remove('on'); done(); });
     });
@@ -79,6 +81,8 @@ html, body { height: 100%; } body { background: #120d0a; overflow: hidden; }
   });
   [].forEach.call(document.querySelectorAll('.back'), function (b) { b.addEventListener('click', back); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') back(); });
+  // a tap or click during a camera move skips to where it is going
+  room.addEventListener('click', function (e) { if (!busy || !clip.classList.contains('on') || !isFinite(clip.duration)) return; if (e.target.closest('button')) return; clip.currentTime = Math.max(0, clip.duration - 0.04); });
   window.__walkin = { go: go, back: back, spots: SPOTS };
 })();
 </script>
