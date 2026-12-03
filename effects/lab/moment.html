@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One cinematic moment · engine preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fx.css">
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+body { background: #f4efe6; color: #24201a; }
+.calm { max-width: 1080px; margin: 0 auto; padding: clamp(110px, 16vh, 170px) max(22px, 5vw) clamp(50px, 8vw, 90px); }
+.calm .tagline { color: #8a6a3c; }
+.calm h1 { margin: 12px 0 16px; max-width: 14ch; font-size: clamp(38px, 6vw, 84px); font-weight: 800; letter-spacing: -.04em; line-height: .96; }
+.calm h2 { margin: 10px 0 12px; max-width: 18ch; font-size: clamp(28px, 4vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.calm p { margin: 0 0 20px; max-width: 52ch; font-size: clamp(16px, 1.4vw, 19px); color: #5d5446; }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #24201a; color: #f4efe6; font-weight: 700; text-decoration: none; }
+.calm figure { margin: clamp(30px, 5vw, 56px) 0 0; overflow: hidden; border-radius: 24px; aspect-ratio: 16 / 9; } .calm figure img { width: 100%; height: 100%; object-fit: cover; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 26px; } .trio div { padding: 22px; border-radius: 18px; background: #fffaf2; border: 1px solid rgba(36,32,26,.1); } .trio b { display: block; font-size: 18px; } .trio span { font-size: 15px; color: #5d5446; }
+.track { position: relative; height: 420vh; background: #0f0d0a; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff8ea; }
+#seq, .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,13,10,.55), rgba(15,13,10,.08) 50%, rgba(15,13,10,.3)); }
+.line { position: absolute; top: 50%; margin: 0; max-width: min(11ch, 86vw); font-size: clamp(40px, 7.4vw, 112px); font-weight: 800; letter-spacing: -.04em; line-height: .94; text-shadow: 0 4px 30px rgba(0,0,0,.45); opacity: 0; translate: 0 -50%; }
+.line.l { left: max(22px, 6vw); } .line.c { left: 50%; translate: -50% -50%; text-align: center; } .line.r { right: max(22px, 6vw); text-align: right; }
+.line a { display: inline-flex; align-items: center; min-height: 52px; margin-top: 18px; padding: 0 28px; border-radius: 999px; background: #fff8ea; color: #0f0d0a; font-size: 16px; font-weight: 700; letter-spacing: 0; text-decoration: none; text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: auto; min-height: 100svh; display: grid; align-content: center; gap: 26px; padding: 90px max(22px, 6vw); } #seq { display: none; } .line { position: static; opacity: 1; translate: none !important; text-align: left !important; font-size: clamp(32px, 6vw, 64px); max-width: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Engine previews</a><a class="go" href="/start/?effect=One%20cinematic%20moment">Get this <span>on your site</span></a></div>
+<a class="want" href="/start/?effect=One%20cinematic%20moment">Want this on your site? Get a free homepage concept →</a>
+
+<section class="calm">
+  <p class="tagline">Jardín Salon · made-up salon</p>
+  <h1>Hair, done slowly.</h1>
+  <p>A small salon in Coconut Grove. One chair at a time, no rushing, and coffee while you wait.</p>
+  <a class="btn" href="#book">Book a visit</a>
+  <figure><img src="../media/p13.webp" alt="A quiet terrace at sunset"></figure>
+</section>
+<section class="calm" style="padding-top:0">
+  <p class="tagline">What we do</p>
+  <h2>Three things, done well.</h2>
+  <div class="trio"><div><b>Cuts</b><span>Shaped for how your hair really falls.</span></div><div><b>Color</b><span>Soft, lived-in, easy to grow out.</span></div><div><b>Care</b><span>Treatments that fix, not just shine.</span></div></div>
+</section>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <img id="first" src="media/moment/001.webp" alt="The courtyard of the new Jardín Salon location">
+    <canvas id="seq" aria-hidden="true"></canvas>
+    <div class="veil"></div>
+    <p class="line l" id="l1">A new chapter begins.</p>
+    <p class="line c" id="l2">Opening soon.</p>
+    <p class="line r" id="l3">Book your spot.<br><a href="#book">Join the list</a></p>
+  </div>
+</div>
+
+<section class="calm" id="book">
+  <p class="tagline">Second location · Coral Gables</p>
+  <h2>Be one of the first through the door.</h2>
+  <p>Leave your name and we'll text you the week we open, with a first-visit gift.</p>
+  <a class="btn" href="/start/?effect=One%20cinematic%20moment">Join the list</a>
+  <p style="margin-top:26px;font-size:12px">Jardín Salon is a made-up salon for this demo. On your site this would be your business and your new space.</p>
+</section>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="lab.js" data-note="Engine preview · stand-in frames made from one photo · not public"></script>
+<script>
+(function () {
+  if (window.LAB.reduce || !window.gsap) return;
+  // The push-in is a numbered run of pictures drawn to one canvas. Real art: replace media/moment/001…NNN.webp and set N.
+  var N = 60, cv = document.getElementById('seq'), cx = cv.getContext('2d'), F = [], want = 0, shown = -1, D = Math.min(devicePixelRatio || 1, 2);
+  function src(i) { return 'media/moment/' + ('00' + (i + 1)).slice(-3) + '.webp'; }
+  function size() { cv.width = cv.clientWidth * D; cv.height = cv.clientHeight * D; shown = -1; paint(); }
+  function paint() { var i = want; while (i > 0 && !(F[i] && F[i].ok)) i--; var im = F[i]; if (!im || !im.ok || i === shown && cv.dataset.w == cv.width) return; shown = i; cv.dataset.w = cv.width;
+    var s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); }
+  // load every 4th picture first so scrubbing works early, then fill in the rest
+  var order = []; [4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (order.indexOf(i) < 0) order.push(i); });
+  var q = 0; function next() { if (q >= order.length) return; var i = order[q++], im = new Image(); F[i] = im; im.onload = function () { im.ok = true; if (Math.abs(i - want) < 4) paint(); next(); }; im.onerror = next; im.src = src(i); }
+  var started = false; function start() { if (started) return; started = true; for (var k = 0; k < 4; k++) next(); }
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) start(); }, { rootMargin: '150% 0px' }).observe(cv);
+  addEventListener('resize', size); size();
+
+  gsap.registerPlugin(ScrollTrigger);
+  var st = { f: 0 };
+  var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#track', start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
+  tl.to(st, { f: N - 1, duration: 1, onUpdate: function () { want = Math.round(st.f); paint(); } }, 0);
+  [['#l1', 0.06, -40], ['#l2', 0.38, 0], ['#l3', 0.7, 40]].forEach(function (a, i) {
+    tl.fromTo(a[0], { opacity: 0, x: a[2] }, { opacity: 1, x: 0, duration: 0.08, ease: 'power2.out' }, a[1]);
+    if (i < 2) tl.to(a[0], { opacity: 0, x: -a[2] * 0.5, duration: 0.07 }, a[1] + 0.22);
+  });
+  tl.to({}, { duration: 0.001 }, 1);
+})();
+</script>
+<script src="../fx.js" data-effect="One cinematic moment"></script>
+</body>
+</html>

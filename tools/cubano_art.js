@@ -1,8 +1,8 @@
-// Draws the seven Cubano layers for effects/pulls.html and saves them as transparent WebP files.
-// Run: node tools/cubano_art.js   (needs playwright; writes effects/media/cubano-1..7.webp)
+// Draws the seven Cubano layers for effects/lab/pulls.html and saves them as transparent WebP files.
+// Run: node tools/cubano_art.js   (needs playwright; writes effects/lab/media/cubano-1..7.webp)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
-const OUT = path.join(__dirname, '..', 'effects', 'media');
+const OUT = path.join(__dirname, '..', 'effects', 'lab', 'media');
 const TMP = process.env.CUB_TMP || '/tmp/cubano';
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const R = (a, b) => a + rnd() * (b - a);

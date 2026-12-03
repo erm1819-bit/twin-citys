@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk-in navigation · engine preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../fx.css">
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+html, body { height: 100%; } body { background: #120d0a; overflow: hidden; }
+.room { position: fixed; inset: 0; background: #120d0a; color: #fff6e8; }
+.room img, .room video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.room video { opacity: 0; } .room video.on { opacity: 1; }
+.room img { transition: opacity .5s; }
+.shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,3,.78), rgba(10,6,3,.1) 55%, rgba(10,6,3,.35)); transition: opacity .5s; }
+.home { position: absolute; left: 0; right: 0; bottom: calc(8vh + env(safe-area-inset-bottom, 0px)); padding: 0 max(22px, 6vw); transition: opacity .35s, translate .35s; }
+.home .tagline { color: #f2c14e; }
+.home h1 { margin: 10px 0 22px; max-width: 12ch; font-size: clamp(38px, 7vw, 92px); font-weight: 800; letter-spacing: -.04em; line-height: .94; }
+.home nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.home nav button, .back { min-height: 50px; padding: 0 24px; border: 1.5px solid rgba(255,246,232,.7); border-radius: 999px; background: rgba(18,13,10,.35); color: inherit; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .2s, color .2s; }
+.home nav button:hover, .home nav button:focus-visible, .back:hover { background: #fff6e8; color: #120d0a; }
+.busy .home, .at .home { opacity: 0; translate: 0 16px; pointer-events: none; }
+.page { position: absolute; right: max(20px, 6vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100vw - 40px)); padding: 26px 26px 28px; border-radius: 22px; background: rgba(255,248,236,.94); color: #23160e; opacity: 0; translate: 0 22px; pointer-events: none; transition: opacity .4s, translate .4s; }
+.page.on { opacity: 1; translate: 0 0; pointer-events: auto; }
+.page .tagline { color: #a4401f; } .page h2 { margin: 8px 0 10px; font-size: clamp(26px, 3.2vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.page p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: #5a4335; } .page ul { margin: 0 0 8px; padding: 0; list-style: none; font-size: 15px; } .page li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(35,22,14,.12); }
+.page .back { margin-top: 12px; border-color: #23160e; background: none; color: #23160e; } .page .back:hover { background: #23160e; color: #fff8ec; }
+@media (max-width: 640px) { .page { left: 14px; right: 14px; width: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } .home { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Engine previews</a><a class="go" href="/start/?effect=Walk-in%20navigation">Get this <span>on your site</span></a></div>
+<a class="want" href="/start/?effect=Walk-in%20navigation">Want this on your site? Get a free homepage concept →</a>
+
+<main class="room" id="room">
+  <img id="still" src="media/walkin-home.jpg" alt="A table by the window at Ventanita Café, with a cafecito and a pastelito">
+  <video id="clip" muted playsinline preload="none" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <div class="home" id="home">
+    <p class="tagline">Ventanita Café · made-up shop</p>
+    <h1>Come on in.</h1>
+    <nav aria-label="Sections"><button type="button" data-go="menu">Menu</button><button type="button" data-go="order">Order</button><button type="button" data-go="about">About</button><button type="button" data-go="visit">Visit</button></nav>
+  </div>
+  <section class="page" id="p-menu" aria-labelledby="h-menu"><p class="tagline">Menu</p><h2 id="h-menu">On the board today.</h2><ul><li>Cafecito <span>single or colada</span></li><li>Pastelito de guayaba <span>baked at 6 AM</span></li><li>Tostada with butter <span>pressed flat</span></li></ul><button class="back" type="button">← Back to the room</button></section>
+  <section class="page" id="p-order" aria-labelledby="h-order"><p class="tagline">Order</p><h2 id="h-order">Ready when you walk up.</h2><p>Order ahead and pick it up at the window. No line, no waiting on a hot sidewalk.</p><button class="back" type="button">← Back to the room</button></section>
+  <section class="page" id="p-about" aria-labelledby="h-about"><p class="tagline">About</p><h2 id="h-about">Same recipe since day one.</h2><p>A family window on Calle Ocho. The guava filling is still made in the back, in the same pot.</p><button class="back" type="button">← Back to the room</button></section>
+  <section class="page" id="p-visit" aria-labelledby="h-visit"><p class="tagline">Visit</p><h2 id="h-visit">Find the window.</h2><p>Open every day, 6 AM to 6 PM. Street parking out front, and the corner table is the good one.</p><button class="back" type="button">← Back to the room</button></section>
+</main>
+
+<script src="lab.js" data-note="Engine preview · stand-in clips made from one photo · not public"></script>
+<script>
+(function () {
+  // One clip in and one clip back per spot. Real art drops in by replacing the files in media/ with the same names.
+  var SPOTS = ['menu', 'order', 'about', 'visit'], room = document.getElementById('room'), still = document.getElementById('still'), clip = document.getElementById('clip');
+  var cache = {}, at = null, busy = false, reduce = window.LAB.reduce;
+  function file(k, back) { return 'media/walkin-' + k + (back ? '-back' : '') + '.mp4'; }
+  // fetch a clip ahead of time so the click plays at once
+  function warm(k, back) { var u = file(k, back); if (cache[u] || reduce) return cache[u]; return cache[u] = fetch(u).then(function (r) { return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return u; }); }
+  function play(k, back, endStill, done) {
+    if (reduce) { still.src = endStill; done(); return; }
+    Promise.resolve(warm(k, back)).then(function (src) {
+      var pre = new Image(); pre.src = endStill;
+      clip.src = src; clip.currentTime = 0;
+      clip.onplaying = function () { clip.classList.add('on'); };
+      clip.onended = function () { still.src = endStill; var fin = function () { clip.classList.remove('on'); done(); }; if (still.decode) still.decode().then(fin, fin); else fin(); };
+      var p = clip.play(); if (p && p.catch) p.catch(function () { still.src = endStill; clip.classList.remove('on'); done(); });
+    });
+  }
+  function go(k) { if (busy || at) return; busy = true; room.classList.add('busy'); warm(k, true);
+    play(k, false, 'media/walkin-' + k + '.jpg', function () { busy = false; at = k; room.classList.remove('busy'); room.classList.add('at'); var pg = document.getElementById('p-' + k); pg.classList.add('on'); pg.querySelector('.back').focus({ preventScroll: true }); }); }
+  function back() { if (busy || !at) return; var k = at; busy = true; document.getElementById('p-' + k).classList.remove('on'); room.classList.add('busy');
+    play(k, true, 'media/walkin-home.jpg', function () { busy = false; at = null; room.classList.remove('busy', 'at'); var b = document.querySelector('[data-go="' + k + '"]'); if (b) b.focus({ preventScroll: true }); }); }
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+    var k = b.dataset.go, w = function () { warm(k); };
+    b.addEventListener('pointerenter', w); b.addEventListener('touchstart', w, { passive: true }); b.addEventListener('focus', w);
+    b.addEventListener('click', function () { go(k); });
+  });
+  [].forEach.call(document.querySelectorAll('.back'), function (b) { b.addEventListener('click', back); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') back(); });
+  window.__walkin = { go: go, back: back, spots: SPOTS };
+})();
+</script>
+<script src="../fx.js" data-effect="Walk-in navigation"></script>
+</body>
+</html>

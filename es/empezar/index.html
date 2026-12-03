@@ -14,8 +14,6 @@
 <meta name="theme-color" content="#0b0b0b">
 <title>Formulario de proyecto Twin Citys</title>
 <style>
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-
 :root {
   color-scheme: dark;
   --black: #0b0b0b;
@@ -492,7 +490,7 @@ document.querySelectorAll('.lang').forEach(function (t) {
 (function () {
   try {
     var e = new URLSearchParams(location.search).get('effect'); if (!e) return;
-    e = e.replace(/[^A-Za-z0-9 &\/\-]/g, '').slice(0, 40).trim(); if (!e) return;
+    e = e.replace(/[^A-Za-z0-9 \-]/g, '').slice(0, 40).trim(); if (!e) return;
     var h = document.getElementById('f-effect'), a = document.getElementById('f-about');
     if (h) { h.value = e; h.disabled = false; }
     if (a && !a.value) { a.value = 'Me gustó el efecto ' + e + '.'; a.dispatchEvent(new Event('input', { bubbles: true })); }
