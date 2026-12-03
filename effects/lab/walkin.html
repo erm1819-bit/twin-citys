@@ -48,17 +48,18 @@ html, body { height: 100%; } body { background: #120d0a; overflow: hidden; }
   <section class="page" id="p-visit" aria-labelledby="h-visit"><p class="tagline">Visit</p><h2 id="h-visit">Find the door.</h2><p>Open Tuesday to Sunday, 9 AM to 7 PM. Street parking out front. Look for the pole.</p><button class="back" type="button">← Back to the room</button></section>
 </main>
 
-<script src="lab.js" data-note="Engine preview · stand-in clips made from one photo · not public"></script>
+<script src="lab.js" data-note="Engine preview · real rooms · only About has its camera move so far (480p draft) · not public"></script>
 <script>
 (function () {
   // One clip in and one clip back per spot. Real art drops in by replacing the files in media/ with the same names.
   var SPOTS = ['menu', 'order', 'about', 'visit'], room = document.getElementById('room'), still = document.getElementById('still'), clip = document.getElementById('clip');
   var cache = {}, at = null, busy = false, reduce = window.LAB.reduce;
+  var HAS = { about: true };   // spots that have a camera-move clip so far; the others cut to their still until their clips are made
   function file(k, back) { return 'media/walkin-' + k + (back ? '-back' : '') + '.mp4'; }
   // fetch a clip ahead of time so the click plays at once
-  function warm(k, back) { var u = file(k, back); if (cache[u] || reduce) return cache[u]; return cache[u] = fetch(u).then(function (r) { return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return u; }); }
+  function warm(k, back) { var u = file(k, back); if (cache[u] || reduce || !HAS[k]) return cache[u]; return cache[u] = fetch(u).then(function (r) { return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return u; }); }
   function play(k, back, endStill, done) {
-    if (reduce) { still.src = endStill; done(); return; }
+    if (reduce || !HAS[k]) { still.src = endStill; done(); return; }
     Promise.resolve(warm(k, back)).then(function (src) {
       var pre = new Image(); pre.src = endStill;
       clip.src = src; clip.currentTime = 0;
