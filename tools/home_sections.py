@@ -210,4 +210,6 @@ def build(lang):
     q = pathlib.Path('effects/lab/home-%s.html' % lang); q.parent.mkdir(exist_ok=True); q.write_text(prev); print('wrote', q)
 
 if __name__ == '__main__':
-    build('en'); build('es')
+    # Dec 3, 2026: Eric took both sections off the homepage (the case files speak for themselves).
+    # This script is kept for reference; running it would put them back.
+    raise SystemExit('Both homepage sections are off by request. Edit this guard to bring them back.')
