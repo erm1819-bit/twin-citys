@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Highlight list · engine preview</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="../fx.css">
+<title>Highlight list · Twin Citys effects</title>
+<meta name="description" content="A list of short lines lights up one at a time as you scroll, each with its own photo popping up beside it. For tonight's specials, services or a contractor's "what we fix" list.">
+<link rel="canonical" href="https://twincitys.net/effects/list.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
 <style>
 body { background: #171210; }
@@ -31,24 +33,24 @@ body { background: #171210; }
 </style>
 </head>
 <body>
-<div class="bar"><a href="index.html">← Engine previews</a><a class="go" href="/start/?effect=Highlight%20list">Get this <span>on your site</span></a></div>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Highlight%20list">Get this <span>on your site</span></a></div>
 <a class="want" href="/start/?effect=Highlight%20list">Want this on your site? Get a free homepage concept →</a>
 
 <header class="intro"><p class="tagline">Casa Brisa · made-up restaurant</p><h1>Tonight we're serving.</h1></header>
 <div class="track" id="track">
   <div class="stage">
     <ol class="lines" id="lines">
-      <li><b>Croquetas de jamón</b><span>Crisp outside, creamy inside, six to a plate.</span><img src="../media/menu-croquetas.webp" alt="" loading="lazy"></li>
-      <li><b>Whole fried snapper</b><span>Caught this morning, with lime and white rice.</span><img src="../media/menu-snapper.webp" alt="" loading="lazy"></li>
-      <li><b>Maduros</b><span>Sweet plantains, fried until the edges go dark.</span><img src="../media/menu-maduros.webp" alt="" loading="lazy"></li>
-      <li><b>Flan de la casa</b><span>Abuela's recipe. We don't change it.</span><img src="../media/menu-flan.webp" alt="" loading="lazy"></li>
+      <li><b>Croquetas de jamón</b><span>Crisp outside, creamy inside, six to a plate.</span><img src="media/menu-croquetas.webp" alt="" loading="lazy"></li>
+      <li><b>Whole fried snapper</b><span>Caught this morning, with lime and white rice.</span><img src="media/menu-snapper.webp" alt="" loading="lazy"></li>
+      <li><b>Maduros</b><span>Sweet plantains, fried until the edges go dark.</span><img src="media/menu-maduros.webp" alt="" loading="lazy"></li>
+      <li><b>Flan de la casa</b><span>Abuela's recipe. We don't change it.</span><img src="media/menu-flan.webp" alt="" loading="lazy"></li>
       <li><b>Cafecito to finish</b><span>On the house if you clean your plate.</span><img src="media/list-cafecito.webp" alt="" loading="lazy"></li>
     </ol>
     <div class="cards" id="cards" aria-hidden="true">
-      <figure style="--r:-2deg"><img src="../media/menu-croquetas.webp" alt=""></figure>
-      <figure style="--r:1.5deg"><img src="../media/menu-snapper.webp" alt=""></figure>
-      <figure style="--r:-1deg"><img src="../media/menu-maduros.webp" alt=""></figure>
-      <figure style="--r:2deg"><img src="../media/menu-flan.webp" alt=""></figure>
+      <figure style="--r:-2deg"><img src="media/menu-croquetas.webp" alt=""></figure>
+      <figure style="--r:1.5deg"><img src="media/menu-snapper.webp" alt=""></figure>
+      <figure style="--r:-1deg"><img src="media/menu-maduros.webp" alt=""></figure>
+      <figure style="--r:2deg"><img src="media/menu-flan.webp" alt=""></figure>
       <figure style="--r:-1.5deg"><img src="media/list-cafecito.webp" alt=""></figure>
     </div>
   </div>
@@ -61,20 +63,20 @@ body { background: #171210; }
   <small>Casa Brisa is a made-up restaurant for this demo. On your site this would be your list and your photos.</small>
 </section>
 
-<script src="../vendor/gsap.min.js"></script>
-<script src="../vendor/ScrollTrigger.min.js"></script>
-<script src="../vendor/lenis.min.js"></script>
-<script src="lab.js" data-note="Preview · real art · not public yet"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="smooth.js"></script>
 <script>
 (function () {
   var li = document.querySelectorAll('#lines li'), fig = document.querySelectorAll('#cards figure'), n = li.length, cur = -1;
   function set(i) { if (i === cur) return; cur = i; for (var k = 0; k < n; k++) { li[k].classList.toggle('on', k === i); fig[k].classList.toggle('on', k === i); } }
-  if (window.LAB.reduce || !window.gsap) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.create({ trigger: '#track', start: 'top top', end: 'bottom bottom', onUpdate: function (s) { set(Math.min(n - 1, Math.floor(s.progress * n))); } });
   set(0);
 })();
 </script>
-<script src="../fx.js" data-effect="Highlight list"></script>
+<script src="fx.js" data-effect="Highlight list"></script>
 </body>
 </html>

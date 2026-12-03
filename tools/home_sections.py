@@ -194,7 +194,7 @@ def put(s, name, html, anchor, before=False):
 
 # The How-it-works walkthrough is held off the live homepages until it has its own photos (HOW_LIVE = True turns it on).
 # Until then it is written only to an unlisted preview copy of each homepage under effects/lab/.
-HOW_LIVE = False
+HOW_LIVE = True
 
 def build(lang):
     t = T[lang]; p = pathlib.Path(t['file']); s = p.read_text()
@@ -203,6 +203,7 @@ def build(lang):
     s = s.replace('@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }\n', '')
     live = put(s, 'sections', '    ' + block(lang, HOW_LIVE), '<span class="spine" aria-hidden="true"></span>')
     p.write_text(live); print('wrote', p)
+    if HOW_LIVE: return
     prev = put(s, 'sections', '    ' + block(lang, True), '<span class="spine" aria-hidden="true"></span>')
     prev = re.sub(r'<link rel="canonical"[^>]*>\n?', '', prev).replace('<head>', '<head>\n<base href="/">\n<meta name="robots" content="noindex, nofollow">', 1)
     prev = re.sub(r'<script data-goatcounter[^>]*></script>\n?', '', prev)

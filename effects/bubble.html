@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ingredient bubble · engine preview</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="../fx.css">
+<title>Ingredient bubble · Twin Citys effects</title>
+<meta name="description" content="The product sits beside a glass bubble full of what goes into it while soap bubbles drift by, then the scene softens so your words are easy to read. For juice, skincare, candles and anything where the ingredients sell.">
+<link rel="canonical" href="https://twincitys.net/effects/bubble.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
 <style>
 body { background: #10261c; }
@@ -33,7 +35,7 @@ body { background: #10261c; }
 </style>
 </head>
 <body>
-<div class="bar"><a href="index.html">← Engine previews</a><a class="go" href="/start/?effect=Ingredient%20bubble">Get this <span>on your site</span></a></div>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Ingredient%20bubble">Get this <span>on your site</span></a></div>
 <p class="hint" id="hint">Scroll</p>
 <a class="want" href="/start/?effect=Ingredient%20bubble">Want this on your site? Get a free homepage concept →</a>
 
@@ -60,14 +62,14 @@ body { background: #10261c; }
   <small>Jugo Claro is a made-up juice bar for this demo. On your site this would be your product and your ingredients.</small>
 </section>
 
-<script src="../vendor/gsap.min.js"></script>
-<script src="../vendor/ScrollTrigger.min.js"></script>
-<script src="../vendor/lenis.min.js"></script>
-<script src="lab.js" data-note="Preview · real art · not public yet"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="smooth.js"></script>
 <script>
 (function () {
   var hint = document.getElementById('hint');
-  if (window.LAB.reduce || !window.gsap) { hint.classList.add('gone'); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) { hint.classList.add('gone'); return; }
   // soap bubbles: a few dozen circles on one small canvas, cheap enough for a phone
   var cv = document.getElementById('air'), cx = cv.getContext('2d'), W, H, D = Math.min(devicePixelRatio || 1, 2), B = [], on = true;
   function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0); }
@@ -94,6 +96,6 @@ body { background: #10261c; }
     .to({}, { duration: 0.001 }, 1);
 })();
 </script>
-<script src="../fx.js" data-effect="Ingredient bubble"></script>
+<script src="fx.js" data-effect="Ingredient bubble"></script>
 </body>
 </html>
