@@ -307,6 +307,7 @@ src="https://www.facebook.com/tr?id=932343113177420&ev=PageView&noscript=1"
         <input type="hidden" name="from_name" value="Twin Citys project form">
         <input type="hidden" name="redirect" value="https://twincitys.net/es/empezar/#sent">
         <input type="hidden" name="language" value="Spanish">
+        <input type="hidden" name="effect" id="f-effect" value="" disabled>
         <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
 
         <section class="step">
@@ -483,6 +484,18 @@ document.querySelectorAll('.lang').forEach(function (t) {
     setTimeout(function () { location.href = t.getAttribute('href') + location.search + location.hash; }, 300);
   });
 });
+</script>
+<script>
+// came from the effects gallery: remember which effect they picked and say so in the form
+(function () {
+  try {
+    var e = new URLSearchParams(location.search).get('effect'); if (!e) return;
+    e = e.replace(/[^A-Za-z0-9 \-]/g, '').slice(0, 40).trim(); if (!e) return;
+    var h = document.getElementById('f-effect'), a = document.getElementById('f-about');
+    if (h) { h.value = e; h.disabled = false; }
+    if (a && !a.value) { a.value = 'Me gustó el efecto ' + e + '.'; a.dispatchEvent(new Event('input', { bubbles: true })); }
+  } catch (x) {}
+})();
 </script>
 </body>
 </html>

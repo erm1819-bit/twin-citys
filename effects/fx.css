@@ -28,3 +28,12 @@ a { color: inherit; }
 
 /* ?clean hides the chrome so previews can be recorded */
 .clean .bar, .clean .hint { display: none; }
+
+/* the small "want this" line: it takes the hint's place once the hint has gone */
+.want { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 99; max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 999px;
+  background: rgba(11,11,11,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(232,227,217,.22);
+  color: #e8e3d9; font-size: 13px; line-height: 1.25; text-align: center; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .6s; }
+.hint.gone ~ .want, .want.on { opacity: 1; pointer-events: auto; }
+.want:hover, .want:focus-visible { background: #e8e3d9; color: #0b0b0b; outline: none; }
+.want.top { bottom: auto; top: calc(62px + env(safe-area-inset-top, 0px)); opacity: 1; pointer-events: auto; }
+.clean .want { display: none; }
