@@ -24,7 +24,7 @@ T = {
   per=dict(
    restaurant=('Menu, hours and an order button, right up front.', 'When someone nearby searches "café near me", you show up: open, with photos and reviews.', 'Short videos of the food coming out, made and posted for you.', 'Café', 'Fresh out of the oven, every morning.'),
    barber=('Your cuts, your barbers and a button to book a chair.', 'When someone searches "barber near me", you show up with your hours and your best reviews.', 'Before-and-after cuts on video, made and posted for you.', 'Barbershop', 'Fresh fade, start to finish.'),
-   contractor=('Your past jobs, your reviews and a free-estimate button.', 'When someone searches "kitchen remodel Miami", your name and your work come up.', 'Before-and-after walk-throughs of real jobs, made for you.', 'Contractor', 'This kitchen, before and after.'),
+   contractor=('Your past jobs, your reviews and a free-estimate button.', 'When someone searches "kitchen remodel Miami", your name and your work come up.', 'Before-and-after walk-throughs of real jobs, made for you.', 'Contractor', 'This bathroom, before and after.'),
    retail=('What is new, what is in stock and how to find you.', 'When someone searches "gift shop near me", you show up with photos and directions.', 'New arrivals on video every week, made and posted for you.', 'Shop', 'What came in this Friday.'))),
  'es': dict(file='es/index.html', start='/es/empezar/', work='#work',
   s_label='Servicios', s_h='Cuatro formas de traerte clientes.', s_see='Mira cómo funciona',
@@ -45,7 +45,7 @@ T = {
   per=dict(
    restaurant=('Menú, horario y un botón para pedir, bien a la vista.', 'Cuando alguien cerca busca "café cerca de mí", apareces tú: abierto, con fotos y reseñas.', 'Videos cortos de la comida saliendo, hechos y publicados por nosotros.', 'Café', 'Recién salido del horno, cada mañana.'),
    barber=('Tus cortes, tus barberos y un botón para reservar silla.', 'Cuando alguien busca "barbería cerca de mí", apareces con tu horario y tus mejores reseñas.', 'Cortes de antes y después en video, hechos y publicados por nosotros.', 'Barbería', 'Un fade fresco, de principio a fin.'),
-   contractor=('Tus trabajos, tus reseñas y un botón de presupuesto gratis.', 'Cuando alguien busca "remodelar cocina Miami", salen tu nombre y tu trabajo.', 'Recorridos de antes y después de trabajos reales, hechos por nosotros.', 'Contratista', 'Esta cocina, antes y después.'),
+   contractor=('Tus trabajos, tus reseñas y un botón de presupuesto gratis.', 'Cuando alguien busca "remodelar cocina Miami", salen tu nombre y tu trabajo.', 'Recorridos de antes y después de trabajos reales, hechos por nosotros.', 'Contratista', 'Este baño, antes y después.'),
    retail=('Lo nuevo, lo que hay y cómo llegar.', 'Cuando alguien busca "tienda de regalos cerca de mí", apareces con fotos y cómo llegar.', 'Lo que llegó esta semana en video, hecho y publicado por nosotros.', 'Tienda', 'Lo que llegó este viernes.'))),
 }
 
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var box = document.getElementById('hb-steps'), picks = [].slice.call(document.querySelectorAll('.hb__pick button'));
   function show(k) { var d = I[k]; if (!d) return;
     box.style.setProperty('--acc', d.acc);
-    [].forEach.call(box.querySelectorAll('[data-k]'), function (el) { var v = d[el.dataset.k]; if (el.tagName === 'IMG') el.src = '/media/hs-' + k + '.webp'; else el.textContent = v; }); }
+    [].forEach.call(box.querySelectorAll('[data-k]'), function (el) { var v = d[el.dataset.k]; if (el.tagName === 'IMG') el.src = el.dataset.k === 'rimg' ? '/media/hs2-reel-' + k + '.webp' : '/media/hs2-' + k + '.webp'; else el.textContent = v; }); }
   picks.forEach(function (b) { b.addEventListener('click', function () {
     picks.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     box.classList.add('swap'); setTimeout(function () { show(b.dataset.b); box.classList.remove('swap'); }, 220);
@@ -165,11 +165,12 @@ def block(lang, how=False):
     panels = ''.join('<article class="hs__panel" data-i="%d"><div class="hs__vis" aria-hidden="true">%s</div><div class="hs__cap"><h3>%s</h3><p>%s</p><a class="start__link" href="%s">%s</a></div></article>' % (i, vis[i], e(n), l, u, t['s_see']) for i, (n, l, u) in enumerate(t['svcs']))
     b0 = t['biz'][0]; p0 = t['per'][b0[0]]
     picks = ''.join('<button type="button" data-b="%s" aria-pressed="%s">%s</button>' % (b[0], 'true' if i == 0 else 'false', e(b[1])) for i, b in enumerate(t['biz']))
-    img = '<img data-k="img" src="/media/hs-%s.webp" alt="" width="520" height="390" loading="lazy">' % b0[0]
+    img = '<img data-k="img" src="/media/hs2-%s.webp" alt="" width="520" height="390" loading="lazy">' % b0[0]
+    rimg = '<img data-k="rimg" src="/media/hs2-reel-%s.webp" alt="" width="270" height="480" loading="lazy">' % b0[0]
     hv = [
       '<div class="hs-phone"><div class="hs-phone__in"><div class="hs-phone__bar"><span data-k="name">%s</span><i></i></div>%s<div class="hs-phone__copy"><b data-k="head">%s</b><div class="hs-phone__btns"><span data-k="btn">%s</span></div></div></div></div>' % (b0[2], img, b0[3], b0[4]),
       '<div class="hs-g"><div class="hs-g__map"><i></i></div><div class="hs-g__body"><b data-k="name">%s</b><p>4.9 <em>★★★★★</em> · %s</p><p><span data-k="cat">%s</span> · <strong>%s</strong></p><div class="hs-g__btns"><span>%s</span><span>%s</span><span>%s</span></div></div></div>' % ((b0[2], t['g_rev'], p0[3], t['g_open']) + t['g_btn']),
-      '<div class="hs-reel">%s<span class="hs-reel__chip">%s</span><span class="hs-reel__play"></span><p data-k="reel">%s</p><span class="hs-reel__bar"></span></div>' % (img, t['reel'], p0[4]),
+      '<div class="hs-reel">%s<span class="hs-reel__chip">%s</span><span class="hs-reel__play"></span><p data-k="reel">%s</p><span class="hs-reel__bar"></span></div>' % (rimg, t['reel'], p0[4]),
     ]
     steps = ''.join('<li><i>0%d</i><h3>%s</h3><p data-k="s%d">%s</p><div class="hb__vis" aria-hidden="true">%s</div></li>' % (i + 1, t['steps'][i], i + 1, p0[i], hv[i]) for i in range(3))
     i18n = {b[0]: dict(name=b[2], head=b[3], btn=b[4], acc=b[6], s1=t['per'][b[0]][0], s2=t['per'][b[0]][1], s3=t['per'][b[0]][2], cat=t['per'][b[0]][3], reel=t['per'][b[0]][4]) for b in t['biz']}

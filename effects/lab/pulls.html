@@ -35,7 +35,7 @@ body { background: #f4e9d8; }
 .parts li b { display: block; font-size: 17px; } .parts li span { font-size: 14px; color: #6a5545; }
 .parts small { display: block; margin-top: 26px; color: #8a7462; font-size: 12px; }
 @media (max-width: 640px) { .head h1 { font-size: 30px; } .order { bottom: calc(11vh + env(safe-area-inset-bottom, 0px)); } }
-@media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: auto; min-height: 0; padding: 150px 0 40px; } .head { position: static; margin-top: -60px; } .layer { position: relative; margin: -6% auto 0; transform: none !important; } .lines, .tag, .word { display: none; } .order { position: static; translate: none; opacity: 1; visibility: visible; margin: 28px auto 0; display: flex; width: max-content; } }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: auto; min-height: 0; padding: 150px 0 40px; } .head { position: static; margin-top: -60px; } .layer { position: relative; margin: -6% auto 0; transform: none !important; } .lines, .tag, .word, .layer:not(.whole) { display: none; } .whole { opacity: 1 !important; } .order { position: static; translate: none; opacity: 1; visibility: visible; margin: 28px auto 0; display: flex; width: max-content; } }
 </style>
 </head>
 <body>
@@ -62,35 +62,37 @@ body { background: #f4e9d8; }
 <script src="../vendor/gsap.min.js"></script>
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/lenis.min.js"></script>
-<script src="lab.js"></script>
+<script src="lab.js" data-note="Preview · real art · not public yet"></script>
 <script>
 (function () {
   // One entry per layer, top to bottom: the picture, its height in a 600-wide frame, and the label. Art is drawn by tools/cubano_art.js.
   var L = [
-    { name: 'Cuban bread', note: 'baked every morning', h: 176 },
-    { name: 'Dill pickles', note: 'sliced thin, for the snap', h: 126 },
-    { name: 'Yellow mustard', note: 'nothing fancy, on purpose', h: 118 },
-    { name: 'Swiss cheese', note: 'melted on the press', h: 152 },
-    { name: 'Sweet ham', note: 'carved in-house', h: 146 },
-    { name: 'Roast pork', note: 'slow-roasted 12 hrs in mojo', h: 140 },
-    { name: 'Bottom bread', note: 'buttered, then pressed flat', h: 176 }
-  ], i;
+    { name: 'Cuban bread', note: 'baked every morning', h: 122, at: 0.2 },
+    { name: 'Dill pickles', note: 'sliced thin, for the snap', h: 78, at: 0.33 },
+    { name: 'Yellow mustard', note: 'nothing fancy, on purpose', h: 86, at: 0.38 },
+    { name: 'Swiss cheese', note: 'melted on the press', h: 133, at: 0.47 },
+    { name: 'Sweet ham', note: 'carved in-house', h: 118, at: 0.57 },
+    { name: 'Roast pork', note: 'slow-roasted 12 hrs in mojo', h: 145, at: 0.7 },
+    { name: 'Bottom bread', note: 'buttered, then pressed flat', h: 125, at: 0.84 }
+  ], i, WH = 238;   // heights in a 600-wide frame; 'at' = where each layer's middle sits inside the whole sandwich (0 top, 1 bottom)
   L.forEach(function (l, n) { l.img = 'media/cubano-' + (n + 1) + '.webp'; });
   var stage = document.getElementById('stage'), lines = document.getElementById('lines'), list = document.getElementById('list'), N = L.length;
   var NS = 'http://www.w3.org/2000/svg';
   L.forEach(function (l, i) {
     l.el = document.createElement('figure'); l.el.className = 'layer'; l.el.style.zIndex = N - i;
-    l.el.innerHTML = '<img src="' + l.img + '" alt="" width="600" height="' + l.h + '" decoding="async">';
+    l.el.innerHTML = '<img src="' + l.img + '" alt="" width="1000" height="' + Math.round(l.h * 1000 / 600) + '" decoding="async">';
     l.tag = document.createElement('p'); l.tag.className = 'tag'; l.tag.innerHTML = '<b>' + l.name + '</b>' + l.note;
     l.line = document.createElementNS(NS, 'line'); l.line.setAttribute('pathLength', 1); l.dot = document.createElementNS(NS, 'circle'); l.dot.setAttribute('r', 3);
     lines.appendChild(l.line); lines.appendChild(l.dot);
     list.insertAdjacentHTML('beforeend', '<li><b>' + l.name + '</b><span>' + l.note.charAt(0).toUpperCase() + l.note.slice(1) + '.</span></li>');
   });
+  var whole = document.createElement('figure'); whole.className = 'layer whole'; whole.id = 'whole'; whole.innerHTML = '<img src="media/cubano-whole.webp" alt="A pressed Cuban sandwich" width="1000" height="396" decoding="async">';
+  stage.insertBefore(whole, lines);
   for (i = N - 1; i >= 0; i--) stage.insertBefore(L[i].el, lines);   // bottom bread first in the DOM, so the top sits above
   L.forEach(function (l) { stage.appendChild(l.tag); });
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !window.gsap) { var ord = document.getElementById('order'); L.forEach(function (l, n) { l.el.style.setProperty('--w', 'min(78vw, 460px)'); if (!n) l.el.style.marginTop = '28px'; stage.insertBefore(l.el, ord); }); document.getElementById('hint').classList.add('gone'); return; }
+  if (reduce || !window.gsap) { var ord = document.getElementById('order'); whole.style.setProperty('--w', 'min(86vw, 560px)'); whole.style.marginTop = '28px'; stage.insertBefore(whole, ord); document.getElementById('hint').classList.add('gone'); return; }
   gsap.registerPlugin(ScrollTrigger);
 
   var G = {};
@@ -100,10 +102,11 @@ body { background: #f4e9d8; }
     G.cx = phone ? 14 + G.w / 2 : W / 2; G.cy = H * (phone ? 0.56 : 0.535);
     G.tw = phone ? W - G.w - 14 - 26 - 12 : Math.min(230, W * 0.2);
     G.gapOpen = phone ? Math.min(H * 0.096, G.w * 0.42) : Math.min(H * 0.108, G.w * 0.3); G.gapShut = G.w * 0.028;
+    G.wy = G.cy - G.w * WH / 1200;
     stage.style.setProperty('--w', G.w + 'px'); stage.style.setProperty('--tw', G.tw + 'px');
     L.forEach(function (l, i) {
       var k = i - (N - 1) / 2, lh = G.w * l.h / 600;
-      l.x = G.cx - G.w / 2; l.x0 = phone ? (W - G.w) / 2 : l.x; l.shut = G.cy + k * G.gapShut - lh / 2; l.open = G.cy + k * G.gapOpen - lh / 2 + G.gapOpen * 0.2;
+      l.x = G.cx - G.w / 2; l.x0 = phone ? (W - G.w) / 2 : l.x; l.shut = G.cy - G.w * WH / 1200 + l.at * G.w * WH / 600 - lh / 2; l.open = G.cy + k * G.gapOpen - lh / 2 + G.gapOpen * 0.2;
       var left = !phone && i % 2 === 1, yMid = l.open + lh * 0.42, edge = G.w * (i === 1 || i === 2 || i === 5 ? 0.44 : 0.485), gap = phone ? 22 : Math.max(40, W * 0.05);
       var x1 = G.cx + (left ? -edge : edge), x2 = G.cx + (left ? -(G.w / 2 + gap) : G.w / 2 + gap);
       l.line.setAttribute('x1', x1); l.line.setAttribute('y1', yMid); l.line.setAttribute('x2', x2); l.line.setAttribute('y2', yMid);
@@ -114,6 +117,12 @@ body { background: #f4e9d8; }
   layout();
   var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#track', start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: layout,
     onUpdate: function (s) { if (s.progress > 0.03) document.getElementById('hint').classList.add('gone'); } } });
+  gsap.set(whole, { x: function () { return L[0].x0; }, y: function () { return G.wy; }, transformOrigin: '50% 100%' });
+  gsap.set(L.map(function (l) { return l.el; }), { opacity: 0 });
+  tl.to(whole, { opacity: 0, duration: 0.03 }, 0.085).to(L.map(function (l) { return l.el; }), { opacity: 1, duration: 0.03 }, 0.08);
+  tl.to(whole, { x: function () { return L[0].x; }, duration: 0.01 }, 0.5);
+  tl.to(L.map(function (l) { return l.el; }), { opacity: 0, duration: 0.025 }, 0.93).to(whole, { x: function () { return L[0].x0; }, opacity: 1, duration: 0.025 }, 0.925);
+  tl.to(whole, { scaleY: 0.92, duration: 0.02, ease: 'power2.out' }, 0.95).to(whole, { scaleY: 1, duration: 0.03, ease: 'power2.inOut' }, 0.97);
   L.forEach(function (l, i) {
     var k = i - (N - 1) / 2;
     gsap.set(l.el, { x: function () { return l.x0; }, y: function () { return l.shut; } });
@@ -125,9 +134,6 @@ body { background: #f4e9d8; }
       .fromTo(l.tag, { opacity: 0, y: function () { return l.ty + 10; } }, { opacity: 1, y: function () { return l.ty; }, duration: 0.06, immediateRender: false }, at + 0.03);
     tl.to([l.tag, l.dot], { opacity: 0, duration: 0.04 }, 0.76).to(l.line, { strokeDashoffset: 1, duration: 0.05 }, 0.76);
     tl.to(l.el, { x: function () { return l.x0; }, y: function () { return l.shut; }, rotation: 0, scale: 1, duration: 0.14, ease: 'power3.in' }, 0.8);
-    // the plancha: everything squeezes once it lands
-    tl.to(l.el, { y: function () { return l.shut - k * G.gapShut * 0.45; }, scaleY: 0.9, duration: 0.025, ease: 'power2.out' }, 0.94)
-      .to(l.el, { y: function () { return l.shut; }, scaleY: 1, duration: 0.03, ease: 'power2.inOut' }, 0.965);
   });
   tl.fromTo('#word', { opacity: 0.35, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 0.08).to('#word', { opacity: 0.35, scale: 0.94, duration: 0.14 }, 0.8);
   tl.to('#head', { opacity: 0, y: -20, duration: 0.08 }, 0.1).to('#head', { opacity: 1, y: 0, duration: 0.06 }, 0.88);

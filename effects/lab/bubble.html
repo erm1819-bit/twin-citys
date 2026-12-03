@@ -16,12 +16,10 @@ body { background: #10261c; }
 .fog { position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 45%, rgba(240,248,236,.55), rgba(16,38,28,.82)); opacity: 0; }
 #air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .set { position: absolute; left: 50%; bottom: 13vh; width: min(92vw, 780px); height: min(62vh, 560px); translate: -50% 0; }
-.product { position: absolute; left: 6%; bottom: 0; height: 88%; aspect-ratio: 200 / 520; filter: drop-shadow(0 26px 24px rgba(0,0,0,.4)); }
+.product { position: absolute; left: 6%; bottom: 0; height: 88%; aspect-ratio: 420 / 1100; filter: drop-shadow(0 22px 18px rgba(60,30,0,.35)); }
 .product svg, .product img { width: 100%; height: 100%; display: block; }
-.orb { position: absolute; right: 2%; bottom: 4%; height: 82%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 50px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.55), inset 0 -30px 60px rgba(255,255,255,.18); }
-.orb img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; }
-.orb::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: radial-gradient(60% 46% at 30% 22%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%), radial-gradient(120% 120% at 50% 50%, rgba(255,255,255,0) 58%, rgba(255,255,255,.35) 100%); }
-.orb::after { content: ""; position: absolute; z-index: 1; right: 16%; bottom: 14%; width: 16%; height: 9%; border-radius: 50%; background: rgba(255,255,255,.5); filter: blur(6px); rotate: -30deg; }
+.orb { position: absolute; right: 0; bottom: 2%; height: 88%; aspect-ratio: 1; filter: drop-shadow(0 30px 30px rgba(60,30,0,.25)); }
+.orb img { width: 100%; height: 100%; object-fit: contain; }
 .head { position: absolute; left: 0; right: 0; top: calc(86px + env(safe-area-inset-top, 0px)); padding: 0 20px; text-align: center; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 .head h1 { margin: 10px auto 0; max-width: 13ch; font-size: clamp(32px, 5.4vw, 72px); font-weight: 800; letter-spacing: -.035em; line-height: .96; }
 .copy { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 max(22px, 8vw); text-align: center; opacity: 0; visibility: hidden; }
@@ -30,7 +28,7 @@ body { background: #10261c; }
 .copy a { justify-self: center; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #fffaf0; color: #10261c; font-weight: 700; text-decoration: none; }
 .after { max-width: 760px; margin: 0 auto; padding: clamp(48px, 8vw, 90px) max(20px, env(safe-area-inset-left, 0px)) clamp(100px, 12vw, 150px); color: #e9f1e4; }
 .after h2 { margin: 8px 0 12px; font-size: clamp(26px, 3.6vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; } .after p { margin: 0 0 12px; color: #b7c9b4; } .after small { display: block; margin-top: 22px; font-size: 12px; color: #8ea48c; }
-@media (max-width: 640px) { .set { height: 46vh; bottom: 17vh; } .product { left: 2%; height: 100%; } .orb { right: 0; height: 64%; bottom: 6%; } }
+@media (max-width: 640px) { .set { height: 44vh; bottom: 16vh; } .product { left: 4%; height: 86%; } .orb { right: -2%; height: 52%; bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; } #air { display: none; } .copy { position: relative; inset: auto; opacity: 1; visibility: visible; padding-block: 40px; background: #10261c; } .stage { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; } .set { position: relative; left: auto; translate: none; margin: 220px auto 40px; bottom: auto; } }
 </style>
 </head>
@@ -41,11 +39,11 @@ body { background: #10261c; }
 
 <div class="track" id="track">
   <div class="stage" id="stage">
-    <img class="bg" id="sharp" src="../media/p12.webp" alt="">
+    <img class="bg" id="sharp" src="media/juice-counter.webp" alt="">
     <img class="bg" id="soft" src="media/bubble-bg-soft.webp" alt="">
     <div class="set" id="set">
-      <figure class="product" id="product" style="margin:0"><svg viewBox="0 0 200 520" role="img" aria-label="A bottle of Jugo Claro mango juice"><defs><linearGradient id="jg" x1="0" x2="1"><stop offset="0" stop-color="#f7a21b"/><stop offset=".5" stop-color="#ffc64a"/><stop offset="1" stop-color="#e88a0c"/></linearGradient></defs><rect x="70" y="6" width="60" height="44" rx="8" fill="#1f3d2c"/><path d="M62 50h76v40c0 22 34 40 34 86v300c0 20-14 34-34 34H62c-20 0-34-14-34-34V176c0-46 34-64 34-86z" fill="url(#jg)"/><path d="M50 150c-8 12-12 24-12 40v270" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/><rect x="28" y="250" width="144" height="150" fill="#fffaf0"/><text x="100" y="312" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#1f3d2c">JUGO</text><text x="100" y="346" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#e88a0c">CLARO</text><text x="100" y="378" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#1f3d2c">MANGO · MIAMI</text></svg></figure>
-      <div class="orb" id="orb"><img src="media/bubble-inside.webp" alt="Mango, papaya and pineapple inside a glass bubble"></div>
+      <figure class="product" id="product" style="margin:0"><img src="media/jugo-bottle.webp" alt="A bottle of Jugo Claro mango juice" width="420" height="1100"></figure>
+      <div class="orb" id="orb"><img src="media/bubble-orb.webp" alt="Mango, papaya, pineapple and lime floating inside a glass bubble" width="900" height="896"></div>
     </div>
     <div class="fog" id="fog"></div>
     <canvas id="air" aria-hidden="true"></canvas>
@@ -65,7 +63,7 @@ body { background: #10261c; }
 <script src="../vendor/gsap.min.js"></script>
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/lenis.min.js"></script>
-<script src="lab.js" data-note="Engine preview · stand-in bottle and photo · not public"></script>
+<script src="lab.js" data-note="Preview · real art · not public yet"></script>
 <script>
 (function () {
   var hint = document.getElementById('hint');
