@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JC Meats | Box to Grill to Plate, Delivered in Miami</title>
+<meta name="description" content="JC Meats delivers vacuum-sealed USDA Black Angus beef and Colombian chorizo anywhere in Miami. BBQ in a Box, Protein Box, picanha and more. Call or text (786) 290-1986.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<link rel="preload" href="../shared/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo Black";src:url(../shared/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(../shared/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(../shared/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--ink:#111;--red:#BF1A1C;--yel:#ECA209;--paper:#fff;--fog:#F2F2F0;--rule:#D9D9D6;--muted:#5E5E5A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 Plex,ui-monospace,Menlo,monospace}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo Black",Arial Black,sans-serif;font-weight:400;margin:0;line-height:1;letter-spacing:-.02em}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:12px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.lbl{font:600 12px/1 Plex,monospace;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font:600 14px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn-primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn-primary:hover{box-shadow:4px 4px 0 var(--ink)}
+.btn-ghost{background:#fff;color:var(--ink)}
+
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand span{font:400 19px "Archivo Black",sans-serif;letter-spacing:-.01em}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{text-decoration:none;font-size:14px}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:44px;padding:0 16px;font-size:12px}
+
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:18px;letter-spacing:.14em;text-transform:uppercase;font-family:Plex,monospace;font-weight:600;display:flex;align-items:center;gap:10px}
+.hero h1::before{content:"";width:28px;height:2px;background:var(--red)}
+.hero .big{font:400 clamp(54px,7.4vw,108px)/.95 "Archivo Black",sans-serif;letter-spacing:-.035em;margin:18px 0 24px}
+.hero .big em{font-style:normal;color:var(--red)}
+.hero p{max-width:44ch;font-size:17px;margin:0 0 28px;color:#333}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pack{position:relative;background:var(--fog);padding:18px;border:2px solid var(--ink)}
+.pack img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pack .label{position:absolute;right:-14px;bottom:28px;background:#fff;border:2px solid var(--ink);padding:14px 16px;width:220px;box-shadow:6px 6px 0 var(--ink)}
+.pack .label div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--rule);padding:4px 0;font-size:13px}
+.pack .label div:last-child{border:0}
+.pack .label b{font-weight:600}
+.pack .stamp{position:absolute;left:-16px;top:24px;background:var(--red);color:#fff;padding:8px 12px;transform:rotate(-6deg)}
+
+.strip{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--yel)}
+.strip ol{list-style:none;margin:0 auto;max-width:1200px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr)}
+.strip li{padding:26px 24px;border-left:2px solid var(--ink);position:relative}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip .lbl{display:block;margin-bottom:8px}
+.strip h3{font-size:26px;margin-bottom:6px}
+.strip p{margin:0;font-size:14px}
+
+section{scroll-margin-top:80px}
+.sec{padding:96px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:36px}
+.head h2{font-size:clamp(44px,5.6vw,80px)}
+.head p{margin:0;color:var(--muted);max-width:46ch}
+.tabs{display:flex;gap:0;border:2px solid var(--ink);width:max-content;max-width:100%;overflow-x:auto;margin-bottom:28px}
+.tabs button{min-height:46px;padding:0 18px;border:0;border-left:2px solid var(--ink);background:#fff;font:600 13px Plex,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{border:2px solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.card img,.card .tile{width:100%;aspect-ratio:4/5;object-fit:cover;border-bottom:2px solid var(--ink)}
+.tile{display:grid;place-items:center;background:var(--fog);font:400 30px/1 "Archivo Black",sans-serif;text-align:center;padding:20px;color:var(--red)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:24px;letter-spacing:-.01em}
+.card p{margin:0;font-size:14px;color:#333}
+.card dl{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;font-size:13px;border-top:1px dashed var(--ink);padding-top:10px;gap:4px 14px}
+.card dt{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px;align-self:center}
+.card dd{margin:0;text-align:right;font-weight:600}
+.card dd.price{font:400 22px "Archivo Black",sans-serif;color:var(--red)}
+.card dd.price.call{font:600 13px Plex,monospace;letter-spacing:.06em;text-transform:uppercase}
+.carry{margin-top:32px;padding:18px 20px;border:2px dashed var(--ink);font-size:15px}
+
+/* story stack */
+.stack-sec{background:var(--ink);color:#fff;padding:96px 0 40px}
+.stack-sec .head h2{color:#fff}
+.stack-sec .head p{color:#bbb}
+.stack{position:relative}
+.panel{position:sticky;top:90px;height:min(76vh,620px);margin-bottom:6vh;border:2px solid #fff;overflow:hidden;background:#111;display:grid;grid-template-columns:minmax(0,.8fr) 1.2fr;grid-template-rows:minmax(0,1fr)}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel .cap{align-self:start;padding:40px 36px}
+.panel .cap .lbl{color:var(--yel)}
+.panel .cap h3{font-size:clamp(36px,5vw,64px);margin-top:10px}
+.panel .cap p{margin:8px 0 0;max-width:46ch;color:#ddd}
+.panel:nth-child(2){top:110px}.panel:nth-child(3){top:130px}
+
+/* doneness */
+.done{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.done h2{font-size:clamp(40px,5vw,72px)}
+.done p.lead{color:var(--muted);margin:16px 0 28px;max-width:44ch}
+.slice{aspect-ratio:16/10;border:2px solid var(--ink);border-radius:46% 54% 40% 60%/50% 44% 56% 50%;position:relative;overflow:hidden;background:#5a2a1e}
+.slice .core{position:absolute;inset:12%;border-radius:inherit;transition:background .3s,inset .3s}
+.temp{font:400 64px/1 "Archivo Black",sans-serif;margin:24px 0 6px}
+.temp small{font:600 16px Plex,monospace;color:var(--muted);margin-left:8px}
+.donename{font:600 18px Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.scale{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.done .note{font-size:13px;color:var(--muted);margin-top:14px}
+
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mini img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.mini img+img{border-left:2px solid var(--ink)}
+
+.order{background:var(--fog);border-top:2px solid var(--ink)}
+.order .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.order h2{font-size:clamp(44px,5.6vw,80px)}
+.ticket{background:#fff;border:2px solid var(--ink);padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--ink);flex-wrap:wrap}
+.ticket .row:last-child{border-bottom:0}
+.ticket .num{font:400 26px "Archivo Black",sans-serif;text-decoration:none}
+.ticket .acts{display:flex;gap:8px}
+.ticket .acts a{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ticket .muted{color:var(--muted)}
+.ticket .soc{display:flex;gap:8px;flex-wrap:wrap}
+.ticket .soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px}
+
+.final{padding:110px 0;text-align:center;background:var(--red);color:#fff;border-top:2px solid var(--ink)}
+.final h2{font-size:clamp(48px,8vw,120px);letter-spacing:-.04em}
+.final p{margin:18px 0 30px}
+.final .btn-primary{background:#fff;color:var(--ink);border-color:#fff}
+.final .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+
+footer{border-top:2px solid var(--ink);padding:40px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+footer .fb{display:flex;gap:12px;align-items:center}
+footer .fb img{width:52px;height:52px;border-radius:50%}
+footer .fb b{font:400 18px "Archivo Black",sans-serif;display:block}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer nav a:hover{text-decoration:underline}
+footer .credit{width:100%;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-top:1px dashed var(--rule);padding-top:16px;flex-wrap:wrap;gap:8px}
+
+.sticky{display:none}
+@media (max-width:960px){
+  .nav a:not(.btn){display:none}
+  .hero .wrap,.done,.order .grid,.head{grid-template-columns:1fr}
+  .pack{max-width:420px}
+  .labels{grid-template-columns:repeat(2,1fr)}
+  .strip ol{grid-template-columns:1fr}
+  .strip li{border-left:0;border-top:2px solid var(--ink);padding-left:0}
+  .strip li:first-child{border-top:0}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .nav .btn{display:none}
+  .hero .wrap{padding-top:32px;gap:36px}
+  .hero .big{font-size:clamp(46px,14vw,64px)}
+  .pack{margin-right:14px}
+  .pack .label{width:190px;right:-14px}
+  .sec{padding:64px 0}
+  .labels{grid-template-columns:1fr 1fr;gap:14px}
+  .card h3{font-size:18px}
+  .card .body{padding:12px}
+  .card p{font-size:13px}
+  .card dl{grid-template-columns:1fr}
+  .card dd{text-align:left}
+  .panel{height:auto;grid-template-columns:1fr;top:76px!important}
+  .panel img{aspect-ratio:4/3;height:auto}
+  .panel .cap{padding:18px}
+  .temp{font-size:48px}
+  .mini{grid-template-columns:1fr 1fr 1fr}
+  .tabs{border:0;gap:6px;flex-wrap:wrap;width:auto;overflow:visible}
+  .tabs button{border:2px solid var(--ink)!important}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink)}
+  .sticky .btn{flex:1;min-height:50px}
+  .sticky .btn-ghost{flex:0 0 auto}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+  .panel{position:relative;top:auto!important;height:auto;aspect-ratio:4/3;margin-bottom:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="JC Meats, back to top"><img src="../shared/img/logo.webp" width="40" height="40" alt=""><span>JC Meats</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#cuts">Cuts &amp; boxes</a><a href="#journey">Box to plate</a><a href="#doneness">Doneness</a><a href="#order">Order</a>
+      <a class="btn btn-primary" href="tel:+17862901986">Call to Order</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">JC Meats</h1>
+      <p class="big">From box<br>to grill<br><em>to plate.</em></p>
+      <p>Vacuum-sealed USDA Black Angus, picanha and Colombian chorizo, delivered to your door anywhere in Miami. Call or text and it's on the way.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:+17862901986">Call to Order</a>
+        <a class="btn btn-ghost" href="sms:+17862901986">Text an Order</a>
+      </div>
+    </div>
+    <div class="pack">
+      <img src="../shared/img/sealed-flap-45.webp" srcset="../shared/img/sealed-flap-45-320.webp 320w, ../shared/img/sealed-flap-45.webp 573w" sizes="(max-width:960px) 90vw, 460px" width="573" height="716" alt="A large vacuum-sealed cut of beef held up over a green lawn" fetchpriority="high">
+      <span class="stamp lbl">Vacuum-sealed</span>
+      <div class="label" aria-hidden="true">
+        <div><span>Packer</span><b>JC Meats</b></div>
+        <div><span>Beef</span><b>Black Angus</b></div>
+        <div><span>To</span><b>Your door</b></div>
+        <div><span>Area</span><b>Miami</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="How ordering works">
+  <ol id="steps"></ol>
+</section>
+
+<section class="sec" id="cuts" aria-labelledby="cuts-h">
+  <div class="wrap">
+    <div class="head"><h2 id="cuts-h">Cuts &amp; boxes</h2><p>Every item we've posted, labeled like it comes. Prices where we've listed them; call or text for today's.</p></div>
+    <div class="tabs" role="group" aria-label="Filter by category" id="tabs"></div>
+    <div class="labels" id="labels"></div>
+    <p class="carry">We also carry pork, chicken and fish. Ask what's in.</p>
+  </div>
+</section>
+
+<section class="stack-sec" id="journey" aria-labelledby="journey-h">
+  <div class="wrap">
+    <div class="head"><h2 id="journey-h">Box. Grill. Plate.</h2><p>What happens after you call.</p></div>
+    <div class="stack">
+      <article class="panel"><img src="../shared/img/prime-cases-tall.webp" width="409" height="728" loading="lazy" alt="Vacuum-packed beef stamped USDA Prime in an open cardboard box"><div class="cap"><span class="lbl">01 · The box</span><h3>Sealed fresh.</h3><p>USDA cuts, vacuum-packed and boxed for delivery.</p></div></article>
+      <article class="panel"><img src="../shared/img/grill-tall.webp" width="573" height="1019" loading="lazy" alt="Flap steaks and Colombian chorizo cooking on a grill"><div class="cap"><span class="lbl">02 · The grill</span><h3>Straight on.</h3><p>Flap meat and chorizo, the way we cook it ourselves.</p></div></article>
+      <article class="panel"><img src="../shared/img/seared-tall.webp" width="410" height="728" loading="lazy" alt="Two seared steaks stacked and sliced, pink in the middle"><div class="cap"><span class="lbl">03 · The plate</span><h3>Pink in the middle.</h3><p>Steakhouse results from your own kitchen.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="doneness" aria-labelledby="done-h">
+  <div class="wrap done">
+    <div>
+      <h2 id="done-h">Nail the doneness.</h2>
+      <p class="lead">Our cooking cheat sheet. Slide to your number and pull the steak when it hits it.</p>
+      <label for="t" class="lbl">Internal temperature</label>
+      <input type="range" id="t" min="0" max="4" step="1" value="2" aria-valuetext="Medium Rare, 130 degrees">
+      <div class="scale" aria-hidden="true"><span>110°</span><span>120°</span><span>130°</span><span>140°</span><span>150°</span></div>
+      <p class="temp" id="tf">130°F <small id="tc">54°C</small></p>
+      <p class="donename" id="tn">Medium Rare</p>
+      <p class="note">Well done? We'll cook it… but our Black Angus cries a little inside.</p>
+    </div>
+    <div class="slice" aria-hidden="true"><div class="core" id="core"></div></div>
+  </div>
+</section>
+
+<section class="mini" aria-label="Photos from JC Meats">
+  <img src="../shared/img/knives-45.webp" width="410" height="512" loading="lazy" alt="Butcher knives and cleavers hanging on a wall rack">
+  <img src="../shared/img/ribeye-marbling-45-320.webp" srcset="../shared/img/ribeye-marbling-45-320.webp 320w, ../shared/img/ribeye-marbling-45.webp 574w" sizes="33vw" width="320" height="400" loading="lazy" alt="Heavily marbled raw steaks on a silver tray">
+  <img src="../shared/img/sealed-loin-45.webp" width="409" height="511" loading="lazy" alt="A whole vacuum-sealed loin held against a white wall">
+</section>
+
+<section class="sec order" id="order" aria-labelledby="order-h">
+  <div class="wrap grid">
+    <div><h2 id="order-h">Order by phone.</h2><p>Call or text either line. Tell us the cuts and how much; bulk orders welcome. We deliver anywhere in Miami.</p></div>
+    <div class="ticket" id="ticket"></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap"><h2 id="final-h">Your grill's waiting.</h2><p>This is what we do. We do it well.</p>
+  <a class="btn btn-primary" href="tel:+17862901986">Call to Order</a> <a class="btn btn-ghost" href="sms:+17862901986">Text Us</a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fb"><img src="../shared/img/logo.webp" width="52" height="52" loading="lazy" alt="JC Meats logo"><div><b>JC Meats</b>Quality cuts · Fresh Black Angus</div></div>
+    <nav aria-label="Footer"><a href="#cuts">Cuts &amp; boxes</a><a href="tel:+17862901986">(786) 290-1986</a><a href="https://www.instagram.com/jcmeats/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/Jc-meats-Llc-100086891599331/" target="_blank" rel="noopener">Facebook</a></nav>
+    <div class="credit"><span>© <span id="yr"></span> JC Meats LLC · Miami, FL</span><a href="https://twincitys.net" rel="noopener">Site by Twin Citys</a></div>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-primary" href="tel:+17862901986">Call to Order</a><a class="btn btn-ghost" href="sms:+17862901986" aria-label="Text JC Meats">Text</a></div>
+
+<script src="../shared/data.js"></script>
+<script>
+(function(){
+  var J=window.JC,F=J.facts,$=function(s){return document.querySelector(s)};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var items=J.catalog.filter(function(i){return i.available}).sort(function(a,b){return a.sortOrder-b.sortOrder});
+  $('#steps').innerHTML=F.steps.map(function(s){return '<li><span class="lbl">Step '+s.n+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></li>'}).join('');
+  var cats=[{id:'all',name:'All'}].concat(J.categories.filter(function(c){return items.some(function(i){return i.category===c.id})}));
+  $('#tabs').innerHTML=cats.map(function(c,k){return '<button type="button" data-c="'+c.id+'" aria-pressed="'+(k===0)+'">'+esc(c.name)+'</button>'}).join('');
+  function card(i){
+    var cat=J.categories.filter(function(c){return c.id===i.category})[0];
+    var pic=i.image?'<img src="'+J.img(i.image,'45','320')+'" srcset="'+J.img(i.image,'45','320')+' 320w, '+J.img(i.image,'45')+' 600w" sizes="(max-width:640px) 45vw, 360px" width="320" height="400" loading="lazy" alt="'+esc(i.alt)+'">':'<div class="tile" role="img" aria-label="'+esc(i.name)+'">'+esc(i.name)+'</div>';
+    return '<article class="card">'+pic+'<div class="body"><h3>'+esc(i.name)+'</h3><p>'+esc(i.description)+'</p><dl><dt>Section</dt><dd>'+esc(cat.name)+'</dd><dt>Sold by</dt><dd>'+(i.unit==='lb'?'The pound':i.unit==='box'?'The box':'The pack')+'</dd><dt>Price</dt><dd class="price'+(i.price==null?' call':'')+'">'+J.price(i)+'</dd></dl></div></article>';
+  }
+  function show(c){
+    document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});
+    $('#labels').innerHTML=items.filter(function(i){return c==='all'||i.category===c}).map(card).join('');
+  }
+  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.c)});
+  show('all');
+
+  var cores=['#B4202A','#C8323A','#D9535A','#C77A6E','#9E7F70'];
+  var t=$('#t');function upd(){var d=F.doneness[+t.value];$('#tf').firstChild.nodeValue=d.f+'°F ';$('#tc').textContent=Math.round((d.f-32)*5/9)+'°C';$('#tn').textContent=d.name;t.setAttribute('aria-valuetext',d.name+', '+d.f+' degrees');var c=$('#core');c.style.background='radial-gradient(ellipse at center,'+cores[+t.value]+' 0%,'+cores[Math.min(4,+t.value+1)]+' 70%,#7a4a3a 100%)';c.style.inset=(10+ +t.value*3)+'%'}
+  t.addEventListener('input',upd);upd();
+
+  function row(label,ph){return '<div class="row"><div><span class="lbl">'+label+'</span><br><a class="num" href="tel:'+ph.tel+'">'+ph.display+'</a></div><div class="acts"><a href="tel:'+ph.tel+'">Call</a><a href="sms:'+ph.tel+'">Text</a></div></div>'}
+  var h=row('Order line',F.phone)+row('Second line',F.phone2);
+  h+='<div class="row"><span class="lbl">Delivery</span><span>'+esc(F.serviceArea)+'</span></div>';
+  if(F.address.show)h+='<div class="row"><span class="lbl">Based at</span><span>'+esc(F.address.street)+', '+F.address.city+'</span></div>';
+  h+='<div class="row"><span class="lbl">Hours</span><span class="muted">'+(F.hours?esc(F.hours):'Hours: confirm with the business')+'</span></div>';
+  h+='<div class="row"><span class="lbl">Follow</span><span class="soc"><a href="'+F.instagram.url+'" target="_blank" rel="noopener">Instagram</a><a href="'+F.facebook.url+'" target="_blank" rel="noopener">Facebook</a></span></div>';
+  $('#ticket').innerHTML=h;
+  $('#yr').textContent=new Date().getFullYear();
+  var ld={"@context":"https://schema.org","@type":"ButcherShop","name":F.name,"telephone":F.phone.tel,"image":"https://twincitys.net/demo/jc-meats/shared/img/logo.jpg","areaServed":{"@type":"City","name":"Miami"},"sameAs":[F.instagram.url,F.facebook.url]};
+  var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JC Meats | Restaurant-Quality Meat for Miami Kitchens and Restaurants</title>
+<meta name="description" content="JC Meats supplies USDA Black Angus beef, chorizo and chicken to Miami home cooks and restaurants, delivered. Bulk orders by phone: (786) 290-1986.">
+<meta name="theme-color" content="#ECA209">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<link rel="preload" href="../shared/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders";font-weight:700;src:url(../shared/fonts/big-shoulders-display-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Big Shoulders";font-weight:900;src:url(../shared/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:400;src:url(../shared/fonts/work-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";font-weight:600;src:url(../shared/fonts/work-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--yel:#ECA209;--yel-l:#FFF3D6;--red:#BF1A1C;--red-d:#97121A;--ink:#17130F;--paper:#FFFDF7;--muted:#5F574C;--rule:#E6DCC7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Work Sans",system-ui,sans-serif}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Big Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:.005em}
+.skip{position:absolute;left:-9999px;background:var(--ink);color:#fff;padding:12px 16px;z-index:100}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.kicker{font:600 13px/1 "Work Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:scale(1.03)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+
+.top{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%}
+.brand span{font:900 26px "Big Shoulders",sans-serif;text-transform:uppercase;color:var(--yel)}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+.nav a:hover{color:var(--yel)}
+.nav .btn{background:var(--yel);color:var(--ink);min-height:44px;padding:0 20px;font-size:14px}
+
+.intro{background:var(--paper);padding:48px 0 28px}
+.intro .wrap{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.intro h1{font-size:clamp(64px,8vw,120px)}
+.intro h1 span{display:block;font-size:.42em;color:var(--red);letter-spacing:.02em;margin-top:6px}
+.intro .side{max-width:380px}
+.intro .side p{margin:0 0 18px;color:var(--muted)}
+.intro .ctas{display:flex;gap:10px;flex-wrap:wrap}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.door{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;text-decoration:none;color:inherit;overflow:hidden}
+.door.home{background:var(--yel)}
+.door.rest{background:var(--red);color:#fff}
+.door .txt{padding:40px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.door h2{font-size:clamp(44px,4.6vw,72px)}
+.door p{margin:0;font-size:16px;max-width:30ch}
+.door .go{display:inline-flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+.door .go i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-style:normal;transition:transform .2s}
+.door.rest .go i{background:#fff;color:var(--red)}
+.door:hover .go i,.door:focus-visible .go i{transform:translateX(6px)}
+.door img{width:100%;height:100%;object-fit:cover}
+.door.on{box-shadow:inset 0 -10px 0 var(--ink)}
+.door.rest.on{box-shadow:inset 0 -10px 0 #fff}
+
+.points{background:var(--ink);color:#fff}
+.points ul{list-style:none;margin:0 auto;max-width:1240px;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+.points li{padding:30px 22px 30px 0}
+.points li+li{padding-left:22px;border-left:1px solid #3a332c}
+.points b{display:block;font:900 26px/1 "Big Shoulders",sans-serif;text-transform:uppercase;color:var(--yel);margin-bottom:8px}
+.points span{color:#cfc6b9;font-size:15px}
+
+section{scroll-margin-top:76px}
+.sec{padding:96px 0}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.shead h2{font-size:clamp(52px,6.4vw,96px)}
+.seg{display:inline-flex;background:var(--yel-l);border-radius:999px;padding:5px;gap:4px}
+.seg button{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:transparent;font:600 15px "Work Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.mode-note{margin:0 0 28px;padding:18px 22px;border-left:6px solid var(--red);background:#fff;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.it{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--rule),0 10px 30px rgba(23,19,15,.06);display:flex;flex-direction:column}
+.it img,.it .tile{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tile{display:grid;place-items:center;background:var(--yel);font:900 40px/0.95 "Big Shoulders",sans-serif;text-transform:uppercase;text-align:center;padding:24px}
+.it .b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.it .cat{font:600 12px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.it h3{font-size:34px}
+.it p{margin:0;color:var(--muted);font-size:15px}
+.it .pr{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule)}
+.it .pr b{font:900 30px "Big Shoulders",sans-serif}
+.it .pr b.call{font:600 14px "Work Sans",sans-serif;letter-spacing:.04em}
+.it .pr span{font-size:13px;color:var(--muted)}
+.carry{margin-top:28px;color:var(--muted)}
+
+.story{background:var(--yel)}
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.story h2{font-size:clamp(52px,6vw,92px)}
+.story p{font-size:19px;max-width:44ch}
+.story ol{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.story li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:var(--yel-l);border-radius:14px;padding:16px}
+.story li b{font:900 34px/1 "Big Shoulders",sans-serif;color:var(--red)}
+.story li h3{font-size:26px}
+.story li p{font-size:15px;margin:4px 0 0}
+
+.para{background:var(--ink);padding:80px 0;overflow:hidden}
+.para .row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1400px;margin:0 auto;padding:0 20px}
+.para figure{margin:0;border-radius:16px;overflow:hidden}
+.para figure:nth-child(even){margin-top:80px}
+.para img{width:100%;aspect-ratio:3/4;object-fit:cover;will-change:transform}
+
+.contact .box{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(23,19,15,.1)}
+.contact .l{background:var(--red);color:#fff;padding:48px}
+.contact .l h2{font-size:clamp(48px,5.4vw,84px)}
+.contact .l p{color:#fde3e2}
+.contact .l a.num{display:block;font:900 44px/1 "Big Shoulders",sans-serif;text-decoration:none;margin-top:18px}
+.contact .l .acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.contact .l .acts a{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+.contact .r{background:#fff;padding:48px}
+.contact dl{margin:0;display:grid;gap:22px}
+.contact dt{font:600 12px "Work Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact dd{margin:4px 0 0;font-size:19px;font-weight:600}
+.contact dd.muted{font-weight:400;color:var(--muted)}
+.contact .soc{display:flex;gap:10px;flex-wrap:wrap}
+.contact .soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--yel-l);text-decoration:none;font-weight:600}
+
+.final{background:var(--ink);color:#fff;text-align:center;padding:100px 0}
+.final h2{font-size:clamp(56px,9vw,140px);color:var(--yel)}
+.final p{font-size:19px;color:#cfc6b9;margin:16px 0 30px}
+.final .btn-primary{background:var(--yel);color:var(--ink)}
+.final .btn-ghost{border-color:#fff;color:#fff}
+
+footer{background:var(--paper);padding:40px 0 100px;font-size:15px;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fb{display:flex;gap:12px;align-items:center}
+footer .fb img{width:52px;height:52px;border-radius:50%}
+footer .fb b{font:900 24px "Big Shoulders",sans-serif;text-transform:uppercase;display:block}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+footer nav a:hover{color:var(--red)}
+footer .credit{width:100%;display:flex;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);padding-top:16px;flex-wrap:wrap;gap:8px}
+
+.sticky{display:none}
+@media (max-width:1000px){
+  .nav a:not(.btn){display:none}
+  .doors{grid-template-columns:1fr;min-height:0}
+  .door{min-height:300px}
+  .points ul{grid-template-columns:1fr 1fr}
+  .points li:nth-child(3){border-left:0;padding-left:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .story .wrap,.contact .box{grid-template-columns:1fr}
+  .para .row{grid-template-columns:repeat(2,1fr)}
+  .para figure:nth-child(even){margin-top:40px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav .btn{display:none}
+  .intro{padding-top:32px}
+  .door{grid-template-columns:1.1fr .9fr;min-height:260px}
+  .door .txt{padding:24px 18px}
+  .door h2{font-size:40px}
+  .door p{font-size:14px}
+  .points li,.points li+li{padding:20px 12px 20px 0;border-left:0}
+  .sec{padding:64px 0}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .it h3{font-size:24px}
+  .it .b{padding:12px}
+  .it p{font-size:13px}
+  .it .pr{flex-direction:column;gap:2px}
+  .it .pr b{font-size:24px}
+  .contact .l,.contact .r{padding:28px 22px}
+  .contact .l a.num{font-size:36px}
+  .para{padding:48px 0}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink)}
+  .sticky .btn{flex:1;min-height:50px}
+  .sticky .btn-primary{background:var(--yel);color:var(--ink)}
+  .sticky .btn-ghost{flex:0 0 auto;border-color:#fff;color:#fff}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.para img{transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="JC Meats, back to top"><img src="../shared/img/logo.webp" width="42" height="42" alt=""><span>JC Meats</span></a>
+    <nav class="nav" aria-label="Main"><a href="#cuts">What we sell</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="btn" href="tel:+17862901986">Call to Order</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="intro" id="top" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">JC Meats<span>Restaurant quality, open to everyone</span></h1>
+    <div class="side">
+      <p>USDA Black Angus, chorizo and chicken for Miami kitchens and restaurants. Delivered to your door.</p>
+      <div class="ctas"><a class="btn btn-primary" href="tel:+17862901986">Call to Order</a><a class="btn btn-ghost" href="sms:+17862901986">Text Us</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="doors">
+  <a class="door home on" href="#cuts" data-mode="home">
+    <div class="txt"><div><span class="kicker">Door 01</span><h2>For your kitchen</h2></div><div><p>Steak night, a weekend BBQ, a week of meal prep. Boxes and cuts by the pound.</p><span class="go"><i aria-hidden="true">→</i>Shop for home</span></div></div>
+    <img src="../shared/img/ny-strip-45.webp" srcset="../shared/img/ny-strip-45-320.webp 320w, ../shared/img/ny-strip-45.webp 818w" sizes="(max-width:1000px) 45vw, 25vw" width="818" height="1022" alt="Two seasoned raw New York strip steaks on a dark wood board" fetchpriority="high">
+  </a>
+  <a class="door rest" href="#cuts" data-mode="rest">
+    <div class="txt"><div><span class="kicker">Door 02</span><h2>For your restaurant</h2></div><div><p>Consistent USDA cuts for your menu, in bulk, at prices that make sense.</p><span class="go"><i aria-hidden="true">→</i>Order for a restaurant</span></div></div>
+    <img src="../shared/img/prime-cases-45.webp" width="409" height="511" alt="Vacuum-packed beef stamped USDA Prime in a cardboard box">
+  </a>
+</div>
+
+<section class="points" aria-label="What every order gets"><ul id="points"></ul></section>
+
+<section class="sec" id="cuts" aria-labelledby="cuts-h">
+  <div class="wrap">
+    <div class="shead"><h2 id="cuts-h">What we sell</h2>
+      <div class="seg" role="group" aria-label="Ordering for"><button type="button" data-mode="home" aria-pressed="true">Home</button><button type="button" data-mode="rest" aria-pressed="false">Restaurant</button></div>
+    </div>
+    <p class="mode-note" id="note" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="carry">We also carry pork, chicken and fish. Ask what's in when you call.</p>
+  </div>
+</section>
+
+<section class="sec story" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <img src="../shared/img/knives-45.webp" width="410" height="512" loading="lazy" alt="Butcher knives and cleavers hanging on a wall rack">
+    <div>
+      <p class="kicker">How it works</p>
+      <h2 id="how-h">From our freezer to your table.</h2>
+      <p>This is what we do. We do it well. One phone number for home cooks and restaurants alike.</p>
+      <ol id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="para" aria-label="Photos from JC Meats">
+  <div class="row">
+    <figure><img data-speed="-0.06" src="../shared/img/marbling-45.webp" width="409" height="511" loading="lazy" alt="Close-up of white marbling through raw red beef"></figure>
+    <figure><img data-speed="0.05" src="../shared/img/grill-45.webp" width="573" height="716" loading="lazy" alt="Flap steaks and chorizo on a grill"></figure>
+    <figure><img data-speed="-0.04" src="../shared/img/sealed-loin-45.webp" width="409" height="511" loading="lazy" alt="A whole vacuum-sealed loin held against a white wall"></figure>
+    <figure><img data-speed="0.06" src="../shared/img/flap-held-45.webp" width="573" height="716" loading="lazy" alt="A gloved hand holding up raw flap meat"></figure>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="box">
+      <div class="l"><h2 id="contact-h">Call or text to order</h2><p>Home or restaurant, same line. Tell us the cuts and how much.</p><div id="phones"></div></div>
+      <div class="r"><dl id="details"></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap"><h2 id="final-h">Both doors are open.</h2><p>Black Angus, delivered anywhere in Miami.</p>
+  <a class="btn btn-primary" href="tel:+17862901986">Call to Order</a> <a class="btn btn-ghost" href="sms:+17862901986">Text Us</a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fb"><img src="../shared/img/logo.webp" width="52" height="52" loading="lazy" alt="JC Meats logo"><div><b>JC Meats</b>Quality cuts · Fresh Black Angus</div></div>
+    <nav aria-label="Footer"><a href="#cuts">What we sell</a><a href="tel:+17862901986">(786) 290-1986</a><a href="https://www.instagram.com/jcmeats/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/Jc-meats-Llc-100086891599331/" target="_blank" rel="noopener">Facebook</a></nav>
+    <div class="credit"><span>© <span id="yr"></span> JC Meats LLC · Miami, FL</span><a href="https://twincitys.net" rel="noopener">Site by Twin Citys</a></div>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn btn-primary" href="tel:+17862901986">Call to Order</a><a class="btn btn-ghost" href="sms:+17862901986" aria-label="Text JC Meats">Text</a></div>
+
+<script src="../shared/data.js"></script>
+<script>
+(function(){
+  var J=window.JC,F=J.facts,$=function(s){return document.querySelector(s)};
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var items=J.catalog.filter(function(i){return i.available}).sort(function(a,b){return a.sortOrder-b.sortOrder});
+  $('#points').innerHTML=F.points.map(function(p){return '<li><b>'+esc(p.k)+'</b><span>'+esc(p.v)+'</span></li>'}).join('');
+  $('#steps').innerHTML=F.steps.map(function(s){return '<li><b>'+s.n+'</b><div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p></div></li>'}).join('');
+  var notes={home:'Home orders: boxes and cuts, priced where we\'ve posted a price. Call or text for today\'s prices.',rest:'Restaurant orders: the same USDA cuts, sold in bulk. Pricing depends on volume, so call or text with what your menu needs.'};
+  function card(i,mode){
+    var cat=J.categories.filter(function(c){return c.id===i.category})[0];
+    var pic=i.image?'<img src="'+J.img(i.image,'45','320')+'" srcset="'+J.img(i.image,'45','320')+' 320w, '+J.img(i.image,'45')+' 600w" sizes="(max-width:640px) 45vw, 380px" width="320" height="400" loading="lazy" alt="'+esc(i.alt)+'">':'<div class="tile" role="img" aria-label="'+esc(i.name)+'">'+esc(i.name)+'</div>';
+    var pr=mode==='rest'?'<b class="call">Bulk pricing by phone</b><span>by the case</span>':(i.price==null?'<b class="call">Call for price</b><span>'+(i.unit==='lb'?'by the pound':'per '+i.unit)+'</span>':'<b>'+J.price(i)+'</b><span>'+(i.unit==='box'?'per box':'posted price')+'</span>');
+    return '<article class="it">'+pic+'<div class="b"><span class="cat">'+esc(cat.name)+'</span><h3>'+esc(i.name)+'</h3><p>'+esc(i.description)+'</p><div class="pr">'+pr+'</div></div></article>';
+  }
+  function mode(m,jump){
+    document.querySelectorAll('.seg [data-mode]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});document.querySelectorAll('.door').forEach(function(b){b.classList.toggle('on',b.dataset.mode===m)});
+    var list=m==='rest'?items.filter(function(i){return i.category!=='boxes'}):items;
+    $('#grid').innerHTML=list.map(function(i){return card(i,m)}).join('');
+    $('#note').textContent=notes[m];
+    if(jump)document.getElementById('cuts').scrollIntoView();
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-mode]');if(b){if(b.tagName==='A')e.preventDefault();mode(b.dataset.mode,b.tagName==='A')}});
+  mode('home');
+
+  var ph=[F.phone,F.phone2].map(function(p){return '<a class="num" href="tel:'+p.tel+'">'+p.display+'</a><div class="acts"><a href="tel:'+p.tel+'">Call</a><a href="sms:'+p.tel+'">Text</a></div>'}).join('');
+  $('#phones').innerHTML=ph;
+  var d='<div><dt>Delivery</dt><dd>'+esc(F.serviceArea)+'</dd></div>';
+  if(F.address.show)d+='<div><dt>Based at</dt><dd>'+esc(F.address.street)+', '+F.address.city+'</dd></div>';
+  d+='<div><dt>Hours</dt><dd class="muted">'+(F.hours?esc(F.hours):'Hours: confirm with the business')+'</dd></div>';
+  d+='<div><dt>Follow</dt><dd class="soc"><a href="'+F.instagram.url+'" target="_blank" rel="noopener">Instagram</a><a href="'+F.facebook.url+'" target="_blank" rel="noopener">Facebook</a></dd></div>';
+  $('#details').innerHTML=d;
+  $('#yr').textContent=new Date().getFullYear();
+
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var imgs=[].slice.call(document.querySelectorAll('.para img')),sec=$('.para'),on=false,ticking=false;
+    new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(sec);
+    function run(){ticking=false;if(!on||document.hidden)return;var r=sec.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;imgs.forEach(function(im){im.style.transform='translateY('+Math.max(-24,Math.min(24,c*parseFloat(im.dataset.speed))).toFixed(1)+'px) scale(1.14)'})}
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(run)}},{passive:true});run();
+  }
+  var ld={"@context":"https://schema.org","@type":"ButcherShop","name":F.name,"telephone":F.phone.tel,"image":"https://twincitys.net/demo/jc-meats/shared/img/logo.jpg","areaServed":{"@type":"City","name":"Miami"},"sameAs":[F.instagram.url,F.facebook.url]};
+  var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify(ld);document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
