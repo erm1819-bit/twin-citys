@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulls apart · Twin Citys effects</title>
+<meta name="description" content="Scroll and the sandwich pulls apart layer by layer, each one labeled, then presses back together. For food, products and anything built in layers.">
+<link rel="canonical" href="https://twincitys.net/effects/pulls.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+body { background: #f4e9d8; }
+.track { position: relative; height: 460vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(90% 70% at 50% 55%, #fbf3e6 0%, #f0e0c8 100%); color: #2b1a10; }
+.head { position: absolute; left: 0; right: 0; top: calc(82px + env(safe-area-inset-top, 0px)); padding: 0 20px; text-align: center; }
+.head .tagline { color: #a4401f; }
+.head h1 { margin: 10px auto 0; max-width: 13ch; font-size: clamp(30px, 5vw, 66px); font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.layer { position: absolute; left: 0; top: 0; width: var(--w); margin: 0; will-change: transform; }
+.layer svg, .layer img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 10px rgba(70,35,10,.22)); }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lines line { stroke: #2b1a10; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.lines circle { fill: #2b1a10; opacity: 0; }
+.tag { position: absolute; left: 0; top: 0; margin: 0; width: var(--tw); opacity: 0; font-size: clamp(12px, 1.15vw, 15px); line-height: 1.25; will-change: transform, opacity; }
+.tag b { display: block; font-size: clamp(14px, 1.5vw, 20px); font-weight: 700; letter-spacing: -.01em; }
+.tag b::before { content: "[+] "; font-weight: 500; color: #a4401f; }
+.tag.l { text-align: right; }
+.order { position: absolute; left: 50%; bottom: calc(13vh + env(safe-area-inset-bottom, 0px)); translate: -50% 0; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #a4401f; color: #fff7ea; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-decoration: none; white-space: nowrap; opacity: 0; visibility: hidden; }
+.parts { max-width: 1040px; margin: 0 auto; padding: clamp(48px, 8vw, 96px) max(20px, env(safe-area-inset-left, 0px)) clamp(90px, 12vw, 140px); color: #2b1a10; }
+.parts h2 { margin: 8px 0 0; font-size: clamp(26px, 3.6vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+.parts .tagline { color: #a4401f; }
+.parts ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: p; }
+.parts li { counter-increment: p; padding: 18px; border-radius: 14px; background: #fffaf1; border: 1px solid rgba(43,26,16,.1); }
+.parts li::before { content: "0" counter(p); display: block; margin-bottom: 8px; color: #a4401f; font-size: 11px; font-weight: 600; letter-spacing: .2em; }
+.parts li b { display: block; font-size: 17px; } .parts li span { font-size: 14px; color: #6a5545; }
+.parts small { display: block; margin-top: 26px; color: #8a7462; font-size: 12px; }
+@media (max-width: 640px) { .head h1 { font-size: 30px; } .order { bottom: calc(11vh + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .stage { position: relative; height: auto; min-height: 0; padding: 150px 0 40px; } .head { position: static; margin-top: -60px; } .layer { position: relative; margin: -6% auto 0; transform: none !important; } .lines, .tag { display: none; } .order { position: static; translate: none; opacity: 1; visibility: visible; margin: 28px auto 0; display: flex; width: max-content; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Pulls%20apart">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll to pull it apart</p>
+<a class="want" href="/start/?effect=Pulls%20apart">Want this on your site? Get a free homepage concept →</a>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <div class="head" id="head"><p class="tagline">Don Prensa · Little Havana · made-up shop</p><h1>What's in the Cubano.</h1></div>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <a class="order" id="order" href="#parts">Order the Cubano</a>
+  </div>
+</div>
+
+<section class="parts" id="parts">
+  <p class="tagline">Seven layers, pressed to order</p>
+  <h2>Every part of it, top to bottom.</h2>
+  <ol id="list"></ol>
+  <small>Don Prensa is a made-up sandwich shop for this demo. On your site this would be your product and your words.</small>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  // One entry per layer, top to bottom. To swap in real art, set img: 'media/cubano-1.webp' and the drawing below is skipped.
+  var slab = function (top, side, t, rx, extra) { return '<rect x="14" y="' + (12 + t) + '" width="572" height="112" rx="' + rx + '" fill="' + side + '"/><rect x="14" y="12" width="572" height="112" rx="' + rx + '" fill="' + top + '"/>' + (extra || ''); };
+  var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(7);
+  var grill = '', i; for (i = 0; i < 9; i++) grill += '<path d="M' + (70 + i * 56) + ' 24 l-34 88" stroke="#a9692a" stroke-width="9" stroke-linecap="round" opacity=".55"/>';
+  var pick = ''; for (i = 0; i < 7; i++) pick += '<g transform="translate(' + (78 + i * 74) + ' ' + (62 + (i % 2 ? 12 : -8)) + ')"><ellipse rx="40" ry="27" cy="5" fill="#5f8a3a"/><ellipse rx="40" ry="27" fill="#8fb45a"/><ellipse rx="29" ry="18" fill="#b9d383"/><circle cx="-9" cy="-3" r="3" fill="#8fb45a"/><circle cx="8" cy="5" r="3" fill="#8fb45a"/><circle cx="5" cy="-8" r="2.5" fill="#8fb45a"/></g>';
+  var holes = ''; for (i = 0; i < 9; i++) holes += '<ellipse cx="' + (70 + i * 58 + rnd() * 20) + '" cy="' + (40 + rnd() * 56) + '" rx="' + (9 + rnd() * 9) + '" ry="' + (6 + rnd() * 6) + '" fill="#dcc06a"/>';
+  var ham = ''; for (i = 0; i < 4; i++) ham += '<path d="M' + (20 + i * 138) + ' 70 q20 -62 86 -54 q78 -14 82 50 q8 58 -78 60 q-84 10 -90 -56z" fill="' + (i % 2 ? '#e58f9d' : '#ee9fab') + '" stroke="#f6c4cc" stroke-width="5"/>';
+  var pork = ''; for (i = 0; i < 11; i++) { var px = 44 + i * 50 + rnd() * 14, py = 44 + rnd() * 50; pork += '<path d="M' + px + ' ' + py + ' q14 -26 44 -16 q26 8 16 34 q-14 24 -44 14 q-26 -8 -16 -32z" fill="' + (i % 3 ? '#9a5a33' : '#7d4526') + '"/><path d="M' + (px + 10) + ' ' + (py - 4) + ' q14 -10 30 -2" stroke="#c88a5a" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
+  var L = [
+    { name: 'Cuban bread', note: 'baked every morning', h: 150, art: slab('#e2aa5c', '#b6772f', 22, 56, grill + '<rect x="40" y="22" width="520" height="14" rx="7" fill="#f3cf8e" opacity=".5"/>') },
+    { name: 'Dill pickles', note: 'sliced thin, for the snap', h: 124, art: pick },
+    { name: 'Yellow mustard', note: 'nothing fancy, on purpose', h: 124, art: '<path d="M40 68 q34 -50 68 0 t68 0 t68 0 t68 0 t68 0 t68 0 t68 0 t48 0" fill="none" stroke="#c99a12" stroke-width="20" stroke-linecap="round" transform="translate(0 6)"/><path d="M40 68 q34 -50 68 0 t68 0 t68 0 t68 0 t68 0 t68 0 t68 0 t48 0" fill="none" stroke="#f0c029" stroke-width="20" stroke-linecap="round"/>' },
+    { name: 'Swiss cheese', note: 'melted on the press', h: 136, art: slab('#f4e19c', '#d9bd62', 8, 20, holes) },
+    { name: 'Sweet ham', note: 'carved in-house', h: 136, art: ham },
+    { name: 'Roast pork', note: 'slow-roasted 12 hrs in mojo', h: 130, art: pork },
+    { name: 'Bottom bread', note: 'buttered, then pressed flat', h: 150, art: slab('#f3dcae', '#b6772f', 24, 56, '<rect x="14" y="12" width="572" height="112" rx="56" fill="none" stroke="#e2aa5c" stroke-width="10"/>') }
+  ];
+  var stage = document.getElementById('stage'), lines = document.getElementById('lines'), list = document.getElementById('list'), N = L.length;
+  var NS = 'http://www.w3.org/2000/svg';
+  L.forEach(function (l, i) {
+    l.el = document.createElement('figure'); l.el.className = 'layer'; l.el.style.zIndex = N - i;
+    l.el.innerHTML = l.img ? '<img src="' + l.img + '" alt="">' : '<svg viewBox="0 0 600 ' + l.h + '" aria-hidden="true">' + l.art + '</svg>';
+    l.tag = document.createElement('p'); l.tag.className = 'tag'; l.tag.innerHTML = '<b>' + l.name + '</b>' + l.note;
+    l.line = document.createElementNS(NS, 'line'); l.line.setAttribute('pathLength', 1); l.dot = document.createElementNS(NS, 'circle'); l.dot.setAttribute('r', 3);
+    lines.appendChild(l.line); lines.appendChild(l.dot);
+    list.insertAdjacentHTML('beforeend', '<li><b>' + l.name + '</b><span>' + l.note.charAt(0).toUpperCase() + l.note.slice(1) + '.</span></li>');
+  });
+  for (i = N - 1; i >= 0; i--) stage.insertBefore(L[i].el, lines);   // bottom bread first in the DOM, so the top sits above
+  L.forEach(function (l) { stage.appendChild(l.tag); });
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) { L.forEach(function (l) { l.el.style.setProperty('--w', 'min(78vw, 460px)'); }); document.getElementById('hint').classList.add('gone'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  var G = {};
+  function layout() {
+    var W = stage.clientWidth, H = stage.clientHeight, phone = W < 700;
+    G.w = phone ? Math.min(W * 0.54, 250) : Math.min(W * 0.34, H * 0.62, 470);
+    G.cx = phone ? 14 + G.w / 2 : W / 2; G.cy = H * 0.56;
+    G.tw = phone ? W - G.w - 14 - 26 - 12 : Math.min(230, W * 0.2);
+    G.gapOpen = Math.min(H * 0.094, G.w * 0.3); G.gapShut = G.w * 0.028;
+    stage.style.setProperty('--w', G.w + 'px'); stage.style.setProperty('--tw', G.tw + 'px');
+    L.forEach(function (l, i) {
+      var k = i - (N - 1) / 2, lh = G.w * l.h / 600;
+      l.x = G.cx - G.w / 2; l.x0 = phone ? (W - G.w) / 2 : l.x; l.shut = G.cy + k * G.gapShut - lh / 2; l.open = G.cy + k * G.gapOpen - lh / 2 + G.gapOpen * 0.2;
+      var left = !phone && i % 2 === 1, yMid = l.open + lh * 0.42, edge = G.w * (i === 1 || i === 2 || i === 5 ? 0.44 : 0.485), gap = phone ? 22 : Math.max(40, W * 0.05);
+      var x1 = G.cx + (left ? -edge : edge), x2 = G.cx + (left ? -(G.w / 2 + gap) : G.w / 2 + gap);
+      l.line.setAttribute('x1', x1); l.line.setAttribute('y1', yMid); l.line.setAttribute('x2', x2); l.line.setAttribute('y2', yMid);
+      l.dot.setAttribute('cx', x1); l.dot.setAttribute('cy', yMid);
+      l.tag.className = 'tag ' + (left ? 'l' : 'r'); l.tx = left ? x2 - 10 - G.tw : x2 + 10; l.ty = yMid - (phone ? 17 : 22);
+    });
+  }
+  layout();
+  var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#track', start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: layout,
+    onUpdate: function (s) { if (s.progress > 0.03) document.getElementById('hint').classList.add('gone'); } } });
+  L.forEach(function (l, i) {
+    var k = i - (N - 1) / 2;
+    gsap.set(l.el, { x: function () { return l.x0; }, y: function () { return l.shut; } });
+    gsap.set(l.tag, { x: function () { return l.tx; }, y: function () { return l.ty + 10; } });
+    tl.fromTo(l.el, { x: function () { return l.x0; }, y: function () { return l.shut; }, rotation: 0, scale: 1 },
+      { x: function () { return l.x; }, y: function () { return l.open; }, rotation: k * -1.4, scale: 1 - k * 0.022, duration: 0.3, ease: 'power2.inOut', immediateRender: false }, 0.08 + (N - 1 - i) * 0.006);
+    var at = 0.4 + i * 0.03;
+    tl.to(l.dot, { opacity: 1, duration: 0.02 }, at).to(l.line, { strokeDashoffset: 0, duration: 0.06 }, at)
+      .fromTo(l.tag, { opacity: 0, y: function () { return l.ty + 10; } }, { opacity: 1, y: function () { return l.ty; }, duration: 0.06, immediateRender: false }, at + 0.03);
+    tl.to([l.tag, l.dot], { opacity: 0, duration: 0.04 }, 0.76).to(l.line, { strokeDashoffset: 1, duration: 0.05 }, 0.76);
+    tl.to(l.el, { x: function () { return l.x0; }, y: function () { return l.shut; }, rotation: 0, scale: 1, duration: 0.14, ease: 'power3.in' }, 0.8);
+    // the plancha: everything squeezes once it lands
+    tl.to(l.el, { y: function () { return l.shut - k * G.gapShut * 0.45; }, scaleY: 0.9, duration: 0.025, ease: 'power2.out' }, 0.94)
+      .to(l.el, { y: function () { return l.shut; }, scaleY: 1, duration: 0.03, ease: 'power2.inOut' }, 0.965);
+  });
+  tl.to('#head', { opacity: 0, y: -20, duration: 0.08 }, 0.1).to('#head', { opacity: 1, y: 0, duration: 0.06 }, 0.88);
+  tl.to('#order', { autoAlpha: 1, duration: 0.04 }, 0.95);
+  tl.to({}, { duration: 0.001 }, 1);
+  addEventListener('resize', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+<script src="fx.js" data-effect="Pulls apart"></script>
+</body>
+</html>
