@@ -131,8 +131,8 @@ JS = r"""
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var s, narrow = W / H < 1.15;
     var top = 64; // keep the top part clear of the menu bar
-    if (!narrow) s = Math.max(W / IW, (H - top) / IH); else s = Math.min(W / (IW * 0.48), (H * 0.56) / IH);
-    var dw = IW * s, dh = IH * s, cx = narrow ? 0.555 : 0.5;
+    if (!narrow) s = Math.max(W / IW, (H - top) / IH); else s = Math.min(W / (IW * 0.53), (H * 0.56) / IH);
+    var dw = IW * s, dh = IH * s, cx = narrow ? 0.575 : 0.5;
     var x = Math.min(0, Math.max(W - dw, W / 2 - cx * dw)); if (dw < W) x = (W - dw) / 2;
     var y = narrow ? H * 0.40 - dh * 0.18 : Math.max(H - dh, Math.min(top, (H - dh) / 2 + top));
     geo = { s: s, x: x, y: y, w: dw, h: dh, narrow: narrow };

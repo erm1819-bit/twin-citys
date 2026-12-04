@@ -987,10 +987,14 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
 
   
 
+  
+
+  
+
   <!-- brk:start -->
 <style>
-.brk { position: relative; height: 640svh; background: #0d0d0e; color: #ece8e0; }
-@supports not (height: 100svh) { .brk { height: 640vh; } }
+.brk { position: relative; height: 720svh; background: #0d0d0e; color: #ece8e0; }
+@supports not (height: 100svh) { .brk { height: 720vh; } }
 .brk__pin { position: sticky; top: 0; height: var(--pin-h, 100svh); overflow: hidden; background: #0d0d0e; }
 .brk__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .brk__copy { position: absolute; left: max(var(--gutter), env(safe-area-inset-left, 0px)); top: max(92px, calc(env(safe-area-inset-top, 0px) + 84px)); max-width: 430px; transition: opacity .5s ease, transform .5s ease; }
@@ -998,7 +1002,7 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
 .brk__copy h2 { margin: 12px 0 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: .01em; line-height: 1.04; text-wrap: balance; }
 .brk__copy p { margin: 14px 0 0; color: #b5afa4; font-size: 15px; line-height: 1.7; max-width: 40ch; }
 .brk__copy--end { opacity: 0; transform: translateY(14px); pointer-events: none; }
-.brk.is-end .brk__copy--start { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.brk.is-open .brk__copy--start, .brk.is-end .brk__copy--start { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 .brk.is-end .brk__copy--end { opacity: 1; transform: none; pointer-events: auto; }
 .brk__cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0 22px; border: 1px solid rgba(236, 232, 224, .5); border-radius: 999px; color: #ece8e0; text-decoration: none; font-size: 14px; letter-spacing: .02em; transition: background .25s ease, color .25s ease; }
 .brk__cta:hover, .brk__cta:focus-visible { background: #ece8e0; color: #111; }
@@ -1016,7 +1020,6 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
 .brk__list { display: none; }
 @media (max-width: 760px) {
   .brk__copy { right: max(var(--gutter), env(safe-area-inset-right, 0px)); max-width: none; top: max(114px, calc(env(safe-area-inset-top, 0px) + 106px)); }
-  .brk.is-open .brk__copy--start { opacity: 0; }
   .brk__copy h2 { font-size: 28px; }
   .brk__cta { min-height: 44px; height: auto; padding: 10px 20px; line-height: 1.3; }
   .brk__copy p { font-size: 14px; }
@@ -1034,18 +1037,18 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
   <section class="brk" id="brk" aria-label="Cada pieza, a la vista" data-base="/">
     <div class="brk__pin">
       <canvas class="brk__cv" aria-hidden="true"></canvas>
-      <div class="brk__tags" aria-hidden="true"><div class="brk__tag" data-x="0.676" data-y="0.088" data-side="r"><i>1</i><s></s><span><b>Calientatazas</b><em>Las tazas siguen calientes entre pedidos</em></span></div><div class="brk__tag" data-x="0.684" data-y="0.3" data-side="r"><i>2</i><s></s><span><b>Tanque de 2 litros</b><em>Se llena una vez por turno</em></span></div><div class="brk__tag" data-x="0.497" data-y="0.539" data-side="l"><i>3</i><s></s><span><b>Manómetro</b><em>Nueve bares en cada café</em></span></div><div class="brk__tag" data-x="0.708" data-y="0.7" data-side="r"><i>4</i><s></s><span><b>Vaporizador</b><em>Leche para el cortadito</em></span></div><div class="brk__tag" data-x="0.41" data-y="0.712" data-side="l"><i>5</i><s></s><span><b>Portafiltro de nogal</b><em>Encaja con un cuarto de vuelta</em></span></div><div class="brk__tag" data-x="0.405" data-y="0.846" data-side="l"><i>6</i><s></s><span><b>Bandeja</b><em>Sale para enjuagarla</em></span></div></div>
+      <div class="brk__tags" aria-hidden="true"><div class="brk__tag" data-x="0.64" data-y="0.3" data-side="r"><i>1</i><s></s><span><b>Caldera de cobre</b><em>Guarda el calor entre pedidos</em></span></div><div class="brk__tag" data-x="0.49" data-y="0.372" data-side="l"><i>2</i><s></s><span><b>Resistencia</b><em>Calienta el agua a 93 °C</em></span></div><div class="brk__tag" data-x="0.8" data-y="0.45" data-side="r"><i>3</i><s></s><span><b>Vaporizador</b><em>Leche para el cortadito</em></span></div><div class="brk__tag" data-x="0.345" data-y="0.56" data-side="l"><i>4</i><s></s><span><b>Placa de control</b><em>Mantiene la temperatura estable</em></span></div><div class="brk__tag" data-x="0.428" data-y="0.617" data-side="l"><i>5</i><s></s><span><b>Grupo</b><em>Reparte el agua pareja sobre el café</em></span></div><div class="brk__tag" data-x="0.765" data-y="0.78" data-side="r"><i>6</i><s></s><span><b>Bomba</b><em>Empuja el agua a 9 bares</em></span></div><div class="brk__tag" data-x="0.405" data-y="0.862" data-side="l"><i>7</i><s></s><span><b>Portafiltro de nogal</b><em>Sostiene el café prensado</em></span></div></div>
       <div class="brk__copy brk__copy--start">
         <p class="label">El producto por dentro</p>
         <h2>Cada pieza, a la vista.</h2>
-        <p>Las marcas de relojes desarman sus relojes en pantalla, pieza por pieza. Podemos hacer lo mismo con lo que tú vendes. Sigue bajando.</p>
+        <p>Las marcas de relojes abren sus relojes en pantalla para mostrar el mecanismo. Hicimos lo mismo con una cafetera. Sigue bajando.</p>
       </div>
       <div class="brk__copy brk__copy--end">
         <h2>Armada otra vez, con la taza lista.</h2>
         <p>Esta cafetera es inventada, hecha en 3D para esta página. La tuya sería la de verdad.</p>
         <a class="brk__cta" href="/es/empezar/?effect=Breakdown">Pide tu concepto gratis&nbsp;→</a>
       </div>
-      <ol class="brk__list" aria-label="Cada pieza, a la vista"><li><i>1</i><span><b>Calientatazas</b></span></li><li><i>2</i><span><b>Tanque de 2 litros</b></span></li><li><i>3</i><span><b>Manómetro</b></span></li><li><i>4</i><span><b>Vaporizador</b></span></li><li><i>5</i><span><b>Portafiltro de nogal</b></span></li><li><i>6</i><span><b>Bandeja</b></span></li></ol>
+      <ol class="brk__list" aria-label="Cada pieza, a la vista"><li><i>1</i><span><b>Caldera de cobre</b></span></li><li><i>2</i><span><b>Resistencia</b></span></li><li><i>3</i><span><b>Vaporizador</b></span></li><li><i>4</i><span><b>Placa de control</b></span></li><li><i>5</i><span><b>Grupo</b></span></li><li><i>6</i><span><b>Bomba</b></span></li><li><i>7</i><span><b>Portafiltro de nogal</b></span></li></ol>
       <p class="brk__readout">CAFETAL · marca inventada<b></b></p>
     </div>
   </section>
@@ -1054,7 +1057,7 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
   var sec = document.getElementById('brk'); if (!sec || !document.createElement('canvas').getContext) return;
   var cv = sec.querySelector('.brk__cv'), ctx = cv.getContext('2d'), pin = sec.querySelector('.brk__pin');
   var tags = [].slice.call(sec.querySelectorAll('.brk__tag')), count = sec.querySelector('.brk__readout b');
-  var NM = 61, NC = 16, IW = 960, IH = 540;
+  var NM = 71, NC = 16, IW = 960, IH = 540;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var main = [], cup = [], started = false, cur = -1, W = 0, H = 0, dpr = 1, geo = null, edge = null;
   function src(k, i) { return 'media/brk/' + k + '-' + (i < 10 ? '0' : '') + i + '.webp'; }
@@ -1078,8 +1081,8 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var s, narrow = W / H < 1.15;
     var top = 64; // keep the top part clear of the menu bar
-    if (!narrow) s = Math.max(W / IW, (H - top) / IH); else s = Math.min(W / (IW * 0.48), (H * 0.56) / IH);
-    var dw = IW * s, dh = IH * s, cx = narrow ? 0.555 : 0.5;
+    if (!narrow) s = Math.max(W / IW, (H - top) / IH); else s = Math.min(W / (IW * 0.53), (H * 0.56) / IH);
+    var dw = IW * s, dh = IH * s, cx = narrow ? 0.575 : 0.5;
     var x = Math.min(0, Math.max(W - dw, W / 2 - cx * dw)); if (dw < W) x = (W - dw) / 2;
     var y = narrow ? H * 0.40 - dh * 0.18 : Math.max(H - dh, Math.min(top, (H - dh) / 2 + top));
     geo = { s: s, x: x, y: y, w: dw, h: dh, narrow: narrow };
@@ -1099,18 +1102,20 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
   function frameAt(p) {
     // 0-.20 turn · .20-.42 split · .42-.56 hold (labels) · .56-.76 back together · .76-.88 cup slides in · .88-1 hold
     function seg(a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
-    if (p < 0.20) return ['m', Math.round(seg(0, 0.20) * 18)];
-    if (p < 0.56) return ['m', 18 + Math.round(seg(0.20, 0.42) * 42)];
-    if (p < 0.76) return ['m', 60 - Math.round(seg(0.56, 0.76) * 42)];
-    return ['c', Math.round(seg(0.76, 0.88) * (NC - 1))];
+    // turn · shell comes off · machinery in place · machinery spreads · labels · back together · cup
+    if (p < 0.14) return ['m', Math.round(seg(0, 0.14) * 18)];
+    if (p < 0.30) return ['m', 18 + Math.round(seg(0.14, 0.26) * 21)];
+    if (p < 0.60) return ['m', 39 + Math.round(seg(0.30, 0.46) * 31)];
+    if (p < 0.78) return ['m', 70 - Math.round(seg(0.60, 0.78) * 52)];
+    return ['c', Math.round(seg(0.78, 0.88) * (NC - 1))];
   }
   function pick(list, i) { if (list[i] && list[i].ok) return list[i]; for (var d = 1; d < 64; d++) { if (list[i - d] && list[i - d].ok) return list[i - d]; if (list[i + d] && list[i + d].ok) return list[i + d]; } return null; }
   function paint(force) {
     if (!geo) return;
-    var p = still ? 0.5 : prog(), f = still ? ['m', 60] : frameAt(p), key = f[0] + f[1];
-    sec.classList.toggle('is-open', still || (p > 0.40 && p < 0.58));
+    var p = still ? 0.5 : prog(), f = still ? ['m', 70] : frameAt(p), key = f[0] + f[1];
+    sec.classList.toggle('is-open', still || (p > 0.44 && p < 0.61));
     sec.classList.toggle('is-end', !still && p > 0.80);
-    if (count) count.textContent = (still || (p > 0.40 && p < 0.58)) ? '6 / 6' : '';
+    if (count) count.textContent = (still || (p > 0.44 && p < 0.61)) ? tags.length + ' / ' + tags.length : '';
     if (key === cur && !force) return;
     var im = pick(f[0] === 'm' ? main : cup, f[1]); if (!im) return; cur = key;
     if (!edge) sample(im);
