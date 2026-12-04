@@ -107,7 +107,7 @@ JS = r"""
   var sec = document.getElementById('brk'); if (!sec || !document.createElement('canvas').getContext) return;
   var cv = sec.querySelector('.brk__cv'), ctx = cv.getContext('2d'), pin = sec.querySelector('.brk__pin');
   var tags = [].slice.call(sec.querySelectorAll('.brk__tag')), count = sec.querySelector('.brk__readout b');
-  var NM = __NM__, NC = __NC__, IW = 960, IH = 540;
+  var NM = __NM__, NC = __NC__, IW = 1920, IH = 1080;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var main = [], cup = [], started = false, cur = -1, W = 0, H = 0, dpr = 1, geo = null, edge = null;
   function src(k, i) { return 'media/brk/' + k + '-' + (i < 10 ? '0' : '') + i + '.webp'; }
