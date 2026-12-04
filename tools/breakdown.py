@@ -3,60 +3,63 @@
 
 Inserts one self-contained section (markup, styles, script) right after the drive
 section in index.html and es/index.html, between <!-- brk:start --> and <!-- brk:end -->.
-Frames live in media/brk/: m-00..m-60.webp (turn + split, every 2nd render frame)
+Frames live in media/brk/: m-00..m-70.webp (turn, shell off, machinery spread; every 2nd render frame)
 and c-00..c-15.webp (cup slides in on the assembled machine).
 Run from the repo root:  python3 tools/breakdown.py   (or --remove)
 """
 import re, sys, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-N_MAIN, N_CUP = 61, 16
+N_MAIN, N_CUP = 71, 16
 
-# Where each part sits in the fully split frame (0-1 of the 16:9 image), and which side its label goes.
+# Where each part sits in the fully spread frame (0-1 of the 16:9 image), and which side its label goes.
 ANCH = [
-    ('top',   0.676, 0.088, 'r'),
-    ('tank',  0.684, 0.300, 'r'),
-    ('gauge', 0.497, 0.539, 'l'),
-    ('wand',  0.708, 0.700, 'r'),
-    ('pf',    0.410, 0.712, 'l'),
-    ('tray',  0.405, 0.846, 'l'),
+    ('boiler', 0.640, 0.300, 'r'),
+    ('coil',   0.490, 0.372, 'l'),
+    ('wand',   0.800, 0.450, 'r'),
+    ('board',  0.345, 0.560, 'l'),
+    ('group',  0.428, 0.617, 'l'),
+    ('pump',   0.765, 0.780, 'r'),
+    ('pf',     0.405, 0.862, 'l'),
 ]
 
 T = {
  'en': dict(
    aria='Every part, on display', label='Product breakdown',
    h='Every part, on display.',
-   p='Watch brands take their watches apart on screen, piece by piece. We can do the same for what you sell. Keep scrolling.',
+   p='Watch brands open up their watches on screen to show the gears inside. We did the same with an espresso machine. Keep scrolling.',
    h2='Back together, cup in place.',
    p2='This machine is made up, built in 3D for this page. Yours would be the real thing.',
    cta='Get a free homepage concept', href='/start/?effect=Breakdown',
    readout='CAFETAL · made-up brand',
-   parts=[('Cup warmer', 'Cups stay hot between orders'),
-          ('2-liter tank', 'Fill it once a shift'),
-          ('Pressure gauge', 'Nine bars, every shot'),
+   parts=[('Copper boiler', 'Holds the heat between orders'),
+          ('Heating coil', 'Brings the water to 93 °C'),
           ('Steam wand', 'Milk for the cortadito'),
-          ('Walnut portafilter', 'Locks in with a quarter turn'),
-          ('Drip tray', 'Slides out to rinse')]),
+          ('Control board', 'Keeps the temperature steady'),
+          ('Brew head', 'Spreads water evenly over the coffee'),
+          ('Pump', 'Pushes water through at 9 bars'),
+          ('Walnut portafilter', 'Holds the pressed coffee')]),
  'es': dict(
    aria='Cada pieza, a la vista', label='El producto por dentro',
    h='Cada pieza, a la vista.',
-   p='Las marcas de relojes desarman sus relojes en pantalla, pieza por pieza. Podemos hacer lo mismo con lo que tú vendes. Sigue bajando.',
+   p='Las marcas de relojes abren sus relojes en pantalla para mostrar el mecanismo. Hicimos lo mismo con una cafetera. Sigue bajando.',
    h2='Armada otra vez, con la taza lista.',
    p2='Esta cafetera es inventada, hecha en 3D para esta página. La tuya sería la de verdad.',
    cta='Pide tu concepto gratis', href='/es/empezar/?effect=Breakdown',
    readout='CAFETAL · marca inventada',
-   parts=[('Calientatazas', 'Las tazas siguen calientes entre pedidos'),
-          ('Tanque de 2 litros', 'Se llena una vez por turno'),
-          ('Manómetro', 'Nueve bares en cada café'),
+   parts=[('Caldera de cobre', 'Guarda el calor entre pedidos'),
+          ('Resistencia', 'Calienta el agua a 93 °C'),
           ('Vaporizador', 'Leche para el cortadito'),
-          ('Portafiltro de nogal', 'Encaja con un cuarto de vuelta'),
-          ('Bandeja', 'Sale para enjuagarla')]),
+          ('Placa de control', 'Mantiene la temperatura estable'),
+          ('Grupo', 'Reparte el agua pareja sobre el café'),
+          ('Bomba', 'Empuja el agua a 9 bares'),
+          ('Portafiltro de nogal', 'Sostiene el café prensado')]),
 }
 
 CSS = r"""
 <style>
-.brk { position: relative; height: 640svh; background: #0d0d0e; color: #ece8e0; }
-@supports not (height: 100svh) { .brk { height: 640vh; } }
+.brk { position: relative; height: 720svh; background: #0d0d0e; color: #ece8e0; }
+@supports not (height: 100svh) { .brk { height: 720vh; } }
 .brk__pin { position: sticky; top: 0; height: var(--pin-h, 100svh); overflow: hidden; background: #0d0d0e; }
 .brk__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .brk__copy { position: absolute; left: max(var(--gutter), env(safe-area-inset-left, 0px)); top: max(92px, calc(env(safe-area-inset-top, 0px) + 84px)); max-width: 430px; transition: opacity .5s ease, transform .5s ease; }
@@ -64,7 +67,7 @@ CSS = r"""
 .brk__copy h2 { margin: 12px 0 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.6vw, 48px); letter-spacing: .01em; line-height: 1.04; text-wrap: balance; }
 .brk__copy p { margin: 14px 0 0; color: #b5afa4; font-size: 15px; line-height: 1.7; max-width: 40ch; }
 .brk__copy--end { opacity: 0; transform: translateY(14px); pointer-events: none; }
-.brk.is-end .brk__copy--start { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.brk.is-open .brk__copy--start, .brk.is-end .brk__copy--start { opacity: 0; transform: translateY(-14px); pointer-events: none; }
 .brk.is-end .brk__copy--end { opacity: 1; transform: none; pointer-events: auto; }
 .brk__cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0 22px; border: 1px solid rgba(236, 232, 224, .5); border-radius: 999px; color: #ece8e0; text-decoration: none; font-size: 14px; letter-spacing: .02em; transition: background .25s ease, color .25s ease; }
 .brk__cta:hover, .brk__cta:focus-visible { background: #ece8e0; color: #111; }
@@ -82,7 +85,6 @@ CSS = r"""
 .brk__list { display: none; }
 @media (max-width: 760px) {
   .brk__copy { right: max(var(--gutter), env(safe-area-inset-right, 0px)); max-width: none; top: max(114px, calc(env(safe-area-inset-top, 0px) + 106px)); }
-  .brk.is-open .brk__copy--start { opacity: 0; }
   .brk__copy h2 { font-size: 28px; }
   .brk__cta { min-height: 44px; height: auto; padding: 10px 20px; line-height: 1.3; }
   .brk__copy p { font-size: 14px; }
@@ -150,18 +152,20 @@ JS = r"""
   function frameAt(p) {
     // 0-.20 turn · .20-.42 split · .42-.56 hold (labels) · .56-.76 back together · .76-.88 cup slides in · .88-1 hold
     function seg(a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
-    if (p < 0.20) return ['m', Math.round(seg(0, 0.20) * 18)];
-    if (p < 0.56) return ['m', 18 + Math.round(seg(0.20, 0.42) * 42)];
-    if (p < 0.76) return ['m', 60 - Math.round(seg(0.56, 0.76) * 42)];
-    return ['c', Math.round(seg(0.76, 0.88) * (NC - 1))];
+    // turn · shell comes off · machinery in place · machinery spreads · labels · back together · cup
+    if (p < 0.14) return ['m', Math.round(seg(0, 0.14) * 18)];
+    if (p < 0.30) return ['m', 18 + Math.round(seg(0.14, 0.26) * 21)];
+    if (p < 0.60) return ['m', 39 + Math.round(seg(0.30, 0.46) * 31)];
+    if (p < 0.78) return ['m', 70 - Math.round(seg(0.60, 0.78) * 52)];
+    return ['c', Math.round(seg(0.78, 0.88) * (NC - 1))];
   }
   function pick(list, i) { if (list[i] && list[i].ok) return list[i]; for (var d = 1; d < 64; d++) { if (list[i - d] && list[i - d].ok) return list[i - d]; if (list[i + d] && list[i + d].ok) return list[i + d]; } return null; }
   function paint(force) {
     if (!geo) return;
-    var p = still ? 0.5 : prog(), f = still ? ['m', 60] : frameAt(p), key = f[0] + f[1];
-    sec.classList.toggle('is-open', still || (p > 0.40 && p < 0.58));
+    var p = still ? 0.5 : prog(), f = still ? ['m', 70] : frameAt(p), key = f[0] + f[1];
+    sec.classList.toggle('is-open', still || (p > 0.44 && p < 0.61));
     sec.classList.toggle('is-end', !still && p > 0.80);
-    if (count) count.textContent = (still || (p > 0.40 && p < 0.58)) ? '6 / 6' : '';
+    if (count) count.textContent = (still || (p > 0.44 && p < 0.61)) ? tags.length + ' / ' + tags.length : '';
     if (key === cur && !force) return;
     var im = pick(f[0] === 'm' ? main : cup, f[1]); if (!im) return; cur = key;
     if (!edge) sample(im);
