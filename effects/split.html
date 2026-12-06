@@ -82,9 +82,9 @@
     // how open the can is at this point of the scroll (matches the render: opens by 55%, closes after 80%)
     var open = shown < 0.55 ? shown / 0.55 : shown < 0.8 ? 1 : 1 - (shown - 0.8) / 0.2;
     if (reduce) open = 1;
-    var h = Math.min(H * 0.98, W / FW * FH * 1.25), w = h * FW / FH, bob = reduce ? 0 : Math.sin(t / 900) * H * 0.006;
+    var narrow = W / H < 0.8, h = narrow ? Math.min(H * 0.6, W / FW * FH * 0.82) : Math.min(H * 0.98, W / FW * FH * 1.25), w = h * FW / FH, bob = reduce ? 0 : Math.sin(t / 900) * H * 0.006;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var cx = W / 2, cy = H / 2 + H * 0.04 + bob;
+    var cx = W / 2, cy = H / 2 + H * (narrow ? 0.06 : 0.04) + bob;
     g.save(); g.translate(cx, cy + h * (0.27 + open * 0.12)); g.scale(1, 0.16);
     var gr = g.createRadialGradient(0, 0, 0, 0, 0, w * 0.32); gr.addColorStop(0, 'rgba(60,25,20,.26)'); gr.addColorStop(1, 'rgba(60,25,20,0)');
     g.fillStyle = gr; g.beginPath(); g.arc(0, 0, w * 0.32 * (1 - open * 0.15), 0, 7); g.fill(); g.restore();

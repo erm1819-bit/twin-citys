@@ -127,7 +127,7 @@ function frame(t) {
   drawFruit(fruit.filter(m => m.h[2] < 0), t, narrow, unit);
   // the can: frame by angle, tilted like it's tossed, bobbing gently
   const k = ((Math.round(spinNow + N / 2) % N) + N) % N, im = canFrame(cur, k);
-  const h = narrow ? H * 0.72 : H * 1.0, w = h * FW / FH, bob = reduce ? 0 : Math.sin(t / 900) * H * 0.008;
+  const h = narrow ? H * 0.6 : H * 1.0, w = h * FW / FH, bob = reduce ? 0 : Math.sin(t / 900) * H * 0.008;
   const cx = W / 2, cy = H / 2 + H * 0.03 + bob;
   // soft shadow on the "floor"
   g.save(); g.translate(cx, cy + h * 0.36); g.scale(1, 0.16);
