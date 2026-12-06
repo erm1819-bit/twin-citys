@@ -13,7 +13,8 @@
 html, body { height: 100%; overflow: hidden; }
 .stage { position: fixed; inset: 0; background: radial-gradient(80% 70% at 50% 45%, #fff7ee 0%, #f1dfcf 100%); color: #2a1318; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage.drag { cursor: grabbing; }
-.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { z-index: 1; }
 .copy { position: absolute; left: max(24px, 5vw); top: calc(92px + env(safe-area-inset-top, 0px)); pointer-events: none; }
 .copy h1 { margin: 10px 0 0; max-width: 9ch; font-size: clamp(34px, 5vw, 72px); font-weight: 800; letter-spacing: -.04em; line-height: .94; }
 .copy .tagline { color: #a8243f; }
@@ -37,53 +38,83 @@ html, body { height: 100%; overflow: hidden; }
   <p class="deg"><b id="deg">0°</b><span>turned</span></p>
 </div>
 
-<script type="module">
-import * as THREE from './vendor/three.module.min.js';
-import { makeCan, makeEnv, labelTextures, softShadow } from './can.js';
+<script>
+(function () {
+  // Real 3D renders (made in Blender): 60 angles x 3 heights. Frames are 760x1040 with a transparent background.
+  var N = 60, ROWS = 3, FW = 760, FH = 1040;
+  var stage = document.getElementById('stage'), degEl = document.getElementById('deg');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.createElement('canvas'), g = cv.getContext('2d'); stage.insertBefore(cv, stage.firstChild);
+  var imgs = [], spots = null, W = 1, H = 1, dpr = 1, box = { x: 0, y: 0, w: 1, h: 1 };
+  function src(r, k) { return 'media/turn/guava_e' + r + '_' + (k < 10 ? '0' : '') + k + '.webp'; }
+  // load the middle height first (the starting view), then the other two
+  var order = [];
+  [1, 0, 2].forEach(function (r) { for (var k = 0; k < N; k++) order.push([r, k]); });
+  var next = 0;
+  function pump() {
+    if (next >= order.length) return; var rk = order[next++], im = new Image();
+    im.decoding = 'async'; im.onload = im.onerror = function () { pump(); }; im.src = src(rk[0], rk[1]);
+    imgs[rk[0] * N + rk[1]] = im;
+  }
+  for (var c = 0; c < 6; c++) pump();
+  fetch('media/turn/spots.json').then(function (r) { return r.json(); }).then(function (d) { spots = d; }).catch(function () {});
 
-const stage = document.getElementById('stage'), degEl = document.getElementById('deg');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
-stage.insertBefore(renderer.domElement, stage.firstChild);
-const scene = new THREE.Scene(); scene.environment = makeEnv(THREE, renderer);
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
-const can = makeCan(THREE, labelTextures(THREE, renderer)[0]); scene.add(can.group);
-const tilt = new THREE.Group(); scene.add(tilt); tilt.add(can.group);
-const shadow = softShadow(THREE); shadow.position.y = -2.2; scene.add(shadow);
+  var NOTES = { front: 'Real guava, no added sugar', ingredients: 'Ingredients you can read', tab: 'Easy-pull tab', miami: 'Canned in Miami' };
+  var els = {};
+  Object.keys(NOTES).forEach(function (k) { var el = document.createElement('div'); el.className = 'spot'; el.innerHTML = '<i></i><span>' + NOTES[k] + '</span>'; stage.appendChild(el); els[k] = el; });
 
-// notes pinned to points on the can; each one shows only while its side faces you
-const SPOTS = [
-  { p: [0, 0.35, 1.02], t: 'Real guava, no added sugar' },
-  { p: [-1.02, -0.2, 0], t: 'Ingredients you can read' },
-  { p: [0, 1.82, 0.2], t: 'Easy-pull tab' },
-  { p: [1.02, -0.9, 0], t: 'Canned in Miami' }
-].map(s => { const el = document.createElement('div'); el.className = 'spot'; el.innerHTML = '<i></i><span>' + s.t + '</span>'; stage.appendChild(el); return { v: new THREE.Vector3(...s.p), el }; });
-
-let rot = 0.4, vel = reduce ? 0 : 0.012, tx = 0.12, txTo = 0.12, dragging = false, lx = 0, ly = 0, turned = 0, W = 1, H = 1;
-stage.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); document.getElementById('hint').classList.add('gone'); });
-stage.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; vel = dx * 0.011; rot += vel; turned += Math.abs(vel); txTo = Math.max(-0.25, Math.min(0.6, txTo + dy * 0.004)); });
-const up = () => { dragging = false; stage.classList.remove('drag'); };
-stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-const size = () => { W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.position.set(0, 0.3, W / H < 0.8 ? 13 : 8.8); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); };
-addEventListener('resize', size); size();
-
-const v = new THREE.Vector3(), n = new THREE.Vector3();
-(function frame() {
-  if (!dragging) { rot += vel; turned += Math.abs(vel); vel *= 0.96; if (!reduce && Math.abs(vel) < 0.006) vel += (0.006 * (vel < 0 ? -1 : 1) - vel) * 0.04; }
-  tx += (txTo - tx) * 0.12; can.group.rotation.y = rot; tilt.rotation.x = tx;
-  degEl.textContent = Math.round(turned * 180 / Math.PI).toLocaleString('en-US') + '°';
-  can.group.updateWorldMatrix(true, false);
-  SPOTS.forEach(s => {
-    v.copy(s.v).applyMatrix4(can.group.matrixWorld); n.copy(s.v).setY(0).normalize().transformDirection(can.group.matrixWorld);
-    const facing = s.v.y > 1.7 ? tx > 0.2 : n.z > 0.45; v.project(camera);
-    const px = (v.x * 0.5 + 0.5) * W, flip = px > W * 0.6; s.el.style.flexDirection = flip ? 'row-reverse' : 'row';
-    s.el.style.transform = 'translate(' + (flip ? px + 6 - s.el.offsetWidth : px - 6) + 'px,' + ((-v.y * 0.5 + 0.5) * H - 16) + 'px)'; s.el.classList.toggle('on', facing);
+  var rot = 0, vel = reduce ? 0 : 0.012, row = 1, rowTo = 1, dragging = false, lx = 0, ly = 0, turned = 0;
+  stage.addEventListener('pointerdown', function (e) { dragging = true; lx = e.clientX; ly = e.clientY; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); document.getElementById('hint').classList.add('gone'); });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return; var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    vel = dx * 0.011; rot += vel; turned += Math.abs(vel); rowTo = Math.max(0, Math.min(ROWS - 1, rowTo + dy * 0.012));
   });
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
+  function up() { dragging = false; stage.classList.remove('drag'); rowTo = Math.round(rowTo); }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  function size() {
+    W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var h = Math.min(H * (W / H < 0.8 ? 0.86 : 1.02), W / FW * FH * 1.6), w = h * FW / FH;
+    box = { x: (W - w) / 2, y: (H - h) / 2 + H * 0.03, w: w, h: h };
+  }
+  addEventListener('resize', size); size();
+
+  function idx(r, k) { var im = imgs[r * N + k]; return im && im.complete && im.naturalWidth ? im : null; }
+  function frameAt(r, k) {   // fall back to the nearest loaded frame while the rest download
+    for (var d = 0; d < N / 2; d++) { var a = idx(r, (k + d) % N) || idx(r, (k - d + N) % N); if (a) return a; }
+    return idx(1, k) || null;
+  }
+  var STEP = Math.PI * 2 / N;
+  function shadow(fy) {   // soft contact shadow under the can
+    var cx = box.x + box.w / 2, cy = box.y + box.h * fy, rx = box.w * 0.3, ry = box.w * 0.055;
+    g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+    var gr = g.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, 'rgba(60,25,20,.34)'); gr.addColorStop(0.55, 'rgba(60,25,20,.14)'); gr.addColorStop(1, 'rgba(60,25,20,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore();
+  }
+  function draw() {
+    if (!dragging) { rot += vel; turned += Math.abs(vel); vel *= 0.96; if (!reduce && Math.abs(vel) < 0.006) vel += (0.006 * (vel < 0 ? -1 : 1) - vel) * 0.04; }
+    row += (rowTo - row) * 0.18;
+    var k = ((Math.round(rot / STEP) % N) + N) % N, r0 = Math.floor(row + 1e-4), r1 = Math.min(ROWS - 1, r0 + 1), f = row - r0;
+    var mix = f < 0.3 ? 0 : f > 0.7 ? 1 : (f - 0.3) / 0.4;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    shadow(0.845 - row * 0.01);
+    var a = frameAt(r0, k), b = mix > 0 && r1 !== r0 ? frameAt(r1, k) : null;
+    if (a) { g.globalAlpha = 1; g.drawImage(a, box.x, box.y, box.w, box.h); }
+    if (b) { g.globalAlpha = mix; g.drawImage(b, box.x, box.y, box.w, box.h); g.globalAlpha = 1; }
+    degEl.textContent = Math.round(turned * 180 / Math.PI).toLocaleString('en-US') + '°';
+    var rr = mix > 0.5 ? r1 : r0;
+    if (spots && spots.rows[rr]) {
+      var fr = spots.rows[rr][k];
+      Object.keys(els).forEach(function (n) {
+        var p = fr[n], el = els[n]; if (!p) return;
+        var px = box.x + p[0] * box.w, py = box.y + p[1] * box.h, on = n === 'tab' ? (rr >= 1 && p[2] > 0.2) : p[2] > 0.45;
+        var flip = px > W * 0.6; el.style.flexDirection = flip ? 'row-reverse' : 'row';
+        el.style.transform = 'translate(' + (flip ? px + 6 - el.offsetWidth : px - 6) + 'px,' + (py - 16) + 'px)'; el.classList.toggle('on', on);
+      });
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 <script src="fx.js" data-effect="Product turntable"></script>
