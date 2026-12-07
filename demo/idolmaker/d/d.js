@@ -13,11 +13,12 @@
       IM.img("img/gym-floor-wide", { alt: "Idolmaker weight room: squat racks, benches and athletes training under college banners", sizes: "100vw", eager: true, cls: "kb" }) +
     '</picture></div>' +
     '<div class="hero-shade" aria-hidden="true"></div>' +
+    '<canvas id="dots" class="dots" data-logo="../img/logo.svg" aria-hidden="true"></canvas>' +
     '<div class="wrap hero-in">' +
-      '<p class="eyebrow">Physique &amp; performance · Miami</p>' +
-      '<h1 class="hl">' + words.map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + e(w) + '</span>'; }).join(" ") + '</h1>' +
+      '<h1 class="hl"><span class="sr">' + e(f.name) + ': </span>' + f.taglines.purpose.split(" ").map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + e(w) + '</span>'; }).join(" ") + '</h1>' +
       '<p class="promise">' + e(f.promise) + '</p>' +
-      '<div class="ctas hero-ctas">' + P() + S(" pill-light") + '</div>' +
+      '<div class="ctas hero-ctas">' + P() + '</div>' +
+      '<p class="touch" aria-hidden="true">Go ahead, touch it.</p>' +
     '</div>';
   var proof = D.results.filter(function (r) { return ["r1", "r5", "r7", "r8"].indexOf(r.id) > -1; });
   $("#proof").innerHTML =
@@ -122,7 +123,7 @@
 
   $("#footer").innerHTML =
     '<div class="wrap foot-in">' +
-      '<img class="f-logo" src="../img/logo.png" width="640" height="158" alt="Idolmaker Physique &amp; Performance logo" loading="lazy">' +
+      '<img class="f-logo" src="../img/logo.svg" width="656" height="163" alt="Idolmaker Physique &amp; Performance logo" loading="lazy">' +
       '<address>' + e(f.street) + ', ' + e(f.city) + ', ' + e(f.region) + ' ' + e(f.postal) + '<br><a href="' + f.call.href + '">' + e(f.phoneDisplay) + '</a></address>' +
       '<ul class="f-links"><li><a href="#proof">Results</a></li><li><a href="#offer">Programs</a></li><li><a href="#story">Story</a></li><li><a href="#visit">Visit</a></li>' +
         f.socials.map(function (s) { return '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + e(s.name) + '</a></li>'; }).join("") +

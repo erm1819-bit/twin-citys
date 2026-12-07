@@ -7,8 +7,9 @@
     });
   };
 
-  function meta(src) { return D.images[src]; }
-  function url(src, w) { return base + src + "-" + w + ".webp"; }
+  var HD = window.IDOLMAKER_HD || {};
+  function meta(src) { return HD[src] || D.images[src]; }
+  function url(src, w) { return base + (HD[src] ? src.replace("img/", "img/hd/") : src) + "-" + w + ".webp"; }
   function srcset(src) {
     var m = meta(src);
     return m.widths.map(function (w) { return url(src, w) + " " + w + "w"; }).join(", ");
