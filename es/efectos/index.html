@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galería de efectos web · Twin Citys</title>
-<meta name="description" content="Diecisiete efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono.">
+<meta name="description" content="Dieciocho efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono.">
 <link rel="canonical" href="https://twincitys.net/es/efectos/">
 <link rel="alternate" hreflang="en" href="https://twincitys.net/effects/">
 <link rel="alternate" hreflang="es" href="https://twincitys.net/es/efectos/">
 <link rel="alternate" hreflang="x-default" href="https://twincitys.net/effects/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Efectos web que puedes probar · Twin Citys">
-<meta property="og:description" content="Desliza, arrastra y toca. Diecisiete efectos que hacemos para negocios en Miami.">
+<meta property="og:description" content="Desliza, arrastra y toca. Dieciocho efectos que hacemos para negocios en Miami.">
 <meta property="og:url" content="https://twincitys.net/es/efectos/">
 <meta property="og:image" content="https://twincitys.net/og.jpg">
 <meta name="theme-color" content="#0b0b0b">
@@ -55,6 +55,7 @@ video, img { display: block; max-width: 100%; }
 .tile { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--ink); text-decoration: none; color: #fff; isolation: isolate; }
 .tile.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 .tile.wide { grid-column: span 2; aspect-ratio: auto; }
+.tile.full { grid-column: 1 / -1; aspect-ratio: 3 / 1; }
 .tile__open { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; }
 .tile__open:focus-visible { outline: 2px solid var(--ivory); outline-offset: -4px; }
 .pick { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px; border-radius: 999px; background: var(--ivory); color: var(--black); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
@@ -96,7 +97,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ivory); }
 
 <main>
   <section class="intro wrap">
-    <div><p class="label">Galería de efectos</p><h1>Diecisiete cosas que tu página web puede hacer.</h1></div>
+    <div><p class="label">Galería de efectos</p><h1>Dieciocho cosas que tu página web puede hacer.</h1></div>
     <p class="lede">Toca cualquiera para probarlo. Cada página que hacemos lleva un momento como estos. Todo lo demás se queda rápido y simple, para que tu teléfono y tu botón de reservar estén siempre a un toque.</p>
   </section>
 
@@ -119,7 +120,8 @@ footer a { text-decoration: none; } footer a:hover { color: var(--ivory); }
       <div class="tile"><a class="tile__open" href="/effects/turntable.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-turntable.jpg" src="/effects/media/prev-turntable.mp4" aria-hidden="true"></video><span class="how">Arrastra</span><span class="cap"><span><b>Producto en 360</b><span>Gira el producto y lee notas en cada lado.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Product%20turntable" aria-label="Quiero el efecto Producto en 360 en mi página">Quiero este</a></div>
       <div class="tile"><a class="tile__open" href="/effects/menu.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-menu.jpg" src="/effects/media/prev-menu.mp4" aria-hidden="true"></video><span class="how">Desliza</span><span class="cap"><span><b>Menú que pasa páginas</b><span>Un menú que pasa sus páginas como el de verdad.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Flipping%20menu" aria-label="Quiero el efecto Menú que pasa páginas en mi página">Quiero este</a></div>
       <div class="tile"><a class="tile__open" href="/effects/list.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-list.jpg" src="/effects/media/prev-list.mp4" aria-hidden="true"></video><span class="how">Desliza</span><span class="cap"><span><b>Lista que se ilumina</b><span>Cada línea se enciende con su propia foto al deslizar.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Highlight%20list" aria-label="Quiero el efecto Lista que se ilumina en mi página">Quiero este</a></div>
-      <div class="tile wide"><a class="tile__open" href="/effects/reviews.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-reviews.jpg" src="/effects/media/prev-reviews.mp4" aria-hidden="true"></video><span class="how">Toca</span><span class="cap"><span><b>Muro de reseñas</b><span>Tus reseñas de Google pasan solas; toca una para leerla.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Reviews%20wall" aria-label="Quiero el efecto Muro de reseñas en mi página">Quiero este</a></div>
+      <div class="tile wide wide-d"><a class="tile__open" href="/effects/words.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-words.jpg" src="/effects/media/prev-words.mp4" aria-hidden="true"></video><span class="how">Escribe</span><span class="cap"><span><b>Muro de palabras</b><span>Todo lo que ofreces pasa detrás de un buscador; escribe y se ilumina.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Word%20wall" aria-label="Quiero el efecto Muro de palabras en mi página">Quiero este</a></div>
+      <div class="tile wide full"><a class="tile__open" href="/effects/reviews.html?lang=es"><video muted loop playsinline preload="none" poster="/effects/media/prev-reviews.jpg" src="/effects/media/prev-reviews.mp4" aria-hidden="true"></video><span class="how">Toca</span><span class="cap"><span><b>Muro de reseñas</b><span>Tus reseñas de Google pasan solas; toca una para leerla.</span></span><i aria-hidden="true">→</i></span></a><a class="pick" href="/es/empezar/?effect=Reviews%20wall" aria-label="Quiero el efecto Muro de reseñas en mi página">Quiero este</a></div>
     </div>
   </div>
 

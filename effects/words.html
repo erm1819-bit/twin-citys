@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word wall · Twin Citys effects</title>
+<meta name="description" content="Every corner of Miami drifting over a neon sunset. Hover a place to light it up, type what you want tonight and the wall finds it.">
+<link rel="canonical" href="https://twincitys.net/effects/words.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --night: #0d0824; --night2: #1d0f43; --pink: #ff3fa4; --cyan: #46f2ff; --sun: #ffb347; --ink: #f6eaff; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+html, body { height: 100%; overflow: hidden; background: var(--night); }
+.stage { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(to bottom, #0b0620 0%, #1d0f43 38%, #4a1260 58%, #a3206f 68%, #ff6a5a 74%, #ffb347 78%, #0b0620 78.2%); }
+/* the setting sun, sliced like an old poster */
+.sun { position: absolute; left: 50%; top: 78%; width: min(46vw, 520px); aspect-ratio: 1; translate: -50% -62%; border-radius: 50%;
+  background: linear-gradient(to bottom, #ffe36e 0%, #ffb347 35%, #ff5f7e 70%, #ff3fa4 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 53%, transparent 53% 58%, #000 58% 62%, transparent 62%); mask-image: linear-gradient(to bottom, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 53%, transparent 53% 58%, #000 58% 62%, transparent 62%);
+  filter: drop-shadow(0 0 40px rgba(255,63,164,.55)); opacity: .9; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; width: 100%; }
+.palms { position: absolute; bottom: 21.5%; height: min(46vh, 420px); color: #0b0620; pointer-events: none; }
+.palms.l { left: -2vw; } .palms.r { right: -2vw; transform: scaleX(-1); }
+.scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.stage canvas.wall { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 76%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 76%); }
+.pocket { position: absolute; left: 50%; top: 42%; width: min(980px, 125vw); height: min(520px, 66vh); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13,8,36,.96) 0%, rgba(13,8,36,.82) 52%, rgba(13,8,36,0) 100%); pointer-events: none; }
+.center { position: absolute; left: 50%; top: 40%; translate: -50% -50%; width: min(580px, calc(100% - 40px)); text-align: center; }
+.center .tagline { color: var(--cyan); font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 14px; text-shadow: 0 0 10px rgba(70,242,255,.7); }
+.center h1 { margin: 0 0 26px; font-size: clamp(40px, 6.6vw, 82px); font-weight: 900; font-style: italic; letter-spacing: -.04em; line-height: .95; text-transform: uppercase;
+  background: linear-gradient(to bottom, #fff6d6 0%, #ffd36e 40%, #ff7a59 62%, #ff3fa4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1px #ff3fa4) drop-shadow(0 0 18px rgba(255,63,164,.55)); }
+.search { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 50px; border-radius: 10px; border: 1.5px solid var(--pink);
+  background: rgba(13,8,36,.88); box-shadow: 0 0 0 1px rgba(255,63,164,.25), 0 0 22px rgba(255,63,164,.45), inset 0 0 14px rgba(255,63,164,.18); transition: box-shadow .2s, border-color .2s; }
+.search:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(70,242,255,.3), 0 0 26px rgba(70,242,255,.5), inset 0 0 14px rgba(70,242,255,.18); }
+.search svg { flex: none; color: rgba(246,234,255,.7); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 500 16px/1 inherit; font-family: inherit; }
+.search input::placeholder { color: rgba(246,234,255,.5); }
+.results { list-style: none; margin: 10px 0 0; padding: 6px; text-align: left; border-radius: 10px; border: 1px solid rgba(70,242,255,.35); background: rgba(13,8,36,.94);
+  max-height: 0; opacity: 0; overflow: hidden; transition: opacity .2s, max-height .3s; }
+.results.on { max-height: 340px; opacity: 1; }
+.results li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border-radius: 8px; }
+.results li + li { border-top: 1px solid rgba(246,234,255,.07); }
+.results b { display: block; color: var(--ink); font-weight: 700; font-size: 15px; }
+.results small { display: block; margin-top: 3px; color: rgba(246,234,255,.65); font-size: 13px; line-height: 1.35; }
+.results i { flex: none; align-self: center; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.results .none { color: rgba(246,234,255,.7); font-size: 14px; }
+.note { position: absolute; left: 0; top: 0; z-index: 3; max-width: 260px; padding: 8px 11px; border-radius: 8px; background: var(--night); border: 1.5px solid var(--pink); color: var(--ink); font-size: 13px; line-height: 1.3;
+  box-shadow: 0 0 18px rgba(255,63,164,.5); pointer-events: none; opacity: 0; transition: opacity .15s; }
+.note b { display: block; font-size: 13px; color: var(--pink); }
+.note.on { opacity: 1; }
+@media (max-width: 640px) { .center { top: 43%; } .sun { width: 78vw; } .palms { height: 30vh; } }
+@media (prefers-reduced-motion: reduce) { .scan { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Word%20wall">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Tap a place or search</p>
+<a class="want" href="/start/?effect=Word%20wall">Want this on your site? Get a free homepage concept →</a>
+
+<div class="stage" id="stage">
+  <div class="sun"></div>
+  <canvas class="floor" id="floor" aria-hidden="true"></canvas>
+  <svg class="palms l" viewBox="0 0 200 420" fill="currentColor" aria-hidden="true"><path d="M96 420c4-90 6-170 22-262l9 1c-14 90-17 170-19 261z"/><path d="M120 150c-30-30-80-34-118-12 40-6 78 0 112 22zM122 148c-8-40-40-76-82-90 34 22 58 52 72 94zM124 146c14-38 46-62 90-64-40 14-66 38-82 70zM126 150c36-14 70-6 98 22-32-14-62-16-92-10zM118 152c-34 4-62 26-76 62 18-28 44-46 78-54zM124 152c18 18 26 46 22 80-6-30-16-54-30-74z"/><path d="M58 420c2-70 0-130-6-200l8-1c8 70 10 130 8 201z" opacity=".9"/><path d="M54 222c-22-24-58-28-86-10 30-4 58 2 82 16zM56 220c-4-30-26-56-58-66 26 16 44 38 52 68zM58 220c12-28 36-44 68-44-30 10-48 26-60 50zM58 224c26-8 50 0 70 20-24-10-46-12-68-6z" opacity=".9"/></svg>
+  <svg class="palms r" viewBox="0 0 200 420" fill="currentColor" aria-hidden="true"><path d="M96 420c4-90 6-170 22-262l9 1c-14 90-17 170-19 261z"/><path d="M120 150c-30-30-80-34-118-12 40-6 78 0 112 22zM122 148c-8-40-40-76-82-90 34 22 58 52 72 94zM124 146c14-38 46-62 90-64-40 14-66 38-82 70zM126 150c36-14 70-6 98 22-32-14-62-16-92-10zM118 152c-34 4-62 26-76 62 18-28 44-46 78-54zM124 152c18 18 26 46 22 80-6-30-16-54-30-74z"/><path d="M58 420c2-70 0-130-6-200l8-1c8 70 10 130 8 201z" opacity=".9"/><path d="M54 222c-22-24-58-28-86-10 30-4 58 2 82 16zM56 220c-4-30-26-56-58-66 26 16 44 38 52 68zM58 220c12-28 36-44 68-44-30 10-48 26-60 50zM58 224c26-8 50 0 70 20-24-10-46-12-68-6z" opacity=".9"/></svg>
+  <canvas class="wall" id="c" aria-hidden="true"></canvas>
+  <div class="pocket"></div>
+  <div class="center">
+    <p class="tagline">Miami after dark · <span id="n">0</span> places</p>
+    <h1>Where to<br>tonight?</h1>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try beach, sunset, cafecito…" aria-label="Search Miami places" aria-controls="res">
+    </label>
+    <ul class="results" id="res" aria-live="polite"></ul>
+  </div>
+  <div class="note" id="note"></div>
+  <div class="scan"></div>
+</div>
+
+<script>
+(function () {
+  // Miami places: [name, note, kind, popular, extra search words]
+  var MENU = [["South Beach", "Pastel lifeguard towers and the Atlantic", "Beaches", 1, "sobe sand ocean swim"],
+    ["Lummus Park", "Volleyball, palms and the Ocean Drive strip", "Beaches", 0, "beach sand park"],
+    ["Haulover Beach", "Wide sand, kites and the inlet", "Beaches", 0, "sand ocean swim"],
+    ["Crandon Park", "Calm water and a mangrove trail on Key Biscayne", "Beaches", 1, "beach swim family"],
+    ["Bill Baggs Cape Florida", "The old lighthouse at the tip of the key", "Beaches", 1, "lighthouse beach sunset"],
+    ["Virginia Key", "Quiet beach and bike trails across the causeway", "Beaches", 0, "sand bike"],
+    ["Sunny Isles", "Towers right on the sand", "Beaches", 0, "beach ocean"],
+    ["Surfside", "Small-town beach just north of Miami Beach", "Beaches", 0, "sand quiet"],
+    ["Mid-Beach", "The boardwalk stretch past the big hotels", "Beaches", 0, "sand boardwalk"],
+    ["North Beach", "Laid-back sand and the bandshell", "Beaches", 0, "sand music"],
+    ["Matheson Hammock", "A lagoon pool facing the bay", "Beaches", 0, "swim family bay"],
+    ["Hobie Beach", "Windsurfers off the Rickenbacker", "Beaches", 0, "wind water"],
+    ["Venetian Pool", "A swimming hole carved out of coral rock", "Beaches", 1, "swim pool coral gables"],
+    ["Little Havana", "Domino tables, cigars and Calle Ocho", "Neighborhoods", 1, "cuban culture cafecito"],
+    ["Wynwood", "Warehouses covered in murals", "Neighborhoods", 1, "art murals walls"],
+    ["Brickell", "Glass towers and rooftop bars", "Neighborhoods", 1, "downtown night towers"],
+    ["Coconut Grove", "Old banyans and sailboats on the bay", "Neighborhoods", 1, "grove bay trees"],
+    ["Coral Gables", "Mediterranean streets and big fountains", "Neighborhoods", 1, "gables city beautiful"],
+    ["Little Haiti", "Bright storefronts and live konpa", "Neighborhoods", 0, "haitian music culture"],
+    ["Design District", "Fashion houses and public art", "Neighborhoods", 0, "shopping art"],
+    ["Edgewater", "Bay views just north of downtown", "Neighborhoods", 0, "bay"],
+    ["Midtown", "Shops and restaurants under one grid", "Neighborhoods", 0, "shopping"],
+    ["Downtown", "Bayfront parks and the arena", "Neighborhoods", 0, "city center"],
+    ["Allapattah", "Mango trees and a growing art scene", "Neighborhoods", 0, "art"],
+    ["Overtown", "Historic Black Miami and the Lyric Theater", "Neighborhoods", 0, "history music"],
+    ["Hialeah", "Cuban bakeries and the old racetrack", "Neighborhoods", 0, "cuban"],
+    ["Doral", "Golf and the airport side of town", "Neighborhoods", 0, "golf"],
+    ["Key Biscayne", "An island village across the causeway", "Neighborhoods", 1, "island bike beach"],
+    ["Miami Shores", "Quiet streets and old Florida homes", "Neighborhoods", 0, "quiet"],
+    ["North Miami", "The Museum of Contemporary Art and Biscayne Blvd", "Neighborhoods", 0, "art"],
+    ["Kendall", "Strip malls, schools and family dinners", "Neighborhoods", 0, "family"],
+    ["Homestead", "Farms and the road to the Keys", "Neighborhoods", 0, "farm drive"],
+    ["Upper Eastside", "MiMo motels on Biscayne Boulevard", "Neighborhoods", 0, "mimo motel"],
+    ["Brickell Key", "A small island of towers and a park", "Neighborhoods", 0, "island walk"],
+    ["Fisher Island", "Reachable only by boat", "Neighborhoods", 0, "island boat"],
+    ["Star Island", "Mansions you see from the water", "Neighborhoods", 0, "boat mansions"],
+    ["Bal Harbour", "Shopping by the sea", "Neighborhoods", 0, "shopping"],
+    ["Little River", "Workshops, studios and breweries", "Neighborhoods", 0, "beer art"],
+    ["Westchester", "Cuban suburb with great bakeries", "Neighborhoods", 0, "cuban bakery"],
+    ["Ocean Drive", "Neon on Art Deco, all night", "Landmarks", 1, "neon art deco night cars"],
+    ["Calle Ocho", "Eighth Street, the heart of Little Havana", "Landmarks", 1, "little havana cuban"],
+    ["Collins Avenue", "The long hotel strip of Miami Beach", "Landmarks", 0, "hotels drive"],
+    ["Lincoln Road", "A palm-lined walking street", "Landmarks", 0, "walk shopping"],
+    ["Española Way", "A tiny Spanish-style street with lights", "Landmarks", 0, "walk dinner"],
+    ["Biscayne Boulevard", "From downtown north along the bay", "Landmarks", 0, "drive"],
+    ["Rickenbacker Causeway", "The bridge to Key Biscayne, best at sunset", "Landmarks", 1, "sunset bike drive bridge"],
+    ["MacArthur Causeway", "Cruise ships on one side, the skyline on the other", "Landmarks", 0, "drive sunset bridge"],
+    ["Venetian Causeway", "Low bridges hopping between islands", "Landmarks", 0, "bike walk bridge"],
+    ["Freedom Tower", "The Ellis Island of the South", "Landmarks", 0, "history"],
+    ["Vizcaya", "An Italian-style villa and gardens on the bay", "Landmarks", 1, "gardens history"],
+    ["Coral Castle", "Built alone from tons of coral rock", "Landmarks", 0, "weird history"],
+    ["Art Deco District", "Hundreds of pastel buildings from the 1930s", "Landmarks", 1, "art deco history"],
+    ["Domino Park", "Old-timers playing dominoes on Calle Ocho", "Landmarks", 0, "little havana cuban"],
+    ["Miami Tower", "The skyline building that changes color", "Landmarks", 0, "lights downtown"],
+    ["Biltmore Hotel tower", "A landmark tower over Coral Gables", "Landmarks", 0, "history gables"],
+    ["Stiltsville", "Houses on stilts in the middle of the bay", "Landmarks", 0, "boat history"],
+    ["Port of Miami", "Cruise ships leaving at sunset", "Landmarks", 0, "cruise boat"],
+    ["Bayside", "Boats and music on the downtown bay", "Landmarks", 0, "boat music"],
+    ["Brickell Bridge", "The bronze warrior over the river", "Landmarks", 0, "bridge"],
+    ["Wynwood Walls", "The mural park that started it all", "Landmarks", 1, "art murals"],
+    ["Miami Beach Boardwalk", "Miles of path behind the dunes", "Landmarks", 0, "walk bike run"],
+    ["South Pointe Pier", "Fishing and the best view of the inlet", "Landmarks", 1, "sunset pier walk"],
+    ["Government Cut", "Where the cruise ships slide out to sea", "Landmarks", 0, "boats"],
+    ["Pérez Art Museum", "Hanging gardens and art on the bay", "Culture", 1, "pamm museum art"],
+    ["Frost Science", "Planetarium and a giant aquarium", "Culture", 0, "museum science family"],
+    ["The Bass", "Contemporary art in South Beach", "Culture", 0, "museum art"],
+    ["Wolfsonian", "Design and propaganda in Art Deco land", "Culture", 0, "museum design"],
+    ["Adrienne Arsht Center", "Opera, ballet and Broadway shows", "Culture", 0, "theater music"],
+    ["New World Center", "Free concerts projected outdoors", "Culture", 1, "music concert free"],
+    ["Jewish Museum of Florida", "Two old synagogues in South Beach", "Culture", 0, "museum history"],
+    ["HistoryMiami", "How the city came to be", "Culture", 0, "museum history"],
+    ["Lowe Art Museum", "Art on the university campus", "Culture", 0, "museum"],
+    ["Little Haiti Cultural Center", "Art, dance and Caribbean markets", "Culture", 0, "haitian"],
+    ["Tower Theater", "Classic cinema on Calle Ocho", "Culture", 0, "movies"],
+    ["Colony Theatre", "A 1935 stage on Lincoln Road", "Culture", 0, "theater"],
+    ["Fillmore Miami Beach", "Concerts in an old Jackie Gleason hall", "Culture", 0, "music concert"],
+    ["ICA Miami", "Free contemporary art in the Design District", "Culture", 0, "museum art free"],
+    ["Everglades", "Airboats, gators and sawgrass", "Outdoors", 1, "nature alligator"],
+    ["Biscayne National Park", "A park that is 95 percent water", "Outdoors", 0, "boat snorkel"],
+    ["Fairchild Garden", "Tropical plants and butterflies", "Outdoors", 1, "garden nature"],
+    ["Bayfront Park", "Concerts and the bay downtown", "Outdoors", 0, "park music"],
+    ["Maurice Gibb Park", "Paddleboards on the bay", "Outdoors", 0, "water paddle"],
+    ["Oleta River", "Mangrove kayaking and mountain bikes", "Outdoors", 0, "kayak bike nature"],
+    ["Shark Valley", "A tram loop full of alligators", "Outdoors", 0, "everglades gators bike"],
+    ["Zoo Miami", "Open habitats on the south end", "Outdoors", 0, "animals family"],
+    ["Jungle Island", "Parrots and lemurs on Watson Island", "Outdoors", 0, "animals family"],
+    ["Simpson Park", "A slice of old hardwood forest", "Outdoors", 0, "nature walk"],
+    ["Peacock Park", "Open lawn on the Grove waterfront", "Outdoors", 0, "park"],
+    ["Morningside Park", "Bay breezes and tennis", "Outdoors", 0, "park"],
+    ["Snapper Creek", "Paddling through quiet canals", "Outdoors", 0, "kayak"],
+    ["Deering Estate", "Old houses and a nature preserve", "Outdoors", 0, "history nature"],
+    ["The Underline", "A park growing under the Metrorail", "Outdoors", 0, "walk bike"],
+    ["Margaret Pace Park", "Sunsets over the bay", "Outdoors", 0, "sunset park"],
+    ["Rooftop bars in Brickell", "Cocktails forty floors up", "Night", 1, "drinks night view"],
+    ["Salsa on Calle Ocho", "Live bands and dancing in Little Havana", "Night", 1, "dance music cuban"],
+    ["Neon on Collins", "Hotel signs lighting up after sunset", "Night", 0, "neon night"],
+    ["Wynwood after dark", "Music spilling out of warehouses", "Night", 0, "music night art"],
+    ["Art Basel week", "The whole city becomes a gallery in December", "Night", 1, "art december parties"],
+    ["Calle Ocho Festival", "The biggest street party of the year", "Night", 0, "festival music cuban"],
+    ["Moonlit boat rides", "The skyline from Biscayne Bay", "Night", 0, "boat night"],
+    ["Jazz in the Grove", "Small rooms and late sets", "Night", 0, "music jazz"],
+    ["Cafecito windows", "A ventanita on every corner", "Eat", 1, "coffee cuban cafecito"],
+    ["Stone crab season", "October to May, claws with mustard sauce", "Eat", 1, "seafood crab"],
+    ["Cuban sandwich", "Pressed until crisp", "Eat", 1, "food cuban sandwich"],
+    ["Pastelitos", "Guava and cheese, still warm", "Eat", 0, "bakery guava cuban"],
+    ["Haitian griot", "Fried pork with pikliz", "Eat", 0, "food haitian"],
+    ["Key lime pie", "Tart, cold and a little sweet", "Eat", 0, "dessert"],
+    ["Mango season", "Every backyard tree in June", "Eat", 0, "fruit summer"],
+    ["Fritas", "Cuban burgers with shoestring potatoes", "Eat", 0, "food cuban burger"],
+    ["Food trucks in Wynwood", "Something new every weekend", "Eat", 0, "food"],
+    ["Sunset at Monty Trainer Park", "Watching the bay turn pink", "Outdoors", 0, "sunset"]];
+  var stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d');
+  var q = document.getElementById('q'), res = document.getElementById('res'), note = document.getElementById('note');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('n').textContent = MENU.length;
+
+  var W, H, dpr, fs, lh, gap, words = [], tileW, tileH, ox = 0, oy = 0, hover = -1, query = '', match = null, ptr = { x: -1, y: -1 };
+  var FONT = getComputedStyle(document.documentElement).getPropertyValue('--mono');
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  // lay the menu out in rows, repeating it until one tile is wider and taller than the screen; the tile then wraps forever
+  function layout() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    fs = W < 640 ? 11 : 12.5; lh = Math.round(fs * 1.95); gap = W < 640 ? 14 : 18;
+    g.font = '500 ' + fs + 'px ' + FONT;
+    var rowW = Math.max(1100, Math.ceil(W * 1.15)), rows = Math.ceil((H * 1.15) / lh) + 1, x = 0, r = 0, k = 0;
+    words = [];
+    while (r < rows) {
+      var m = k % MENU.length, w = g.measureText(MENU[m][0]).width;
+      if (x + w > rowW && x > 0) { r++; x = (r % 2) * gap * 2.2; if (r >= rows) break; }
+      var base = MENU[m][3] ? 0.5 + rnd(k) * 0.25 : 0.07 + rnd(k) * 0.16;
+      words.push({ m: m, x: x, y: r * lh, w: w, base: base, a: base });
+      x += w + gap; k++;
+    }
+    tileW = rowW + gap; tileH = rows * lh;
+  }
+
+  function matches(i) {
+    if (!query) return false;
+    var d = MENU[i], hay = (d[0] + ' ' + d[1] + ' ' + d[2] + ' ' + d[4]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return query.split(/\s+/).every(function (t) { return hay.indexOf(t) > -1; });
+  }
+  function search() {
+    query = q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    match = {}; var list = [];
+    MENU.forEach(function (d, i) { if (matches(i)) { match[i] = 1; list.push(i); } });
+    if (!query) { res.classList.remove('on'); res.innerHTML = ''; match = null; return; }
+    list.sort(function (a, b) { return MENU[b][3] - MENU[a][3]; });
+    res.innerHTML = list.length ? list.slice(0, 5).map(function (i) { var d = MENU[i]; return '<li><span><b>' + d[0] + '</b><small>' + d[1] + '</small></span><i>' + d[2] + '</i></li>'; }).join('')
+      + (list.length > 5 ? '<li><small>+ ' + (list.length - 5) + ' more glowing on the wall</small></li>' : '')
+      : '<li class="none">Nothing by that name. Try beach, art or sunset.</li>';
+    res.classList.add('on');
+    document.getElementById('hint').classList.add('gone');
+  }
+  q.addEventListener('input', search);
+
+  stage.addEventListener('pointermove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+  stage.addEventListener('pointerleave', function () { ptr.x = ptr.y = -1; });
+  var tapT; stage.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(tapT); tapT = setTimeout(function () { ptr.x = ptr.y = -1; }, 2500); } });
+
+  var last = performance.now();
+  function frame(t) {
+    var dt = Math.min(50, t - last); last = t;
+    if (!reduce) { ox = (ox + dt * 0.018) % tileW; oy = (oy - dt * 0.006 + tileH) % tileH; }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    g.font = '500 ' + fs + 'px ' + FONT; g.textBaseline = 'middle';
+    var newHover = -1, hx = 0, hy = 0, CR = document.querySelector('.center').getBoundingClientRect(), cL = CR.left - 24, cR = CR.right + 24, cT = CR.top - 18, cB = CR.bottom + 18;
+    // the tile is drawn as many times as needed to cover the screen
+    for (var ty = -1; ty * tileH - oy < H + lh; ty++) {
+      for (var tx = -1; tx * tileW + ox - tileW < W + tileW; tx++) {
+        var bx = tx * tileW + ox - tileW, by = ty * tileH - oy + lh;
+        if (bx > W || bx + tileW < 0 || by - lh > H || by + tileH < 0) continue;
+        for (var i = 0; i < words.length; i++) {
+          var wd = words[i], x = bx + wd.x, y = by + wd.y;
+          if (x > W || x + wd.w < 0 || y < -lh || y > H + lh) continue;
+          var over = ptr.x >= x - 3 && ptr.x <= x + wd.w + 3 && Math.abs(ptr.y - y) < lh * 0.45;
+          if (over && !(x + wd.w > cL && x < cR && y > cT && y < cB)) { newHover = wd.m; hx = x; hy = y; }
+          var hit = match && match[wd.m], target = match ? (hit ? 1 : 0.05) : wd.base;
+          if (wd.m === hover) target = 1;
+          wd.a += (target - wd.a) * 0.12;
+          var al = (x + wd.w > cL && x < cR && y > cT && y < cB) ? wd.a * 0.3 : wd.a;
+          var glow = hit || wd.m === hover; g.fillStyle = wd.m === hover ? 'rgba(255,63,164,' + al.toFixed(3) + ')' : hit ? 'rgba(70,242,255,' + al.toFixed(3) + ')' : 'rgba(246,234,255,' + al.toFixed(3) + ')';
+          g.shadowBlur = glow ? 14 : 0; g.shadowColor = wd.m === hover ? '#ff3fa4' : '#46f2ff';
+          g.fillText(MENU[wd.m][0], x, y); g.shadowBlur = 0;
+        }
+      }
+    }
+    if (newHover !== hover) {
+      hover = newHover;
+      if (hover > -1) { var d = MENU[hover]; note.innerHTML = '<b>' + d[0] + '</b>' + d[1]; note.classList.add('on'); document.getElementById('hint').classList.add('gone'); }
+      else note.classList.remove('on');
+    }
+    if (hover > -1) {
+      var nw = note.offsetWidth, nx = Math.min(W - nw - 12, Math.max(12, hx)), ny = hy + lh * 0.8;
+      if (ny + note.offsetHeight > H - 12) ny = hy - lh * 0.8 - note.offsetHeight;
+      if (ny < cB && ny + note.offsetHeight > cT && nx < cR && nx + nw > cL) ny = (hy < (cT + cB) / 2) ? Math.min(hy - lh * 0.8, cT) - note.offsetHeight - 6 : Math.max(hy + lh * 0.8, cB + 6);
+      note.style.transform = 'translate(' + nx + 'px,' + ny + 'px)';
+    }
+    requestAnimationFrame(frame);
+  }
+  // retro grid floor running toward the viewer
+  var fl = document.getElementById('floor'), fg = fl.getContext('2d'), gz = 0;
+  function floor(t) {
+    var fw = fl.clientWidth, fh = fl.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (fl.width !== Math.round(fw * d)) { fl.width = Math.round(fw * d); fl.height = Math.round(fh * d); }
+    fg.setTransform(d, 0, 0, d, 0, 0); fg.clearRect(0, 0, fw, fh);
+    var gr = fg.createLinearGradient(0, 0, 0, fh); gr.addColorStop(0, '#2a0b4a'); gr.addColorStop(1, '#0b0620'); fg.fillStyle = gr; fg.fillRect(0, 0, fw, fh);
+    fg.strokeStyle = 'rgba(255,63,164,.75)'; fg.lineWidth = 1.2; fg.shadowBlur = 8; fg.shadowColor = '#ff3fa4';
+    var cx = fw / 2; fg.beginPath();
+    for (var i = -24; i <= 24; i++) { fg.moveTo(cx + i * 14, 0); fg.lineTo(cx + i * fw * 0.16, fh); }
+    if (!reduce) gz = (gz + 0.006) % 1;
+    for (var k = 0; k < 12; k++) { var z = (k + gz) / 12, y = fh * z * z; fg.moveTo(0, y); fg.lineTo(fw, y); }
+    fg.stroke(); fg.shadowBlur = 0;
+    requestAnimationFrame(floor);
+  }
+  addEventListener('resize', layout); layout(); requestAnimationFrame(frame); requestAnimationFrame(floor);
+})();
+</script>
+<script src="fx.js" data-effect="Word wall"></script>
+</body>
+</html>
