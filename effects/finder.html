@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Occasion finder · Twin Citys effects</title>
+<meta name="description" content="Three taps pick the right cake, and the order is already written as a text message ready to send.">
+<link rel="canonical" href="https://twincitys.net/effects/finder.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #3a2a22; --paper: #fbf1e4; --pink: #d9547a; --soft: #f3dfcb; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { min-height: 100%; background: var(--paper); color: var(--ink); }
+.wrap { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding: calc(84px + env(safe-area-inset-top, 0px)) max(20px, 5vw) calc(70px + env(safe-area-inset-bottom, 0px)); max-width: 1240px; margin: 0 auto; box-sizing: border-box; }
+.stage { position: relative; aspect-ratio: 1; max-height: 74svh; justify-self: center; width: 100%; max-width: 620px; }
+.stage::before { content: ""; position: absolute; inset: 9% 9% 7%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0, #fbe3d6 62%, rgba(251,227,214,0) 72%); }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; scale: .96; transition: opacity .45s, scale .6s cubic-bezier(.2,.8,.2,1); }
+.stage img.on { opacity: 1; scale: 1; }
+.k { margin: 0 0 12px; font: 600 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--pink); }
+h1 { margin: 0 0 6px; font-size: clamp(30px, 4vw, 52px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+.sub { margin: 0 0 22px; color: #7a655a; font-size: 15px; line-height: 1.5; max-width: 40ch; }
+.dots { display: flex; gap: 6px; margin: 0 0 18px; } .dots i { width: 28px; height: 4px; border-radius: 4px; background: var(--soft); transition: background .3s; } .dots i.on { background: var(--pink); }
+.step { display: none; } .step.on { display: block; animation: in .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes in { from { opacity: 0; translate: 0 10px; } }
+.step h2 { margin: 0 0 14px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -.02em; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 460px; }
+.opt { min-height: 58px; padding: 10px 16px; border-radius: 14px; border: 1.5px solid #e6cfba; background: #fff8ee; color: var(--ink); font: 600 15px/1.2 inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s, translate .2s; }
+.opt small { display: block; margin-top: 3px; font-weight: 400; font-size: 12.5px; color: #8a756a; }
+.opt:hover { translate: 0 -2px; border-color: var(--pink); } .opt[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; } .opt[aria-pressed="true"] small { color: #ffe3ea; }
+.opt:focus-visible, .btn:focus-visible, .back:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.back { margin-top: 16px; padding: 8px 0; border: 0; background: none; color: #7a655a; font: 500 13.5px/1 inherit; text-decoration: underline; cursor: pointer; }
+.msg { position: relative; max-width: 420px; padding: 16px 18px; border-radius: 20px 20px 6px 20px; background: #2f7cf6; color: #fff; font-size: 16px; line-height: 1.45; box-shadow: 0 14px 30px rgba(47,124,246,.25); }
+.note { margin: 12px 0 0; font-size: 13px; color: #7a655a; max-width: 44ch; min-height: 2.6em; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: 600 15px/1 inherit; text-decoration: none; cursor: pointer; } .btn.ghost { background: none; border: 1.5px solid var(--ink); color: var(--ink); }
+.sent .msg { animation: pop .5s cubic-bezier(.2,.8,.2,1); } @keyframes pop { 40% { scale: 1.04; } }
+@media (max-width: 800px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; align-items: start; padding-top: calc(64px + env(safe-area-inset-top, 0px)); }
+  .stage { max-width: none; height: 33svh; aspect-ratio: auto; } h1 { font-size: 28px; } .sub { display: none; } .k { margin-bottom: 8px; } .dots { margin: 10px 0 12px; }
+  .opt { min-height: 54px; font-size: 14.5px; padding: 9px 13px; } .msg { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .step.on, .sent .msg { animation: none; } .stage img, .opt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Occasion%20finder">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Tap an answer</p>
+<a class="want" href="/start/?effect=Occasion%20finder">Want this on your site? Get a free homepage concept →</a>
+
+<main class="wrap">
+  <div class="stage" id="stage" aria-live="polite"></div>
+  <div>
+    <p class="k">Dulce Nube Bakery · made-up brand</p>
+    <h1>Find your cake in three taps.</h1>
+    <p class="sub">Three quick questions, and the order is already written as a text message. No form, no account, no waiting on hold.</p>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <section class="step on" data-k="occ"><h2>What are we celebrating?</h2><div class="opts"></div></section>
+    <section class="step" data-k="size"><h2>How many people?</h2><div class="opts"></div><button class="back" type="button">← Back</button></section>
+    <section class="step" data-k="flav"><h2>Pick a flavor.</h2><div class="opts"></div><button class="back" type="button">← Back</button></section>
+    <section class="step" data-k="done"><h2>Here's your text. Ready to send.</h2>
+      <p class="msg" id="msg"></p>
+      <p class="note" id="note">On a real site this button opens the customer's own text messages with this already typed.</p>
+      <div class="row"><button class="btn" id="send" type="button">Text it to us</button><button class="btn ghost" id="again" type="button">Start over</button></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var Q = {
+    occ: [['birthday', 'A birthday', 'Sprinkles and candles'], ['wedding', 'A wedding', 'White, pearls and flowers'], ['baby', 'A baby shower', 'Soft blue with clouds'], ['treat', 'Just because', 'Chocolate and strawberries']],
+    size: [['1', 'Up to 10', 'One tier'], ['2', '10 to 25', 'Two tiers'], ['3', '25 or more', 'Three tiers']],
+    flav: [['guava and cheese', 'Guava and cheese', 'The house favorite'], ['tres leches', 'Tres leches', 'Soaked and soft'], ['chocolate', 'Chocolate', 'Dark, not too sweet'], ['vanilla bean', 'Vanilla bean', 'Simple and right']]
+  };
+  var NAME = { birthday: 'birthday cake', wedding: 'wedding cake', baby: 'baby shower cake', treat: 'just-because cake' }, PEOPLE = { 1: 'up to 10 people', 2: '10 to 25 people', 3: '25 or more people' };
+  var pick = { occ: 'birthday', size: '2', flav: null }, order = ['occ', 'size', 'flav', 'done'], at = 0;
+  var stage = document.getElementById('stage'), steps = [].slice.call(document.querySelectorAll('.step')), dots = document.querySelectorAll('.dots i'), imgs = {};
+  ['birthday', 'wedding', 'baby', 'treat'].forEach(function (o) { [1, 2, 3].forEach(function (n) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.dataset.src = 'media/finder/' + o + '_' + n + '.webp'; stage.appendChild(im); imgs[o + n] = im; }); });
+  function show() { var key = pick.occ + pick.size, im = imgs[key]; if (!im.src) im.src = im.dataset.src; for (var k in imgs) imgs[k].classList.toggle('on', k === key); im.alt = 'A ' + NAME[pick.occ] + ' with ' + ['one tier', 'two tiers', 'three tiers'][pick.size - 1]; }
+  function go(i) { at = i; steps.forEach(function (s, j) { s.classList.toggle('on', j === i); }); [].forEach.call(dots, function (d, j) { d.classList.toggle('on', j <= i); });
+    if (order[i] === 'done') { document.getElementById('msg').textContent = 'Hi Dulce Nube! I\'d like a ' + NAME[pick.occ] + ' for ' + PEOPLE[pick.size] + ', ' + pick.flav + '. What days do you have open?'; document.body.classList.remove('sent'); document.getElementById('note').textContent = 'On a real site this button opens the customer\'s own text messages with this already typed.'; }
+    var h = document.getElementById('hint'); if (h && i > 0) h.classList.add('gone'); }
+  steps.forEach(function (s, i) {
+    var k = s.dataset.k, box = s.querySelector('.opts');
+    if (box) Q[k].forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = o[1] + '<small>' + o[2] + '</small>';
+      b.addEventListener('click', function () { pick[k] = o[0]; [].forEach.call(box.children, function (c) { c.setAttribute('aria-pressed', c === b); }); show(); setTimeout(function () { go(i + 1); }, 380); });
+      b.addEventListener('pointerenter', function () { if (k === 'flav') return; var keep = pick[k]; pick[k] = o[0]; show(); pick[k] = keep; }); b.addEventListener('pointerleave', show); box.appendChild(b); });
+    var back = s.querySelector('.back'); if (back) back.addEventListener('click', function () { go(i - 1); });
+  });
+  document.getElementById('send').addEventListener('click', function () { document.body.classList.add('sent'); document.getElementById('note').textContent = 'That is the whole order. On your site it lands on your phone as a normal text, and you answer like a person.'; });
+  document.getElementById('again').addEventListener('click', function () { go(0); });
+  show(); ['birthday1', 'birthday3', 'wedding2', 'baby2', 'treat2'].forEach(function (k) { setTimeout(function () { if (!imgs[k].src) imgs[k].src = imgs[k].dataset.src; }, 900); });
+})();
+</script>
+<script src="fx.js" data-effect="Occasion finder"></script>
+</body>
+</html>

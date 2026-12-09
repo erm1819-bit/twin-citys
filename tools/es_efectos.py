@@ -6,16 +6,16 @@ import re, pathlib
 PAIRS = [
     ('<html lang="en">', '<html lang="es">'),
     ('<title>Twin Citys Effects Gallery</title>', '<title>Galería de efectos web · Twin Citys</title>'),
-    ('content="Twenty-one website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone."',
-     'content="Veintiún efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono."'),
+    ('content="Twenty-two website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone."',
+     'content="Veintidós efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono."'),
     ('<link rel="canonical" href="https://twincitys.net/effects/">', '<link rel="canonical" href="https://twincitys.net/es/efectos/">'),
     ('content="Website effects you can try · Twin Citys"', 'content="Efectos web que puedes probar · Twin Citys"'),
-    ('content="Scroll, drag, tap and throw. Twenty-one effects we build for Miami businesses."', 'content="Desliza, arrastra y toca. Veintiún efectos que hacemos para negocios en Miami."'),
+    ('content="Scroll, drag, tap and throw. Twenty-two effects we build for Miami businesses."', 'content="Desliza, arrastra y toca. Veintidós efectos que hacemos para negocios en Miami."'),
     ('<meta property="og:url" content="https://twincitys.net/effects/">', '<meta property="og:url" content="https://twincitys.net/es/efectos/">'),
     ('<a class="brand" href="https://twincitys.net/">', '<a class="brand" href="/es/">'),
     ('<nav aria-label="Site"><a href="https://twincitys.net/services/websites/">Websites</a><a href="https://twincitys.net/#work">Work</a><a href="/es/efectos/" hreflang="es" lang="es">Español</a><a class="cta" href="/start/">Start a project</a></nav>',
      '<nav aria-label="Sitio"><a href="/es/servicios/paginas-web/">Páginas web</a><a href="/es/#work">Trabajos</a><a href="/effects/" hreflang="en" lang="en">English</a><a class="cta" href="/es/empezar/">Empezar</a></nav>'),
-    ('<p class="label">Effects gallery</p><h1>Twenty-one things your website could do.</h1>', '<p class="label">Galería de efectos</p><h1>Veintiuna cosas que tu página web puede hacer.</h1>'),
+    ('<p class="label">Effects gallery</p><h1>Twenty-two things your website could do.</h1>', '<p class="label">Galería de efectos</p><h1>Veintidós cosas que tu página web puede hacer.</h1>'),
     ('Tap any one to try it yourself. Every site we build gets one moment like these. Everything else stays fast and simple, so your phone number and booking button are always one tap away.',
      'Toca cualquiera para probarlo. Cada página que hacemos lleva un momento como estos. Todo lo demás se queda rápido y simple, para que tu teléfono y tu botón de reservar estén siempre a un toque.'),
     ('Which one would you put on your site? Tap one to try it, then hit <b>Want this one?</b>', '¿Cuál pondrías en tu página? Toca uno para probarlo y luego dale a <b>Quiero este</b>.'),
@@ -29,7 +29,7 @@ PAIRS = [
     ('<a href="https://twincitys.net/services/websites/">Web design</a> · <a href="https://twincitys.net/privacy/">Privacy</a>', '<a href="/es/servicios/paginas-web/">Diseño web</a> · <a href="/privacy/">Privacidad</a>'),
     (' · <a href="https://www.designrush.com/agency/digital-marketing" target="_blank" rel="noopener">Check out our listing on DesignRush</a>', ''),  # English pages only
 ]
-HOW = {'Scroll': 'Desliza', 'Rub': 'Frota', 'Tap and throw': 'Toca y lanza', 'Move': 'Mueve', 'Drag': 'Arrastra', 'Scroll fast': 'Desliza rápido', 'Touch': 'Toca', 'Type': 'Escribe'}
+HOW = {'Scroll': 'Desliza', 'Rub': 'Frota', 'Tap and throw': 'Toca y lanza', 'Move': 'Mueve', 'Drag': 'Arrastra', 'Scroll fast': 'Desliza rápido', 'Touch': 'Toca', 'Type': 'Escribe', 'Tap': 'Toca', 'Pick': 'Elige'}
 TILES = {  # English name -> (Spanish name, Spanish line)
     'Flavor spin': ('Giro de sabores', 'Un solo deslizar gira la lata, cambia la etiqueta y el color de toda la página. Para bebidas, salsas y todo lo que viene en empaque.'),
     'Scroll film': ('Película al deslizar', 'Un video corto que avanza y retrocede cuando deslizas.'),
@@ -51,6 +51,7 @@ TILES = {  # English name -> (Spanish name, Spanish line)
     'Exploded view': ('Vista por dentro', 'Cada pieza sale flotando con su nombre y luego todo vuelve a su lugar.'),
     'X-ray lens': ('Lente de rayos X', 'Pasa una lente por la pared y mira las tuberías y los cables que hay detrás.'),
     'Before and after': ('Antes y después', 'Arrastra una línea sobre el trabajo: lo viejo de un lado, lo terminado del otro.'),
+    'Occasion finder': ('Buscador por ocasión', 'Tres toques eligen el pastel y dejan el pedido escrito como mensaje de texto.'),
     'Reviews wall': ('Muro de reseñas', 'Tus reseñas de Google pasan solas; toca una para leerla.'),
 }
 
