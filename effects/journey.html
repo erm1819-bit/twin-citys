@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scroll journey · Twin Citys effects</title>
+<meta name="description" content="Scroll and the camera walks you from the street, through the lobby, past the pool, up to the rooftop and out to the beach at sunset. A journey bar shows every stop.">
+<link rel="canonical" href="https://twincitys.net/effects/journey.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #2b2230; --cream: #fbf4ea; --gold: #d9b26a; --pink: #f3a6b4; --mint: #8fd3c1; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+body { background: #f3d9c9; }
+.track { position: relative; height: 900vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #f3d9c9; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* soft shade at the top and bottom so the headline, journey bar and booking bar always read */
+.stage::before, .stage::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+.stage::before { top: 0; height: 34%; background: linear-gradient(rgba(43,34,48,.38), rgba(43,34,48,0)); }
+.stage::after { bottom: 0; height: 34%; background: linear-gradient(rgba(43,34,48,0), rgba(43,34,48,.55)); }
+.brand { position: absolute; z-index: 3; left: 50%; top: calc(68px + env(safe-area-inset-top, 0px)); translate: -50% 0; margin: 0; color: var(--cream); font-family: var(--mono); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.line { position: absolute; z-index: 3; left: max(24px, 6vw); top: 24%; max-width: min(560px, 86vw); color: var(--cream); opacity: 0; translate: 0 14px; transition: opacity .35s, translate .35s; pointer-events: none; text-shadow: 0 2px 18px rgba(43,34,48,.35); }
+.line.on { opacity: 1; translate: 0 0; }
+.line .k { display: inline-block; margin: 0 0 12px; padding: 5px 9px; border-radius: 999px; background: rgba(251,244,234,.9); color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; text-shadow: none; }
+.line h2 { margin: 0; font-size: clamp(34px, 5.6vw, 76px); font-weight: 600; letter-spacing: -.035em; line-height: .98; }
+.line p { margin: 14px 0 0; max-width: 36ch; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.45; }
+.line.hero { left: 50%; top: 22%; translate: -50% 14px; text-align: center; }
+.line.hero.on { translate: -50% 0; }
+.line.hero h2 { font-size: clamp(44px, 8vw, 120px); }
+/* journey bar */
+.jbar { position: absolute; z-index: 4; left: max(24px, 6vw); right: max(24px, 6vw); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); height: 34px; }
+.jbar .rail { position: absolute; left: 0; right: 0; top: 16px; height: 2px; border-radius: 2px; background: rgba(251,244,234,.35); }
+.jbar .fill { position: absolute; left: 0; top: 16px; height: 2px; border-radius: 2px; background: var(--cream); width: 0; }
+.jbar button { position: absolute; top: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 6px 0; border: 0; background: none; color: var(--cream); font: 600 10px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+.jbar button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(251,244,234,.5); box-shadow: 0 0 0 3px rgba(43,34,48,.18); transition: background .2s, transform .2s; }
+.jbar button.past::before { background: var(--cream); }
+.jbar button.here::before { background: var(--gold); transform: scale(1.3); }
+.jbar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.jbar .badge { position: absolute; top: 3px; translate: -50% 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold); font: 700 13px/1 Georgia, serif; box-shadow: 0 4px 14px rgba(0,0,0,.3); pointer-events: none; }
+/* booking bar */
+.hint { bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important; z-index: 6; }
+.book { position: absolute; z-index: 5; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(760px, calc(100% - 32px)); display: flex; align-items: stretch; border-radius: 14px; overflow: hidden; background: rgba(251,244,234,.96); box-shadow: 0 16px 40px rgba(43,34,48,.28); }
+.book div { flex: 1; min-width: 0; padding: 11px 16px; border-right: 1px solid rgba(43,34,48,.1); }
+.book small { display: block; color: rgba(43,34,48,.55); font: 600 9px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+.book b { display: block; margin-top: 6px; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book button { flex: none; padding: 0 22px; border: 0; background: var(--gold); color: var(--ink); font: 700 12px/1 inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.book button:hover, .book button:focus-visible { background: #e6c27c; outline: none; }
+.made { position: absolute; z-index: 3; right: max(24px, 6vw); top: calc(68px + env(safe-area-inset-top, 0px)); margin: 0; color: rgba(251,244,234,.75); font-size: 11px; }
+@media (max-width: 640px) {
+  .jbar button span { display: none; }
+  .jbar { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .book div:nth-child(2) { display: none; }
+  .book div { padding: 10px 12px; }
+  .book button { padding: 0 14px; font-size: 11px; }
+  .line { top: 20%; }
+  .made { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Scroll%20journey">Get this <span>on your site</span></a></div>
+<a class="want top" href="/start/?effect=Scroll%20journey" style="opacity:0;pointer-events:none">Want this on your site? Get a free homepage concept →</a>
+<p class="hint" id="hint">Scroll to arrive</p>
+
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="A camera walks from the street through a made-up Art Deco hotel on Ocean Drive: lobby, pool, rooftop bar, then the beach at sunset"></canvas>
+    <p class="brand">The Coralina · Ocean Drive</p>
+    <p class="made">The Coralina is a made-up hotel for this demo.</p>
+
+    <div class="line hero" data-from="0" data-to="0.07"><h2>The Coralina</h2><p style="margin-inline:auto">An Art Deco hotel on Ocean Drive. Scroll to check in.</p></div>
+    <div class="line" data-from="0.19" data-to="0.31"><span class="k">Lobby</span><h2>Check in under the fans.</h2><p>Terrazzo floors, a pink front desk and a cold towel waiting.</p></div>
+    <div class="line" data-from="0.34" data-to="0.45"><span class="k">Pool</span><h2>Stay in the water.</h2><p>Open from seven until the sun goes down. Towels are on us.</p></div>
+    <div class="line" data-from="0.66" data-to="0.8"><span class="k">Rooftop</span><h2>Sunset Bar, up top.</h2><p>Cocktails from five. The best seat on the beach is fifteen floors up.</p></div>
+    <div class="line" data-from="0.9" data-to="1.01"><span class="k">Sunset</span><h2>Stay for this.</h2><p>Every room is a short walk from the sand.</p></div>
+
+    <nav class="jbar" id="jbar" aria-label="Stops on the journey"><div class="rail"></div><div class="fill" id="fill"></div><span class="badge" id="badge">C</span></nav>
+
+    <form class="book" onsubmit="return false" aria-label="Booking (demo)">
+      <div><small>Check in</small><b>Add dates</b></div>
+      <div><small>Check out</small><b>Add dates</b></div>
+      <div><small>Guests</small><b>2 adults</b></div>
+      <button type="submit" title="Demo booking bar">Check availability</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Frames rendered in Blender: a camera on two smooth curves (where it goes and where it looks).
+  var N = 180, FW = 1600, FH = 900, KEYS = [0,0.1033,0.1981,0.2806,0.3494,0.4321,0.5153,0.6027,0.6956,0.7536,0.8125,0.9175,1];
+  var STOPS = [['Arrive', KEYS[0]], ['Lobby', KEYS[3]], ['Pool', KEYS[5]], ['Rooftop', KEYS[9]], ['Sunset', KEYS[KEYS.length - 1]]];
+  var track = document.getElementById('track'), stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lines = [].slice.call(document.querySelectorAll('.line')), fill = document.getElementById('fill'), badge = document.getElementById('badge'), jbar = document.getElementById('jbar');
+
+  // load a coarse pass first so any scroll position shows something close right away
+  var imgs = [], order = [], seen = {}, next = 0, busy = 0;
+  [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+  function pump() {
+    while (busy < 6 && next < order.length) {
+      var i = order[next++], im = new Image(); im.decoding = 'async'; imgs[i] = im; busy++;
+      im.onload = im.onerror = function () { busy--; pump(); };
+      im.src = 'media/journey/j_' + ('00' + i).slice(-3) + '.webp';
+    }
+  }
+  pump();
+  function ok(im) { return im && im.complete && im.naturalWidth; }
+  function near(i) { for (var d = 0; d < N; d++) { if (ok(imgs[i - d])) return imgs[i - d]; if (ok(imgs[i + d])) return imgs[i + d]; } return null; }
+
+  var btns = STOPS.map(function (s) {
+    var b = document.createElement('button'); b.type = 'button'; b.style.left = (s[1] * 100) + '%';
+    b.innerHTML = '<span>' + s[0] + '</span>'; b.setAttribute('aria-label', 'Go to ' + s[0]);
+    b.onclick = function () { var max = track.offsetHeight - innerHeight; scrollTo({ top: track.offsetTop + max * s[1], behavior: reduce ? 'auto' : 'smooth' }); };
+    jbar.appendChild(b); return b;
+  });
+
+  var p = 0, shown = 0, W = 1, H = 1, dpr = 1, lastDrawn = -1;
+  function onScroll() { var max = track.offsetHeight - innerHeight; p = max > 0 ? Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max)) : 0; if (p > 0.01) document.getElementById('hint').classList.add('gone'); }
+  addEventListener('scroll', onScroll, { passive: true });
+  function size() { W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); lastDrawn = -1; }
+  addEventListener('resize', size); size(); onScroll();
+
+  function frame() {
+    shown += (p - shown) * (reduce ? 1 : 0.12);
+    var i = Math.round(shown * (N - 1)), im = near(i);
+    if (im && (i !== lastDrawn || !ok(imgs[i]))) {
+      // cover the screen: crop the sides on tall phones, keep the middle
+      var s = Math.max(W / FW, H / FH), dw = FW * s, dh = FH * s;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh); lastDrawn = ok(imgs[i]) ? i : -1;
+    }
+    lines.forEach(function (l) { l.classList.toggle('on', shown >= +l.dataset.from && shown <= +l.dataset.to); });
+    fill.style.width = (shown * 100) + '%'; badge.style.left = (shown * 100) + '%';
+    var here = 0; STOPS.forEach(function (s, k) { if (shown >= s[1] - 0.02) here = k; });
+    btns.forEach(function (b, k) { b.classList.toggle('past', STOPS[k][1] <= shown); b.classList.toggle('here', k === here); });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script src="fx.js" data-effect="Scroll journey"></script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word wall · Twin Citys effects</title>
+<meta name="description" content="A whole menu drifting behind one search box. Hover a dish to light it up, type a craving and the wall finds it.">
+<link rel="canonical" href="https://twincitys.net/effects/words.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --wine: #2a0b08; --wine2: #3d110c; --gold: #d9b26a; --cream: #f4ead8; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+html, body { height: 100%; overflow: hidden; background: var(--wine); }
+.stage { position: fixed; inset: 0; background: radial-gradient(130% 100% at 50% 45%, var(--wine2) 0%, var(--wine) 60%, #1a0605 100%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%); }
+/* a darker pocket behind the headline so it always reads */
+.pocket { position: absolute; left: 50%; top: 46%; width: min(980px, 120vw); height: min(520px, 70vh); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26,6,5,.97) 0%, rgba(26,6,5,.85) 50%, rgba(26,6,5,0) 100%); pointer-events: none; }
+.center { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: min(560px, calc(100% - 40px)); text-align: center; }
+.center .tagline { color: rgba(244,234,216,.6); font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 14px; }
+.center h1 { margin: 0 0 26px; color: var(--cream); font-size: clamp(34px, 5.4vw, 64px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+.search { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 50px; border-radius: 12px; border: 1px solid rgba(217,178,106,.45);
+  background: rgba(26,6,5,.85); box-shadow: 0 0 0 4px rgba(217,178,106,.06), 0 20px 50px rgba(0,0,0,.35); transition: border-color .2s, box-shadow .2s; }
+.search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(217,178,106,.16), 0 20px 50px rgba(0,0,0,.35); }
+.search svg { flex: none; color: rgba(244,234,216,.55); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--cream); font: 500 16px/1 inherit; font-family: inherit; }
+.search input::placeholder { color: rgba(244,234,216,.45); }
+.results { list-style: none; margin: 10px 0 0; padding: 6px; text-align: left; border-radius: 12px; border: 1px solid rgba(217,178,106,.25); background: rgba(26,6,5,.92);
+  max-height: 0; opacity: 0; overflow: hidden; transition: opacity .2s, max-height .3s; }
+.results.on { max-height: 340px; opacity: 1; }
+.results li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border-radius: 8px; }
+.results li + li { border-top: 1px solid rgba(244,234,216,.06); }
+.results b { display: block; color: var(--cream); font-weight: 600; font-size: 15px; }
+.results small { display: block; margin-top: 3px; color: rgba(244,234,216,.6); font-size: 13px; line-height: 1.35; }
+.results i { flex: none; align-self: center; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.results .none { color: rgba(244,234,216,.65); font-size: 14px; }
+.count { position: absolute; right: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: 22ch; text-align: right; color: rgba(244,234,216,.55); font-size: 13px; pointer-events: none; }
+.note { position: absolute; left: 0; top: 0; z-index: 3; max-width: 260px; padding: 8px 11px; border-radius: 9px; background: var(--cream); color: #2a0b08; font-size: 13px; line-height: 1.3;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events: none; opacity: 0; transition: opacity .15s; }
+.note b { display: block; font-size: 13px; }
+.note.on { opacity: 1; }
+.fine { position: absolute; left: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: 30ch; color: rgba(244,234,216,.45); font-size: 12px; pointer-events: none; }
+@media (max-width: 640px) { .count, .fine { display: none; } .center { top: 40%; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Word%20wall">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Hover a dish, or type a craving</p>
+<a class="want" href="/start/?effect=Word%20wall">Want this on your site? Get a free homepage concept →</a>
+
+<div class="stage" id="stage">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="pocket"></div>
+  <div class="center">
+    <p class="tagline">Casa Brisa · <span id="n">0</span> dishes · made-up restaurant</p>
+    <h1>What are you craving?</h1>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try plantain, pork, guava…" aria-label="Search the menu" aria-controls="res">
+    </label>
+    <ul class="results" id="res" aria-live="polite"></ul>
+  </div>
+  <div class="note" id="note"></div>
+</div>
+
+<script>
+(function () {
+  // The whole made-up menu: [name, note, section, popular, extra search words]
+  var MENU = [
+    ['Croquetas de jamón', 'Four, fried to order, with lime mayonnaise', 'To start', 1, 'ham fried'],
+    ['Croquetas de bacalao', 'Salt cod croquetas with garlic aioli', 'To start', 0, 'fish cod'],
+    ['Tostones rellenos', 'Green plantain cups with garlic shrimp', 'To start', 1, 'plantain shrimp'],
+    ['Ceviche del día', 'Local catch, leche de tigre, sweet potato', 'To start', 0, 'fish raw lime'],
+    ['Mariquitas', 'Thin plantain chips with mojo', 'To start', 0, 'plantain chips garlic'],
+    ['Yuca frita', 'Cassava fries with cilantro sauce', 'To start', 0, 'fries cassava vegetarian'],
+    ['Papa rellena', 'Potato ball stuffed with picadillo', 'To start', 0, 'potato beef'],
+    ['Empanadas de picadillo', 'Beef, olives and raisins, two to an order', 'To start', 0, 'beef pastry'],
+    ['Empanadas de pollo', 'Chicken and sofrito', 'To start', 0, 'chicken pastry'],
+    ['Empanadas de guayaba', 'Guava and cheese, sweet and salty', 'To start', 0, 'guava cheese'],
+    ['Bollitos de carita', 'Black-eyed pea fritters', 'To start', 0, 'beans fritters vegetarian'],
+    ['Frituras de malanga', 'Malanga fritters with honey', 'To start', 0, 'fritters vegetarian'],
+    ['Chicharrones', 'Crackling pork belly with lime', 'To start', 0, 'pork'],
+    ['Camarones al ajillo', 'Shrimp in garlic and white wine', 'To start', 1, 'shrimp garlic seafood'],
+    ['Pulpo a la plancha', 'Grilled octopus, potatoes, paprika', 'To start', 0, 'octopus seafood'],
+    ['Coctel de camarones', 'Cold shrimp, Cuban cocktail sauce', 'To start', 0, 'shrimp seafood'],
+    ['Tamal en cazuela', 'Soft corn tamal with pork', 'To start', 0, 'corn pork'],
+    ['Tamal en hoja', 'Corn tamal steamed in the husk', 'To start', 0, 'corn'],
+    ['Pan con tomate', 'Grilled Cuban bread, tomato, olive oil', 'To start', 0, 'bread vegetarian'],
+    ['Aceitunas aliñadas', 'Marinated olives', 'To start', 0, 'olives vegetarian'],
+    ['Sopa de pollo', 'Chicken soup with noodles and lime', 'Soups', 0, 'chicken soup'],
+    ['Caldo gallego', 'White beans, greens, chorizo', 'Soups', 0, 'beans chorizo soup'],
+    ['Potaje de frijoles negros', 'Black bean soup with onion and rice', 'Soups', 1, 'beans soup vegetarian'],
+    ['Ajiaco', 'Root vegetable and meat stew', 'Soups', 0, 'stew beef pork'],
+    ['Sopa de plátano', 'Green plantain soup with crispy chips', 'Soups', 0, 'plantain soup'],
+    ['Crema de malanga', 'Smooth malanga soup', 'Soups', 0, 'soup vegetarian'],
+    ['Pargo entero', 'Whole fried snapper, coconut rice, pickled onion', 'Mains', 1, 'fish snapper fried'],
+    ['Vaca frita', 'Crisped shredded beef, onions, sour orange', 'Mains', 1, 'beef'],
+    ['Lechón asado', 'Twelve-hour pork shoulder with black beans', 'Mains', 1, 'pork roast'],
+    ['Ropa vieja', 'Shredded beef in tomato and peppers', 'Mains', 1, 'beef stew'],
+    ['Picadillo', 'Ground beef, olives, raisins, white rice', 'Mains', 0, 'beef'],
+    ['Arroz con pollo', 'Saffron rice and chicken, peas, peppers', 'Mains', 1, 'chicken rice'],
+    ['Pollo asado', 'Half chicken in mojo, roasted', 'Mains', 0, 'chicken roast'],
+    ['Fricasé de pollo', 'Chicken stewed with potatoes and olives', 'Mains', 0, 'chicken stew'],
+    ['Pollo a la plancha', 'Grilled chicken breast with onions', 'Mains', 0, 'chicken grilled'],
+    ['Bistec de palomilla', 'Thin top sirloin, onions, parsley', 'Mains', 1, 'beef steak'],
+    ['Churrasco', 'Skirt steak with chimichurri', 'Mains', 1, 'beef steak grilled'],
+    ['Bistec empanizado', 'Breaded steak with lime', 'Mains', 0, 'beef steak fried'],
+    ['Masitas de puerco', 'Fried pork chunks with onions', 'Mains', 1, 'pork fried'],
+    ['Chuletas de cerdo', 'Grilled pork chops, mojo', 'Mains', 0, 'pork grilled'],
+    ['Rabo encendido', 'Oxtail braised in red wine', 'Mains', 1, 'beef oxtail stew'],
+    ['Carne con papas', 'Beef and potato stew', 'Mains', 0, 'beef stew'],
+    ['Boliche', 'Pot roast stuffed with chorizo', 'Mains', 0, 'beef roast chorizo'],
+    ['Pescado en salsa verde', 'Catch of the day in herb sauce', 'Mains', 0, 'fish'],
+    ['Camarones enchilados', 'Shrimp in Creole tomato sauce', 'Mains', 1, 'shrimp seafood'],
+    ['Langosta enchilada', 'Lobster in Creole sauce', 'Mains', 0, 'lobster seafood'],
+    ['Paella cubana', 'Saffron rice, shrimp, chicken, chorizo', 'Mains', 0, 'rice seafood chicken'],
+    ['Arroz con mariscos', 'Rice loaded with seafood', 'Mains', 0, 'rice seafood'],
+    ['Bacalao a la vizcaína', 'Salt cod, peppers, tomato', 'Mains', 0, 'fish cod'],
+    ['Pescado a la plancha', 'Grilled fish, lime, garlic', 'Mains', 0, 'fish grilled'],
+    ['Pollo al ajillo', 'Chicken in garlic sauce', 'Mains', 0, 'chicken garlic'],
+    ['Tortilla española', 'Potato and onion omelet', 'Mains', 0, 'eggs potato vegetarian'],
+    ['Huevos a la cubana', 'Fried eggs, rice, plantains', 'Mains', 0, 'eggs breakfast rice plantain'],
+    ['Pisto manchego', 'Stewed vegetables with a fried egg', 'Mains', 0, 'vegetables eggs vegetarian'],
+    ['Sándwich cubano', 'Roast pork, ham, swiss, pickles, mustard', 'Sandwiches', 1, 'pork ham cheese sandwich'],
+    ['Medianoche', 'The Cuban on sweet egg bread', 'Sandwiches', 1, 'pork ham sandwich'],
+    ['Pan con lechón', 'Roast pork, onions, mojo', 'Sandwiches', 1, 'pork sandwich'],
+    ['Pan con bistec', 'Thin steak, potato sticks, onions', 'Sandwiches', 0, 'beef steak sandwich'],
+    ['Frita cubana', 'Spiced burger, shoestring potatoes', 'Sandwiches', 1, 'burger beef'],
+    ['Elena Ruz', 'Turkey, cream cheese, strawberry jam', 'Sandwiches', 0, 'turkey sandwich'],
+    ['Pan con croqueta', 'Croquetas pressed in Cuban bread', 'Sandwiches', 0, 'ham sandwich'],
+    ['Pan con pollo', 'Mojo chicken, onions', 'Sandwiches', 0, 'chicken sandwich'],
+    ['Sándwich de pescado', 'Fried fish, tartar, lettuce', 'Sandwiches', 0, 'fish sandwich'],
+    ['Pan con tortilla', 'Potato omelet sandwich', 'Sandwiches', 0, 'eggs sandwich vegetarian'],
+    ['Maduros', 'Sweet plantains with sea salt', 'Sides', 1, 'plantain sweet vegetarian'],
+    ['Tostones', 'Smashed green plantains, fried twice', 'Sides', 1, 'plantain fried vegetarian'],
+    ['Moros', 'Black beans and rice cooked together', 'Sides', 1, 'rice beans vegetarian'],
+    ['Arroz blanco', 'White rice', 'Sides', 0, 'rice'],
+    ['Frijoles negros', 'Slow black beans', 'Sides', 0, 'beans vegetarian'],
+    ['Congrí', 'Red beans and rice', 'Sides', 0, 'rice beans'],
+    ['Yuca con mojo', 'Boiled cassava, garlic, sour orange', 'Sides', 0, 'cassava garlic vegetarian'],
+    ['Boniato frito', 'Fried Cuban sweet potato', 'Sides', 0, 'sweet potato vegetarian'],
+    ['Ensalada de aguacate', 'Avocado, red onion, olive oil', 'Sides', 0, 'avocado salad vegetarian'],
+    ['Ensalada mixta', 'Lettuce, tomato, onion', 'Sides', 0, 'salad vegetarian'],
+    ['Pan cubano', 'Pressed with butter', 'Sides', 0, 'bread'],
+    ['Papitas fritas', 'Shoestring fries', 'Sides', 0, 'fries potato'],
+    ['Plátano en tentación', 'Plantains baked in syrup and cinnamon', 'Sides', 0, 'plantain sweet'],
+    ['Flan de la casa', "Abuela's recipe, caramel and orange zest", 'Sweets', 1, 'dessert caramel'],
+    ['Tres leches', 'With toasted meringue on top', 'Sweets', 1, 'dessert cake'],
+    ['Pastelito de guayaba', 'Guava and cream cheese, baked today', 'Sweets', 1, 'guava pastry dessert'],
+    ['Pastelito de carne', 'Flaky pastry with picadillo', 'Sweets', 0, 'beef pastry'],
+    ['Arroz con leche', 'Rice pudding, cinnamon', 'Sweets', 0, 'rice dessert'],
+    ['Natilla', 'Cuban custard with cinnamon', 'Sweets', 0, 'dessert custard'],
+    ['Pudín de pan', 'Bread pudding with rum sauce', 'Sweets', 0, 'dessert bread'],
+    ['Buñuelos', 'Anise fritters in syrup', 'Sweets', 0, 'dessert fritters'],
+    ['Churros', 'With chocolate to dip', 'Sweets', 1, 'dessert chocolate fried'],
+    ['Cascos de guayaba', 'Guava shells with white cheese', 'Sweets', 0, 'guava cheese dessert'],
+    ['Torticas de Morón', 'Butter cookies with lime', 'Sweets', 0, 'cookies dessert'],
+    ['Merengues', 'Crisp meringues', 'Sweets', 0, 'dessert'],
+    ['Coquito', 'Coconut and sugar candy', 'Sweets', 0, 'coconut dessert'],
+    ['Helado de mamey', 'Mamey ice cream', 'Sweets', 0, 'ice cream dessert'],
+    ['Cafecito', 'Sweet Cuban espresso', 'Coffee', 1, 'coffee espresso'],
+    ['Cortadito', 'Espresso with steamed milk', 'Coffee', 1, 'coffee'],
+    ['Colada', 'Cafecito to share, with little cups', 'Coffee', 1, 'coffee share'],
+    ['Café con leche', 'Big, milky, with toast', 'Coffee', 1, 'coffee breakfast'],
+    ['Café bombón', 'Espresso and condensed milk', 'Coffee', 0, 'coffee sweet'],
+    ['Batido de mamey', 'Mamey milkshake', 'Drinks', 1, 'shake fruit'],
+    ['Batido de mango', 'Mango milkshake', 'Drinks', 0, 'shake mango fruit'],
+    ['Batido de guanábana', 'Soursop milkshake', 'Drinks', 0, 'shake fruit'],
+    ['Batido de trigo', 'Puffed wheat shake', 'Drinks', 0, 'shake'],
+    ['Jugo de guayaba', 'Fresh guava juice', 'Drinks', 0, 'guava juice'],
+    ['Guarapo', 'Fresh-pressed sugarcane', 'Drinks', 0, 'sugarcane juice'],
+    ['Limonada', 'Fresh lime, cane sugar', 'Drinks', 0, 'lime lemonade'],
+    ['Malta', 'Malt soda', 'Drinks', 0, 'soda'],
+    ['Materva', 'Yerba mate soda', 'Drinks', 0, 'soda'],
+    ['Jupiña', 'Pineapple soda', 'Drinks', 0, 'soda pineapple'],
+    ['Mojito', 'Rum, mint, lime, soda', 'Bar', 1, 'cocktail rum mint'],
+    ['Daiquirí', 'Rum, lime, sugar, shaken cold', 'Bar', 0, 'cocktail rum'],
+    ['Cuba libre', 'Rum, cola, lime', 'Bar', 0, 'cocktail rum'],
+    ['Presidente', 'Rum, vermouth, orange', 'Bar', 0, 'cocktail rum'],
+    ['Sangría', 'Red wine and fruit, by the pitcher', 'Bar', 0, 'wine'],
+    ['Cerveza fría', 'Ask for what is cold today', 'Bar', 0, 'beer']
+  ];
+  var stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d');
+  var q = document.getElementById('q'), res = document.getElementById('res'), note = document.getElementById('note');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('n').textContent = MENU.length;
+
+  var W, H, dpr, fs, lh, gap, words = [], tileW, tileH, ox = 0, oy = 0, hover = -1, query = '', match = null, ptr = { x: -1, y: -1 };
+  var FONT = getComputedStyle(document.documentElement).getPropertyValue('--mono');
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  // lay the menu out in rows, repeating it until one tile is wider and taller than the screen; the tile then wraps forever
+  function layout() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    fs = W < 640 ? 11 : 12.5; lh = Math.round(fs * 1.95); gap = W < 640 ? 14 : 18;
+    g.font = '500 ' + fs + 'px ' + FONT;
+    var rowW = Math.max(1100, Math.ceil(W * 1.15)), rows = Math.ceil((H * 1.15) / lh) + 1, x = 0, r = 0, k = 0;
+    words = [];
+    while (r < rows) {
+      var m = k % MENU.length, w = g.measureText(MENU[m][0]).width;
+      if (x + w > rowW && x > 0) { r++; x = (r % 2) * gap * 2.2; if (r >= rows) break; }
+      var base = MENU[m][3] ? 0.5 + rnd(k) * 0.25 : 0.07 + rnd(k) * 0.16;
+      words.push({ m: m, x: x, y: r * lh, w: w, base: base, a: base });
+      x += w + gap; k++;
+    }
+    tileW = rowW + gap; tileH = rows * lh;
+  }
+
+  function matches(i) {
+    if (!query) return false;
+    var d = MENU[i], hay = (d[0] + ' ' + d[1] + ' ' + d[2] + ' ' + d[4]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return query.split(/\s+/).every(function (t) { return hay.indexOf(t) > -1; });
+  }
+  function search() {
+    query = q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    match = {}; var list = [];
+    MENU.forEach(function (d, i) { if (matches(i)) { match[i] = 1; list.push(i); } });
+    if (!query) { res.classList.remove('on'); res.innerHTML = ''; match = null; return; }
+    list.sort(function (a, b) { return MENU[b][3] - MENU[a][3]; });
+    res.innerHTML = list.length ? list.slice(0, 5).map(function (i) { var d = MENU[i]; return '<li><span><b>' + d[0] + '</b><small>' + d[1] + '</small></span><i>' + d[2] + '</i></li>'; }).join('')
+      + (list.length > 5 ? '<li><small>+ ' + (list.length - 5) + ' more glowing on the wall</small></li>' : '')
+      : '<li class="none">Nothing called that tonight. Try rice, pork or guava.</li>';
+    res.classList.add('on');
+    document.getElementById('hint').classList.add('gone');
+  }
+  q.addEventListener('input', search);
+
+  stage.addEventListener('pointermove', function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+  stage.addEventListener('pointerleave', function () { ptr.x = ptr.y = -1; });
+  var tapT; stage.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { clearTimeout(tapT); tapT = setTimeout(function () { ptr.x = ptr.y = -1; }, 2500); } });
+
+  var last = performance.now();
+  function frame(t) {
+    var dt = Math.min(50, t - last); last = t;
+    if (!reduce) { ox = (ox + dt * 0.018) % tileW; oy = (oy - dt * 0.006 + tileH) % tileH; }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    g.font = '500 ' + fs + 'px ' + FONT; g.textBaseline = 'middle';
+    var newHover = -1, hx = 0, hy = 0, CR = document.querySelector('.center').getBoundingClientRect(), cL = CR.left - 24, cR = CR.right + 24, cT = CR.top - 18, cB = CR.bottom + 18;
+    // the tile is drawn as many times as needed to cover the screen
+    for (var ty = -1; ty * tileH - oy < H + lh; ty++) {
+      for (var tx = -1; tx * tileW + ox - tileW < W + tileW; tx++) {
+        var bx = tx * tileW + ox - tileW, by = ty * tileH - oy + lh;
+        if (bx > W || bx + tileW < 0 || by - lh > H || by + tileH < 0) continue;
+        for (var i = 0; i < words.length; i++) {
+          var wd = words[i], x = bx + wd.x, y = by + wd.y;
+          if (x > W || x + wd.w < 0 || y < -lh || y > H + lh) continue;
+          var over = ptr.x >= x - 3 && ptr.x <= x + wd.w + 3 && Math.abs(ptr.y - y) < lh * 0.45;
+          if (over && !(x + wd.w > cL && x < cR && y > cT && y < cB)) { newHover = wd.m; hx = x; hy = y; }
+          var hit = match && match[wd.m], target = match ? (hit ? 1 : 0.05) : wd.base;
+          if (wd.m === hover) target = 1;
+          wd.a += (target - wd.a) * 0.12;
+          var al = (x + wd.w > cL && x < cR && y > cT && y < cB) ? wd.a * 0.3 : wd.a;
+          g.fillStyle = (hit || wd.m === hover) ? 'rgba(217,178,106,' + al.toFixed(3) + ')' : 'rgba(244,234,216,' + al.toFixed(3) + ')';
+          g.fillText(MENU[wd.m][0], x, y);
+        }
+      }
+    }
+    if (newHover !== hover) {
+      hover = newHover;
+      if (hover > -1) { var d = MENU[hover]; note.innerHTML = '<b>' + d[0] + '</b>' + d[1]; note.classList.add('on'); document.getElementById('hint').classList.add('gone'); }
+      else note.classList.remove('on');
+    }
+    if (hover > -1) {
+      var nw = note.offsetWidth, nx = Math.min(W - nw - 12, Math.max(12, hx)), ny = hy + lh * 0.8;
+      if (ny + note.offsetHeight > H - 12) ny = hy - lh * 0.8 - note.offsetHeight;
+      if (ny < cB && ny + note.offsetHeight > cT && nx < cR && nx + nw > cL) ny = (hy < (cT + cB) / 2) ? Math.min(hy - lh * 0.8, cT) - note.offsetHeight - 6 : Math.max(hy + lh * 0.8, cB + 6);
+      note.style.transform = 'translate(' + nx + 'px,' + ny + 'px)';
+    }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', layout); layout(); requestAnimationFrame(frame);
+})();
+</script>
+<script src="fx.js" data-effect="Word wall"></script>
+</body>
+</html>
