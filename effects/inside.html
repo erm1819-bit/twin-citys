@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exploded view · Twin Citys effects</title>
+<meta name="description" content="Scroll and a gaming PC opens up: the glass comes off, every part floats out with its name, then it all goes back together.">
+<link rel="canonical" href="https://twincitys.net/effects/inside.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --bg: #0b0c0f; --ink: #eef1f5; --dim: #9aa3b2; --cy: #31e6ff; --mg: #ff3fa4; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+body { background: var(--bg); color: var(--ink); }
+.track { position: relative; height: 620vh; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+.pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.copy { position: absolute; z-index: 3; left: max(24px, 5vw); top: calc(84px + env(safe-area-inset-top, 0px)); max-width: 420px; transition: opacity .45s, translate .45s; }
+.copy .k { margin: 0 0 12px; font: 600 11px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--cy); }
+.copy h1, .copy h2 { margin: 0; font-size: clamp(30px, 4.2vw, 58px); font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+.copy p { margin: 14px 0 0; max-width: 36ch; color: var(--dim); font-size: 15px; line-height: 1.6; }
+.copy.end { opacity: 0; translate: 0 14px; pointer-events: none; }
+.is-open .copy.start, .is-end .copy.start { opacity: 0; translate: 0 -14px; pointer-events: none; }
+.is-end .copy.end { opacity: 1; translate: 0 0; pointer-events: auto; }
+.cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(238,241,245,.5); color: var(--ink); text-decoration: none; font-size: 14px; }
+.cta:hover, .cta:focus-visible { background: var(--ink); color: #0b0c0f; outline: none; }
+.tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.tag { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s; }
+.is-open .tag { opacity: 1; }
+.tag i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--cy); background: rgba(11,12,15,.7); color: var(--ink); font: 600 11px/18px var(--mono); font-style: normal; text-align: center; box-shadow: 0 0 12px rgba(49,230,255,.45); }
+.tag s { position: absolute; left: 0; width: 1px; background: linear-gradient(var(--cy), rgba(49,230,255,.25)); text-decoration: none; }
+.tag span { position: absolute; left: 0; translate: -50% 0; white-space: nowrap; text-align: center; text-shadow: 0 1px 3px #000, 0 0 14px #000; }
+.tag b { display: block; font-size: 13px; font-weight: 600; }
+.tag em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; color: var(--dim); }
+.readout { position: absolute; z-index: 3; left: max(24px, 5vw); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.readout b { margin-left: 12px; font-weight: 500; color: var(--ink); }
+.list { display: none; }
+@media (max-width: 760px) {
+  .copy { right: 20px; left: 20px; max-width: none; top: calc(72px + env(safe-area-inset-top, 0px)); }
+  .copy p { font-size: 14px; }
+  .tag s, .tag span, .readout { display: none; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; position: absolute; z-index: 3; left: 20px; right: 20px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 0; list-style: none; font-size: 13px; opacity: 0; transition: opacity .3s; }
+  .is-open .list { opacity: 1; }
+  .list li { display: flex; gap: 8px; align-items: center; min-width: 0; }
+  .list i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--cy); font: 600 10px/16px var(--mono); font-style: normal; text-align: center; }
+}
+.still .track { height: auto; } .still .pin { position: relative; }
+@media (prefers-reduced-motion: reduce) { .copy, .tag, .list { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Exploded%20view">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll to open it up</p>
+<a class="want" href="/start/?effect=Exploded%20view">Want this on your site? Get a free homepage concept →</a>
+
+<div class="track" id="track">
+  <div class="pin" id="pin">
+    <canvas id="cv" role="img" aria-label="A gaming PC comes apart as you scroll: glass panel, graphics card, power supply, cooler, memory, processor, storage and motherboard float out, then go back together"></canvas>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <div class="copy start">
+      <p class="k">Arca One · made-up brand</p>
+      <h1>Show them what's inside.</h1>
+      <p>Customers trust what they can see. Scroll, and this PC opens up part by part.</p>
+    </div>
+    <div class="copy end">
+      <h2>Back in one piece.</h2>
+      <p>This PC is made up, built in 3D for this page. It works for anything with parts: a watch, an engine, an AC unit, a sneaker.</p>
+      <a class="cta" href="/start/?effect=Exploded%20view">Get a free homepage concept&nbsp;→</a>
+    </div>
+    <ol class="list" id="list"></ol>
+    <p class="readout">Arca One<b id="count"></b></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var N = 71, IW = 1600, IH = 900;
+  // where each part sits when everything is spread out (0-1 of the picture), from the 3D file
+  var PARTS = [["Glass panel", "Tempered, tool-free", 0.078, 0.36, "u", 0.07], ["Graphics card", "Three fans, runs every game", 0.33, 0.6, "d", 0.09], ["Power supply", "750 watts, 80+ Gold", 0.435, 0.69, "d", 0.13], ["Cooler", "Keeps the chip under 70°", 0.475, 0.3, "u", 0.1], ["Memory", "32 GB, lit on the edge", 0.585, 0.2, "u", 0.07], ["Processor", "16 cores", 0.619, 0.385, "d", 0.05], ["Storage", "2 TB, loads in seconds", 0.617, 0.585, "d", 0.1], ["Motherboard", "Everything plugs in here", 0.71, 0.53, "d", 0.2]];
+  var root = document.documentElement, track = document.getElementById('track'), pin = document.getElementById('pin'), cv = document.getElementById('cv'), g = cv.getContext('2d');
+  var tagsEl = document.getElementById('tags'), listEl = document.getElementById('list'), count = document.getElementById('count'), hint = document.getElementById('hint');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) root.classList.add('still');
+  var tags = PARTS.map(function (p, i) {
+    var t = document.createElement('div'); t.className = 'tag'; t.innerHTML = '<i>' + (i + 1) + '</i><s></s><span><b>' + p[0] + '</b><em>' + p[1] + '</em></span>'; tagsEl.appendChild(t);
+    var li = document.createElement('li'); li.innerHTML = '<i>' + (i + 1) + '</i><span>' + p[0] + '</span>'; listEl.appendChild(li); return t;
+  });
+  var imgs = new Array(N), seen = {}, q = [], active = 0, cur = -1, W = 0, H = 0, dpr = 1, geo = null, edge = null;
+  [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; q.push(i); } });
+  if (still) q = [50];
+  function pump() { while (active < 6 && q.length) (function (i) { active++; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { active--; if (im.naturalWidth) { imgs[i] = im; paint(true); } pump(); }; im.src = 'media/inside/p_' + (i < 10 ? '0' : '') + i + '.webp'; })(q.shift()); }
+  function pick(i) { for (var d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
+  function sample(im) { try { var c = document.createElement('canvas'); c.width = 8; c.height = 8; var x = c.getContext('2d'); x.drawImage(im, 0, 0, 8, 8); var d = x.getImageData(0, 0, 8, 8).data;
+      var row = function (r) { var s = [0, 0, 0]; for (var i = 0; i < 8; i++) for (var j = 0; j < 3; j++) s[j] += d[(r * 8 + i) * 4 + j] / 8; return 'rgb(' + s.map(Math.round).join(',') + ')'; }; edge = [row(0), row(7)]; } catch (e) { edge = ['#0b0c0f', '#15181d']; } }
+  function size() {
+    W = pin.clientWidth; H = pin.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var narrow = W / H < 1.2, s = narrow ? W / (IW * 0.64) : Math.max(W / IW, H / IH), dw = IW * s, dh = IH * s;
+    geo = { x: narrow ? W / 2 - 0.5 * dw : (W - dw) / 2, y: narrow ? H * 0.47 - dh * 0.5 : (H - dh) / 2, w: dw, h: dh, narrow: narrow };
+    place(); cur = -1; paint(true);
+  }
+  function place() {
+    tags.forEach(function (t, i) {
+      var p = PARTS[i], px = geo.x + p[2] * geo.w, py = geo.y + p[3] * geo.h; t.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+      var up = p[4] === 'u', len = Math.max(34, geo.h * p[5]), line = t.querySelector('s'), lab = t.querySelector('span');
+      line.style.height = len + 'px'; line.style.top = (up ? -len - 10 : 10) + 'px'; lab.style.top = (up ? -len - 52 : len + 16) + 'px';
+      if (!geo.narrow) { var half = lab.offsetWidth / 2 + 14; lab.style.left = Math.max(0, half - px) - Math.max(0, px + half - W) + 'px'; }
+    });
+  }
+  function prog() { var max = track.offsetHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max)) : 0; }
+  function seg(p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); }
+  function paint(force) {
+    if (!geo) return;
+    var p = still ? 0.7 : prog(), f = still ? 50 : p < 0.6 ? Math.round(seg(p, 0, 0.6) * 50) : p < 0.78 ? 50 : 54 + Math.round(seg(p, 0.78, 0.94) * 16);
+    var open = still || (p > 0.6 && p < 0.79);
+    if (geo.narrow) { var cx = still ? 0.44 : p < 0.2 ? 0.5 : p < 0.6 ? 0.5 - 0.14 * seg(p, 0.2, 0.6) : p < 0.78 ? 0.36 + 0.16 * seg(p, 0.62, 0.77) : 0.52 - 0.04 * seg(p, 0.78, 0.94), nx = W / 2 - cx * geo.w; if (Math.abs(nx - geo.x) > 0.3) { geo.x = nx; place(); force = true; } }
+    root.classList.toggle('is-open', open); root.classList.toggle('is-end', !still && p > 0.93); count.textContent = open ? PARTS.length + ' parts' : '';
+    if (p > 0.01 && hint) hint.classList.add('gone');
+    if (f === cur && !force) return; var im = pick(f); if (!im) return; cur = f; if (!edge) sample(im);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); if (geo.narrow) { var bg = g.createLinearGradient(0, geo.y + geo.h, 0, H); bg.addColorStop(0, edge[1]); bg.addColorStop(1, '#0b0c0f'); g.fillStyle = bg; } else g.fillStyle = edge[1]; g.fillRect(0, 0, W, H); g.fillStyle = edge[0]; g.fillRect(0, 0, W, geo.y + 2);
+    g.drawImage(im, geo.x, geo.y, geo.w, geo.h);
+    if (geo.y > 0) { var gr = g.createLinearGradient(0, geo.y, 0, geo.y + 50); gr.addColorStop(0, edge[0]); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, geo.y, W, 50);
+      gr = g.createLinearGradient(0, geo.y + geo.h - 50, 0, geo.y + geo.h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, edge[1]); g.fillStyle = gr; g.fillRect(0, geo.y + geo.h - 50, W, 50); }
+  }
+  var tick = false; addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; paint(false); }); } }, { passive: true });
+  addEventListener('resize', size); pump(); size();
+})();
+</script>
+<script src="fx.js" data-effect="Exploded view"></script>
+</body>
+</html>
