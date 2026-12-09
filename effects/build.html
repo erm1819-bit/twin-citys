@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your own · Twin Citys effects</title>
+<meta name="description" content="Pick a cone, stack up to three scoops and add a topping. The ice cream builds itself in front of you and writes the order.">
+<link rel="canonical" href="https://twincitys.net/effects/build.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #23404a; --paper: #dff1f3; --pink: #e8607f; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { min-height: 100%; background: var(--paper); color: var(--ink); }
+.wrap { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw; padding: calc(80px + env(safe-area-inset-top, 0px)) max(20px, 5vw) calc(64px + env(safe-area-inset-bottom, 0px)); max-width: 1180px; margin: 0 auto; box-sizing: border-box; }
+.stage { position: relative; height: min(74svh, 680px); }
+.stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(92%, 480px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0, #f4fbfb 55%, rgba(244,251,251,0) 70%); }
+.piece { position: absolute; left: 50%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.piece.in { animation: drop .55s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes drop { from { opacity: 0; translate: 0 -70px; } }
+.k { margin: 0 0 12px; font: 600 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--pink); }
+h1 { margin: 0 0 18px; font-size: clamp(30px, 4vw, 50px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+h2 { margin: 16px 0 8px; font: 600 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #5d7d86; }
+h2 span { margin-left: 8px; letter-spacing: 0; text-transform: none; font: 400 12.5px/1 system-ui, sans-serif; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px 0 12px; border-radius: 999px; border: 1.5px solid #b9d7dc; background: #f3fbfb; color: var(--ink); font: 600 14.5px/1 inherit; cursor: pointer; transition: translate .2s, border-color .2s, background .2s; }
+.opt i { width: 20px; height: 20px; border-radius: 50%; background: var(--c, #fff); box-shadow: inset 0 -3px 5px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08); }
+.opt:hover { translate: 0 -2px; border-color: var(--pink); } .opt[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; } .opt:disabled { opacity: .45; cursor: default; translate: none; }
+.opt:focus-visible, .btn:focus-visible, .undo:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.undo { margin-left: 4px; min-height: 46px; padding: 0 10px; border: 0; background: none; color: #5d7d86; font: 500 13px/1 inherit; text-decoration: underline; cursor: pointer; }
+.order { margin: 22px 0 0; padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgba(35,64,74,.1); max-width: 440px; }
+.order p { margin: 0; font-size: 15px; line-height: 1.45; } .order small { display: block; margin-top: 4px; color: #5d7d86; font-size: 12.5px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; margin-top: 12px; padding: 0 20px; border-radius: 999px; background: var(--pink); color: #fff; font: 600 14.5px/1 inherit; text-decoration: none; }
+@media (max-width: 800px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; align-items: start; padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
+  .stage { height: 35svh; } .want { display: none; } h1 { font-size: 26px; margin-bottom: 4px; } .k { margin-bottom: 6px; } h2 { margin: 11px 0 6px; } .opt { min-height: 42px; font-size: 13.5px; padding: 0 13px 0 9px; } .order { margin-top: 12px; padding: 11px 14px; } .order small { display: none; } .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .piece.in { animation: none; } .opt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Build%20your%20own">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Tap a flavor</p>
+<a class="want" href="/start/?effect=Build%20your%20own">Want this on your site? Get a free homepage concept →</a>
+
+<main class="wrap">
+  <div class="stage" id="stage" role="img" aria-label="Your ice cream, built as you choose"></div>
+  <div>
+    <p class="k">Frío Rico Heladería · made-up brand</p>
+    <h1>Build your own.</h1>
+    <h2>Start with</h2><div class="opts" id="base"></div>
+    <h2>Scoops <span id="cnt"></span></h2><div class="opts" id="scoops"></div>
+    <h2>On top</h2><div class="opts" id="tops"></div>
+    <div class="order" aria-live="polite"><p id="sum"></p><small>On a real site this goes to the counter as an order, or to your phone as a text.</small><a class="btn" href="/start/?effect=Build%20your%20own">I want this on my site&nbsp;→</a></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var FL = [['guava', 'Guava', '#f0859c'], ['coconut', 'Coconut', '#f8f2e4'], ['mamey', 'Mamey', '#e9805a'], ['cafe', 'Café con leche', '#b98b62'], ['chocolate', 'Chocolate', '#5c3524']];
+  var TOPS = [['none', 'Nothing'], ['sprinkles', 'Sprinkles'], ['drizzle', 'Chocolate'], ['cherry', 'A cherry']];
+  var st = { base: 'cone', scoops: ['guava', 'coconut'], top: 'sprinkles' }, stage = document.getElementById('stage'), fresh = -1, S = 300;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
+  function img(src, bottom, z, isNew) { var im = new Image(); im.src = 'media/build/' + src + '.webp'; im.alt = ''; im.className = 'piece' + (isNew ? ' in' : ''); im.style.cssText = 'width:' + S + 'px;height:' + S + 'px;margin-left:' + (-S / 2) + 'px;bottom:' + bottom + 'px;z-index:' + z; stage.appendChild(im); }
+  // every piece was rendered at the same scale, so stacking is just arithmetic
+  function draw() {
+    var H = stage.clientHeight; S = Math.min(H / 1.95, stage.clientWidth * 0.9); var R = 0.238 * S, rim = (st.base === 'cone' ? 0.76 : 0.42) * S + (H - 1.95 * S) / 2 + (st.base === 'cone' ? 0 : 0.2 * S), first = st.base === 'cone' ? 0.45 : 0.3;
+    stage.textContent = ''; img(st.base, rim - 0.8333 * S, 1, fresh === -2); var c = rim;
+    st.scoops.forEach(function (f, i) { c = rim + (first + 1.22 * i) * R; img('scoop_' + f, c - 0.5 * S, 2 + i, i === fresh); });
+    if (st.top !== 'none' && st.scoops.length) img('top_' + st.top, c - 0.4286 * S, 9, fresh === -3);
+    fresh = -1;
+    document.getElementById('cnt').textContent = st.scoops.length + ' of 3';
+    [].forEach.call(document.querySelectorAll('#scoops .opt'), function (b) { b.disabled = st.scoops.length >= 3; });
+    [].forEach.call(document.querySelectorAll('#base .opt'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.base); });
+    [].forEach.call(document.querySelectorAll('#tops .opt'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.top); });
+    var names = st.scoops.map(function (f) { return FL.filter(function (x) { return x[0] === f; })[0][1].toLowerCase(); }), top = { none: '', sprinkles: ', with sprinkles', drizzle: ', with chocolate on top', cherry: ', with a cherry on top' }[st.top];
+    document.getElementById('sum').innerHTML = names.length ? '<b>Your order:</b> a ' + st.base + ' with ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + top + '.' : '<b>Your order:</b> an empty ' + st.base + '. Pick a flavor.';
+  }
+  function touch() { var h = document.getElementById('hint'); if (h) h.classList.add('gone'); }
+  [['cone', 'Waffle cone'], ['cup', 'Cup']].forEach(function (o) { var b = el('button', 'opt', o[1]); b.type = 'button'; b.dataset.v = o[0]; b.style.paddingLeft = '16px'; b.addEventListener('click', function () { st.base = o[0]; fresh = -2; touch(); draw(); }); document.getElementById('base').appendChild(b); });
+  FL.forEach(function (f) { var b = el('button', 'opt', '<i style="--c:' + f[2] + '"></i>' + f[1]); b.type = 'button'; b.addEventListener('click', function () { if (st.scoops.length < 3) { st.scoops.push(f[0]); fresh = st.scoops.length - 1; touch(); draw(); } }); document.getElementById('scoops').appendChild(b); });
+  var u = el('button', 'undo', 'Take one off'); u.type = 'button'; u.addEventListener('click', function () { st.scoops.pop(); touch(); draw(); }); document.getElementById('scoops').appendChild(u);
+  TOPS.forEach(function (t) { var b = el('button', 'opt', t[1]); b.type = 'button'; b.dataset.v = t[0]; b.style.paddingLeft = '16px'; b.addEventListener('click', function () { st.top = t[0]; fresh = -3; touch(); draw(); }); document.getElementById('tops').appendChild(b); });
+  addEventListener('resize', draw); draw();
+  ['cup', 'scoop_mamey', 'scoop_cafe', 'scoop_chocolate', 'top_drizzle', 'top_cherry'].forEach(function (n) { setTimeout(function () { new Image().src = 'media/build/' + n + '.webp'; }, 800); });
+})();
+</script>
+<script src="fx.js" data-effect="Build your own"></script>
+</body>
+</html>
