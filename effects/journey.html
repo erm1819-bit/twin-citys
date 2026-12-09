@@ -170,6 +170,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
 import { DRACOLoader } from './vendor/three/loaders/DRACOLoader.js';
 import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js';
+import { EffectComposer } from './vendor/three/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/three/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/three/postprocessing/UnrealBloomPass.js';
+import { GTAOPass } from './vendor/three/postprocessing/GTAOPass.js';
+import { OutputPass } from './vendor/three/postprocessing/OutputPass.js';
   var PATH = {"n": 518, "cut": 135, "stops": [{"name": "Arrive", "frame": 38, "hold": 16}, {"name": "Your car", "frame": 94, "hold": 14}, {"name": "The hotel", "frame": 159, "hold": 16}, {"name": "Lobby", "frame": 229, "hold": 16}, {"name": "Pool", "frame": 295, "hold": 16}, {"name": "Rooftop", "frame": 375, "hold": 16}, {"name": "Beach", "frame": 457, "hold": 16}, {"name": "Sunset", "frame": 503, "hold": 14}]};
   var WORDS = {
     'Arrive': { k: 'Miami Beach · Est. 1936', h: 'The Coralina', it: 'Between the boulevard and the sea.', b: 'Scroll to arrive.' },
@@ -230,18 +235,47 @@ import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js'
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   // ----- the live scene -----
-  var renderer = null, scene, camera, sun, car, live = false;
+  var renderer = null, scene, camera, sun, car, live = false, composer = null, gtao = null, waters = [];
+  // moving water: ripples, a reflection of the sunset sky that grows at low angles, and sun glitter
+  function waterMat(shallow, deep, scale, glint) {
+    var m = new THREE.ShaderMaterial({
+      uniforms: { uT: { value: 0 }, uA: { value: new THREE.Color(shallow) }, uB: { value: new THREE.Color(deep) }, uS: { value: scale }, uG: { value: glint }, uFog: { value: new THREE.Color('#f0c3b0') } },
+      vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: [
+        'uniform float uT, uS, uG; uniform vec3 uA, uB, uFog; varying vec3 vW;',
+        'float h(vec2 p){ return sin(p.x*1.3+uT*1.1)*0.5 + sin(p.y*1.7-uT*0.9)*0.5 + sin((p.x+p.y)*2.3+uT*1.6)*0.3 + sin((p.x*0.7-p.y*1.9)*3.1-uT*2.0)*0.18; }',
+        'void main(){',
+        '  vec2 p = vW.xz * uS; float e = 0.08; float d = length(cameraPosition - vW);',
+        '  float amp = 0.10 / (1.0 + d * 0.004);',
+        '  vec3 n = normalize(vec3(-(h(p+vec2(e,0.))-h(p-vec2(e,0.)))/(2.*e)*amp, 1.0, -(h(p+vec2(0.,e))-h(p-vec2(0.,e)))/(2.*e)*amp));',
+        '  vec3 v = normalize(cameraPosition - vW); float f = pow(1.0 - max(dot(n, v), 0.0), 3.0);',
+        '  vec3 r = reflect(-v, n); float up = clamp(r.y, 0.0, 1.0);',
+        '  vec3 sky = mix(vec3(1.0,0.66,0.45), vec3(0.62,0.66,0.86), smoothstep(0.0, 0.55, up));',
+        '  vec3 base = mix(uB, uA, 0.5 + 0.5 * h(p * 0.6));',
+        '  vec3 c = mix(base, sky, clamp(f * 0.9 + 0.08, 0.0, 1.0));',
+        '  vec3 sd = normalize(vec3(0.0, 0.10, -1.0)); float sp = pow(max(dot(r, sd), 0.0), 220.0) * 6.0 + pow(max(dot(r, sd), 0.0), 24.0) * 0.5;',
+        '  c += vec3(1.0, 0.82, 0.55) * sp * uG;',
+        '  c = mix(c, uFog, smoothstep(250.0, 1700.0, d) * 0.85);',
+        '  gl_FragColor = vec4(c, 1.0);',
+        '}'].join('\n') });
+    waters.push(m); return m;
+  }
   try { if (!reduce) renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
   if (renderer) {
     renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     scene = new THREE.Scene(); scene.background = new THREE.Color('#8fb4de'); scene.fog = new THREE.Fog('#f0c3b0', 150, 1700);
-    camera = new THREE.PerspectiveCamera(42.6, 16 / 9, 0.1, 6000);
+    camera = new THREE.PerspectiveCamera(42.6, 16 / 9, 0.25, 6000);
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
     scene.add(new THREE.HemisphereLight('#ffe9da', '#d6b3a0', 0.9));
     sun = new THREE.DirectionalLight('#ffd9b0', 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
     var sc = sun.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 1; sc.far = 260; scene.add(sun); scene.add(sun.target);
     [[0, 4.3, 6, 60], [-6.5, 4.2, 6, 30], [6, 4.2, 6, 30]].forEach(function (p) { var l = new THREE.PointLight('#ffdcae', p[3], 30, 2); l.position.set(p[0], p[1], p[2]); scene.add(l); });
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+    composer.addPass(new RenderPass(scene, camera));
+    if (innerWidth >= 900) { gtao = new GTAOPass(scene, camera, 4, 4); gtao.blendIntensity = 0.85; gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 }); composer.addPass(gtao); }
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(4, 4), 0.28, 0.5, 2.0));
+    composer.addPass(new OutputPass());
     var draco = new DRACOLoader(); draco.setDecoderPath('./vendor/three/draco/');
     var loader = new GLTFLoader(); loader.setDRACOLoader(draco);
     loader.load('media/coralina/coralina.glb', function (gltf) {
@@ -252,13 +286,13 @@ import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js'
           if (m.name === 'skyphoto') { var b = new THREE.MeshBasicMaterial({ map: m.emissiveMap, fog: false, toneMapped: false }); if (Array.isArray(o.material)) o.material[i] = b; else o.material = b; o.castShadow = o.receiveShadow = false; return; }
           if (m.name === 'billboard_art') { m.emissiveIntensity = 0.45; m.map.anisotropy = 8; }
           if (m.name === 'glass_clear') { m.transmission = 0; m.transparent = true; m.opacity = 0.28; o.castShadow = false; }
-          if (m.name === 'neon' || m.name === 'neon_mint') { m.emissiveIntensity = 3; o.castShadow = false; }
-          if (m.name === 'bulb') { m.emissiveIntensity = 4; o.castShadow = false; }
+          if (m.name === 'neon' || m.name === 'neon_mint') { m.emissiveIntensity = 14; o.castShadow = false; }
+          if (m.name === 'bulb') { m.emissiveIntensity = 16; o.castShadow = false; }
           if (m.name === 'glass') { m.emissiveIntensity = 0.5; m.roughness = 0.25; }
           m.envMapIntensity = 0.55;
           if (m.name === 'gold') { m.color.set('#e0b566'); m.metalness = 0.85; m.roughness = 0.32; m.envMapIntensity = 1.3; }
-          if (m.name === 'ocean' || m.name === 'poolwater') { o.castShadow = false; m.roughness = 0.22; m.metalness = 0; m.envMapIntensity = 0.9; }
-          if (m.name === 'ocean') m.color.set('#58aecb'); if (m.name === 'poolwater') m.color.set('#35d3d6');
+          if (m.name === 'ocean') { o.material = waterMat('#4fb3c9', '#1f7fa6', 0.35, 1.0); o.castShadow = o.receiveShadow = false; return; }
+          if (m.name === 'poolwater') { o.material = waterMat('#5fe3e0', '#1fbfd0', 1.6, 0.35); o.castShadow = o.receiveShadow = false; return; }
         });
       });
       car = gltf.scene.getObjectByName('CAR_ROAD'); scene.add(gltf.scene); live = true; still.hidden = true; document.documentElement.classList.add('live'); size(); draw();
@@ -269,7 +303,7 @@ import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js'
   var VW = 0, VH = 0, target = 0, cur = 0, raf = 0, tp = new THREE.Vector3(), tl = new THREE.Vector3(), SD = new THREE.Vector3(-0.55, 0.62, 0.56).normalize();
   function size() {
     VW = cv.parentNode.clientWidth; VH = cv.parentNode.clientHeight;
-    if (renderer) { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, VW < 700 ? 1.5 : 2)); renderer.setSize(VW, VH, false); var asp = VW / VH; camera.aspect = asp; camera.fov = asp > 16 / 9 ? 2 * Math.atan(Math.tan(34.7 * Math.PI / 180) / asp) * 180 / Math.PI : 42.6; camera.updateProjectionMatrix(); }
+    if (renderer) { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, VW < 700 ? 1.5 : 2)); renderer.setSize(VW, VH, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(VW, VH); var asp = VW / VH; camera.aspect = asp; camera.fov = asp > 16 / 9 ? 2 * Math.atan(Math.tan(34.7 * Math.PI / 180) / asp) * 180 / Math.PI : 42.6; camera.updateProjectionMatrix(); }
     draw();
   }
   function readScroll() { var max = track.offsetHeight - innerHeight; target = max > 0 ? clamp((scrollY - track.offsetTop) / max, 0, 1) : 0; if (!live && !raf) raf = requestAnimationFrame(function () { raf = 0; cur = target; draw(); }); }
@@ -287,7 +321,8 @@ import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js'
       camera.position.copy(tp); camera.lookAt(tl);
       if (car) { var ct = clamp((f - 50) / 42, 0, 1); car.position.x = OX - 60 + 69 * (1 - Math.pow(1 - ct, 3)); }
       sun.target.position.copy(tp); sun.position.copy(tp).addScaledVector(SD, 120); sun.target.updateMatrixWorld();
-      renderer.render(scene, camera);
+      for (var wi = 0; wi < waters.length; wi++) waters[wi].uniforms.uT.value = (now || 0) / 1000;
+      composer.render();
     }
     var o = !renderer ? 0 : live ? clamp(1 - f / 9, 0, 1) : 1;
     opening.style.opacity = o; opening.style.visibility = o > 0 ? '' : 'hidden';
