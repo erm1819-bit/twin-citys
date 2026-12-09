@@ -4,184 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Word wall · Twin Citys effects</title>
-<meta name="description" content="A whole menu drifting behind one search box. Hover a dish to light it up, type a craving and the wall finds it.">
+<meta name="description" content="Every corner of Miami drifting over a neon sunset. Hover a place to light it up, type what you want tonight and the wall finds it.">
 <link rel="canonical" href="https://twincitys.net/effects/words.html">
 <link rel="stylesheet" href="fx.css">
 <script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
 <style>
-:root { --wine: #2a0b08; --wine2: #3d110c; --gold: #d9b26a; --cream: #f4ead8; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-html, body { height: 100%; overflow: hidden; background: var(--wine); }
-.stage { position: fixed; inset: 0; background: radial-gradient(130% 100% at 50% 45%, var(--wine2) 0%, var(--wine) 60%, #1a0605 100%); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 84%, transparent 100%); }
-/* a darker pocket behind the headline so it always reads */
-.pocket { position: absolute; left: 50%; top: 46%; width: min(980px, 120vw); height: min(520px, 70vh); translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(26,6,5,.97) 0%, rgba(26,6,5,.85) 50%, rgba(26,6,5,0) 100%); pointer-events: none; }
-.center { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: min(560px, calc(100% - 40px)); text-align: center; }
-.center .tagline { color: rgba(244,234,216,.6); font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 14px; }
-.center h1 { margin: 0 0 26px; color: var(--cream); font-size: clamp(34px, 5.4vw, 64px); font-weight: 500; letter-spacing: -.035em; line-height: 1; }
-.search { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 50px; border-radius: 12px; border: 1px solid rgba(217,178,106,.45);
-  background: rgba(26,6,5,.85); box-shadow: 0 0 0 4px rgba(217,178,106,.06), 0 20px 50px rgba(0,0,0,.35); transition: border-color .2s, box-shadow .2s; }
-.search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(217,178,106,.16), 0 20px 50px rgba(0,0,0,.35); }
-.search svg { flex: none; color: rgba(244,234,216,.55); }
-.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--cream); font: 500 16px/1 inherit; font-family: inherit; }
-.search input::placeholder { color: rgba(244,234,216,.45); }
-.results { list-style: none; margin: 10px 0 0; padding: 6px; text-align: left; border-radius: 12px; border: 1px solid rgba(217,178,106,.25); background: rgba(26,6,5,.92);
+:root { --night: #0d0824; --night2: #1d0f43; --pink: #ff3fa4; --cyan: #46f2ff; --sun: #ffb347; --ink: #f6eaff; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+html, body { height: 100%; overflow: hidden; background: var(--night); }
+.stage { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(to bottom, #0b0620 0%, #1d0f43 38%, #4a1260 58%, #a3206f 68%, #ff6a5a 74%, #ffb347 78%, #0b0620 78.2%); }
+/* the setting sun, sliced like an old poster */
+.sun { position: absolute; left: 50%; top: 78%; width: min(46vw, 520px); aspect-ratio: 1; translate: -50% -62%; border-radius: 50%;
+  background: linear-gradient(to bottom, #ffe36e 0%, #ffb347 35%, #ff5f7e 70%, #ff3fa4 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 53%, transparent 53% 58%, #000 58% 62%, transparent 62%); mask-image: linear-gradient(to bottom, #000 0 34%, transparent 34% 37%, #000 37% 44%, transparent 44% 48%, #000 48% 53%, transparent 53% 58%, #000 58% 62%, transparent 62%);
+  filter: drop-shadow(0 0 40px rgba(255,63,164,.55)); opacity: .9; }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; width: 100%; }
+.palms { position: absolute; bottom: 21.5%; height: min(46vh, 420px); color: #0b0620; pointer-events: none; }
+.palms.l { left: -2vw; } .palms.r { right: -2vw; transform: scaleX(-1); }
+.scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.stage canvas.wall { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 76%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 76%); }
+.pocket { position: absolute; left: 50%; top: 42%; width: min(980px, 125vw); height: min(520px, 66vh); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13,8,36,.96) 0%, rgba(13,8,36,.82) 52%, rgba(13,8,36,0) 100%); pointer-events: none; }
+.center { position: absolute; left: 50%; top: 40%; translate: -50% -50%; width: min(580px, calc(100% - 40px)); text-align: center; }
+.center .tagline { color: var(--cyan); font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 14px; text-shadow: 0 0 10px rgba(70,242,255,.7); }
+.center h1 { margin: 0 0 26px; font-size: clamp(40px, 6.6vw, 82px); font-weight: 900; font-style: italic; letter-spacing: -.04em; line-height: .95; text-transform: uppercase;
+  background: linear-gradient(to bottom, #fff6d6 0%, #ffd36e 40%, #ff7a59 62%, #ff3fa4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 1px #ff3fa4) drop-shadow(0 0 18px rgba(255,63,164,.55)); }
+.search { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 14px; height: 50px; border-radius: 10px; border: 1.5px solid var(--pink);
+  background: rgba(13,8,36,.88); box-shadow: 0 0 0 1px rgba(255,63,164,.25), 0 0 22px rgba(255,63,164,.45), inset 0 0 14px rgba(255,63,164,.18); transition: box-shadow .2s, border-color .2s; }
+.search:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(70,242,255,.3), 0 0 26px rgba(70,242,255,.5), inset 0 0 14px rgba(70,242,255,.18); }
+.search svg { flex: none; color: rgba(246,234,255,.7); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 500 16px/1 inherit; font-family: inherit; }
+.search input::placeholder { color: rgba(246,234,255,.5); }
+.results { list-style: none; margin: 10px 0 0; padding: 6px; text-align: left; border-radius: 10px; border: 1px solid rgba(70,242,255,.35); background: rgba(13,8,36,.94);
   max-height: 0; opacity: 0; overflow: hidden; transition: opacity .2s, max-height .3s; }
 .results.on { max-height: 340px; opacity: 1; }
 .results li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 12px; border-radius: 8px; }
-.results li + li { border-top: 1px solid rgba(244,234,216,.06); }
-.results b { display: block; color: var(--cream); font-weight: 600; font-size: 15px; }
-.results small { display: block; margin-top: 3px; color: rgba(244,234,216,.6); font-size: 13px; line-height: 1.35; }
-.results i { flex: none; align-self: center; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.results .none { color: rgba(244,234,216,.65); font-size: 14px; }
-.count { position: absolute; right: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: 22ch; text-align: right; color: rgba(244,234,216,.55); font-size: 13px; pointer-events: none; }
-.note { position: absolute; left: 0; top: 0; z-index: 3; max-width: 260px; padding: 8px 11px; border-radius: 9px; background: var(--cream); color: #2a0b08; font-size: 13px; line-height: 1.3;
-  box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events: none; opacity: 0; transition: opacity .15s; }
-.note b { display: block; font-size: 13px; }
+.results li + li { border-top: 1px solid rgba(246,234,255,.07); }
+.results b { display: block; color: var(--ink); font-weight: 700; font-size: 15px; }
+.results small { display: block; margin-top: 3px; color: rgba(246,234,255,.65); font-size: 13px; line-height: 1.35; }
+.results i { flex: none; align-self: center; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.results .none { color: rgba(246,234,255,.7); font-size: 14px; }
+.note { position: absolute; left: 0; top: 0; z-index: 3; max-width: 260px; padding: 8px 11px; border-radius: 8px; background: var(--night); border: 1.5px solid var(--pink); color: var(--ink); font-size: 13px; line-height: 1.3;
+  box-shadow: 0 0 18px rgba(255,63,164,.5); pointer-events: none; opacity: 0; transition: opacity .15s; }
+.note b { display: block; font-size: 13px; color: var(--pink); }
 .note.on { opacity: 1; }
-.fine { position: absolute; left: max(24px, 5vw); bottom: calc(9vh + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: 30ch; color: rgba(244,234,216,.45); font-size: 12px; pointer-events: none; }
-@media (max-width: 640px) { .count, .fine { display: none; } .center { top: 40%; } }
+@media (max-width: 640px) { .center { top: 43%; } .sun { width: 78vw; } .palms { height: 30vh; } }
+@media (prefers-reduced-motion: reduce) { .scan { display: none; } }
 </style>
 </head>
 <body>
 <div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Word%20wall">Get this <span>on your site</span></a></div>
-<p class="hint" id="hint">Hover a dish, or type a craving</p>
+<p class="hint" id="hint">Tap a place or search</p>
 <a class="want" href="/start/?effect=Word%20wall">Want this on your site? Get a free homepage concept →</a>
 
 <div class="stage" id="stage">
-  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="sun"></div>
+  <canvas class="floor" id="floor" aria-hidden="true"></canvas>
+  <svg class="palms l" viewBox="0 0 200 420" fill="currentColor" aria-hidden="true"><path d="M96 420c4-90 6-170 22-262l9 1c-14 90-17 170-19 261z"/><path d="M120 150c-30-30-80-34-118-12 40-6 78 0 112 22zM122 148c-8-40-40-76-82-90 34 22 58 52 72 94zM124 146c14-38 46-62 90-64-40 14-66 38-82 70zM126 150c36-14 70-6 98 22-32-14-62-16-92-10zM118 152c-34 4-62 26-76 62 18-28 44-46 78-54zM124 152c18 18 26 46 22 80-6-30-16-54-30-74z"/><path d="M58 420c2-70 0-130-6-200l8-1c8 70 10 130 8 201z" opacity=".9"/><path d="M54 222c-22-24-58-28-86-10 30-4 58 2 82 16zM56 220c-4-30-26-56-58-66 26 16 44 38 52 68zM58 220c12-28 36-44 68-44-30 10-48 26-60 50zM58 224c26-8 50 0 70 20-24-10-46-12-68-6z" opacity=".9"/></svg>
+  <svg class="palms r" viewBox="0 0 200 420" fill="currentColor" aria-hidden="true"><path d="M96 420c4-90 6-170 22-262l9 1c-14 90-17 170-19 261z"/><path d="M120 150c-30-30-80-34-118-12 40-6 78 0 112 22zM122 148c-8-40-40-76-82-90 34 22 58 52 72 94zM124 146c14-38 46-62 90-64-40 14-66 38-82 70zM126 150c36-14 70-6 98 22-32-14-62-16-92-10zM118 152c-34 4-62 26-76 62 18-28 44-46 78-54zM124 152c18 18 26 46 22 80-6-30-16-54-30-74z"/><path d="M58 420c2-70 0-130-6-200l8-1c8 70 10 130 8 201z" opacity=".9"/><path d="M54 222c-22-24-58-28-86-10 30-4 58 2 82 16zM56 220c-4-30-26-56-58-66 26 16 44 38 52 68zM58 220c12-28 36-44 68-44-30 10-48 26-60 50zM58 224c26-8 50 0 70 20-24-10-46-12-68-6z" opacity=".9"/></svg>
+  <canvas class="wall" id="c" aria-hidden="true"></canvas>
   <div class="pocket"></div>
   <div class="center">
-    <p class="tagline">Casa Brisa · <span id="n">0</span> dishes · made-up restaurant</p>
-    <h1>What are you craving?</h1>
+    <p class="tagline">Miami after dark · <span id="n">0</span> places</p>
+    <h1>Where to<br>tonight?</h1>
     <label class="search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try plantain, pork, guava…" aria-label="Search the menu" aria-controls="res">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try beach, sunset, cafecito…" aria-label="Search Miami places" aria-controls="res">
     </label>
     <ul class="results" id="res" aria-live="polite"></ul>
   </div>
   <div class="note" id="note"></div>
+  <div class="scan"></div>
 </div>
 
 <script>
 (function () {
-  // The whole made-up menu: [name, note, section, popular, extra search words]
-  var MENU = [
-    ['Croquetas de jamón', 'Four, fried to order, with lime mayonnaise', 'To start', 1, 'ham fried'],
-    ['Croquetas de bacalao', 'Salt cod croquetas with garlic aioli', 'To start', 0, 'fish cod'],
-    ['Tostones rellenos', 'Green plantain cups with garlic shrimp', 'To start', 1, 'plantain shrimp'],
-    ['Ceviche del día', 'Local catch, leche de tigre, sweet potato', 'To start', 0, 'fish raw lime'],
-    ['Mariquitas', 'Thin plantain chips with mojo', 'To start', 0, 'plantain chips garlic'],
-    ['Yuca frita', 'Cassava fries with cilantro sauce', 'To start', 0, 'fries cassava vegetarian'],
-    ['Papa rellena', 'Potato ball stuffed with picadillo', 'To start', 0, 'potato beef'],
-    ['Empanadas de picadillo', 'Beef, olives and raisins, two to an order', 'To start', 0, 'beef pastry'],
-    ['Empanadas de pollo', 'Chicken and sofrito', 'To start', 0, 'chicken pastry'],
-    ['Empanadas de guayaba', 'Guava and cheese, sweet and salty', 'To start', 0, 'guava cheese'],
-    ['Bollitos de carita', 'Black-eyed pea fritters', 'To start', 0, 'beans fritters vegetarian'],
-    ['Frituras de malanga', 'Malanga fritters with honey', 'To start', 0, 'fritters vegetarian'],
-    ['Chicharrones', 'Crackling pork belly with lime', 'To start', 0, 'pork'],
-    ['Camarones al ajillo', 'Shrimp in garlic and white wine', 'To start', 1, 'shrimp garlic seafood'],
-    ['Pulpo a la plancha', 'Grilled octopus, potatoes, paprika', 'To start', 0, 'octopus seafood'],
-    ['Coctel de camarones', 'Cold shrimp, Cuban cocktail sauce', 'To start', 0, 'shrimp seafood'],
-    ['Tamal en cazuela', 'Soft corn tamal with pork', 'To start', 0, 'corn pork'],
-    ['Tamal en hoja', 'Corn tamal steamed in the husk', 'To start', 0, 'corn'],
-    ['Pan con tomate', 'Grilled Cuban bread, tomato, olive oil', 'To start', 0, 'bread vegetarian'],
-    ['Aceitunas aliñadas', 'Marinated olives', 'To start', 0, 'olives vegetarian'],
-    ['Sopa de pollo', 'Chicken soup with noodles and lime', 'Soups', 0, 'chicken soup'],
-    ['Caldo gallego', 'White beans, greens, chorizo', 'Soups', 0, 'beans chorizo soup'],
-    ['Potaje de frijoles negros', 'Black bean soup with onion and rice', 'Soups', 1, 'beans soup vegetarian'],
-    ['Ajiaco', 'Root vegetable and meat stew', 'Soups', 0, 'stew beef pork'],
-    ['Sopa de plátano', 'Green plantain soup with crispy chips', 'Soups', 0, 'plantain soup'],
-    ['Crema de malanga', 'Smooth malanga soup', 'Soups', 0, 'soup vegetarian'],
-    ['Pargo entero', 'Whole fried snapper, coconut rice, pickled onion', 'Mains', 1, 'fish snapper fried'],
-    ['Vaca frita', 'Crisped shredded beef, onions, sour orange', 'Mains', 1, 'beef'],
-    ['Lechón asado', 'Twelve-hour pork shoulder with black beans', 'Mains', 1, 'pork roast'],
-    ['Ropa vieja', 'Shredded beef in tomato and peppers', 'Mains', 1, 'beef stew'],
-    ['Picadillo', 'Ground beef, olives, raisins, white rice', 'Mains', 0, 'beef'],
-    ['Arroz con pollo', 'Saffron rice and chicken, peas, peppers', 'Mains', 1, 'chicken rice'],
-    ['Pollo asado', 'Half chicken in mojo, roasted', 'Mains', 0, 'chicken roast'],
-    ['Fricasé de pollo', 'Chicken stewed with potatoes and olives', 'Mains', 0, 'chicken stew'],
-    ['Pollo a la plancha', 'Grilled chicken breast with onions', 'Mains', 0, 'chicken grilled'],
-    ['Bistec de palomilla', 'Thin top sirloin, onions, parsley', 'Mains', 1, 'beef steak'],
-    ['Churrasco', 'Skirt steak with chimichurri', 'Mains', 1, 'beef steak grilled'],
-    ['Bistec empanizado', 'Breaded steak with lime', 'Mains', 0, 'beef steak fried'],
-    ['Masitas de puerco', 'Fried pork chunks with onions', 'Mains', 1, 'pork fried'],
-    ['Chuletas de cerdo', 'Grilled pork chops, mojo', 'Mains', 0, 'pork grilled'],
-    ['Rabo encendido', 'Oxtail braised in red wine', 'Mains', 1, 'beef oxtail stew'],
-    ['Carne con papas', 'Beef and potato stew', 'Mains', 0, 'beef stew'],
-    ['Boliche', 'Pot roast stuffed with chorizo', 'Mains', 0, 'beef roast chorizo'],
-    ['Pescado en salsa verde', 'Catch of the day in herb sauce', 'Mains', 0, 'fish'],
-    ['Camarones enchilados', 'Shrimp in Creole tomato sauce', 'Mains', 1, 'shrimp seafood'],
-    ['Langosta enchilada', 'Lobster in Creole sauce', 'Mains', 0, 'lobster seafood'],
-    ['Paella cubana', 'Saffron rice, shrimp, chicken, chorizo', 'Mains', 0, 'rice seafood chicken'],
-    ['Arroz con mariscos', 'Rice loaded with seafood', 'Mains', 0, 'rice seafood'],
-    ['Bacalao a la vizcaína', 'Salt cod, peppers, tomato', 'Mains', 0, 'fish cod'],
-    ['Pescado a la plancha', 'Grilled fish, lime, garlic', 'Mains', 0, 'fish grilled'],
-    ['Pollo al ajillo', 'Chicken in garlic sauce', 'Mains', 0, 'chicken garlic'],
-    ['Tortilla española', 'Potato and onion omelet', 'Mains', 0, 'eggs potato vegetarian'],
-    ['Huevos a la cubana', 'Fried eggs, rice, plantains', 'Mains', 0, 'eggs breakfast rice plantain'],
-    ['Pisto manchego', 'Stewed vegetables with a fried egg', 'Mains', 0, 'vegetables eggs vegetarian'],
-    ['Sándwich cubano', 'Roast pork, ham, swiss, pickles, mustard', 'Sandwiches', 1, 'pork ham cheese sandwich'],
-    ['Medianoche', 'The Cuban on sweet egg bread', 'Sandwiches', 1, 'pork ham sandwich'],
-    ['Pan con lechón', 'Roast pork, onions, mojo', 'Sandwiches', 1, 'pork sandwich'],
-    ['Pan con bistec', 'Thin steak, potato sticks, onions', 'Sandwiches', 0, 'beef steak sandwich'],
-    ['Frita cubana', 'Spiced burger, shoestring potatoes', 'Sandwiches', 1, 'burger beef'],
-    ['Elena Ruz', 'Turkey, cream cheese, strawberry jam', 'Sandwiches', 0, 'turkey sandwich'],
-    ['Pan con croqueta', 'Croquetas pressed in Cuban bread', 'Sandwiches', 0, 'ham sandwich'],
-    ['Pan con pollo', 'Mojo chicken, onions', 'Sandwiches', 0, 'chicken sandwich'],
-    ['Sándwich de pescado', 'Fried fish, tartar, lettuce', 'Sandwiches', 0, 'fish sandwich'],
-    ['Pan con tortilla', 'Potato omelet sandwich', 'Sandwiches', 0, 'eggs sandwich vegetarian'],
-    ['Maduros', 'Sweet plantains with sea salt', 'Sides', 1, 'plantain sweet vegetarian'],
-    ['Tostones', 'Smashed green plantains, fried twice', 'Sides', 1, 'plantain fried vegetarian'],
-    ['Moros', 'Black beans and rice cooked together', 'Sides', 1, 'rice beans vegetarian'],
-    ['Arroz blanco', 'White rice', 'Sides', 0, 'rice'],
-    ['Frijoles negros', 'Slow black beans', 'Sides', 0, 'beans vegetarian'],
-    ['Congrí', 'Red beans and rice', 'Sides', 0, 'rice beans'],
-    ['Yuca con mojo', 'Boiled cassava, garlic, sour orange', 'Sides', 0, 'cassava garlic vegetarian'],
-    ['Boniato frito', 'Fried Cuban sweet potato', 'Sides', 0, 'sweet potato vegetarian'],
-    ['Ensalada de aguacate', 'Avocado, red onion, olive oil', 'Sides', 0, 'avocado salad vegetarian'],
-    ['Ensalada mixta', 'Lettuce, tomato, onion', 'Sides', 0, 'salad vegetarian'],
-    ['Pan cubano', 'Pressed with butter', 'Sides', 0, 'bread'],
-    ['Papitas fritas', 'Shoestring fries', 'Sides', 0, 'fries potato'],
-    ['Plátano en tentación', 'Plantains baked in syrup and cinnamon', 'Sides', 0, 'plantain sweet'],
-    ['Flan de la casa', "Abuela's recipe, caramel and orange zest", 'Sweets', 1, 'dessert caramel'],
-    ['Tres leches', 'With toasted meringue on top', 'Sweets', 1, 'dessert cake'],
-    ['Pastelito de guayaba', 'Guava and cream cheese, baked today', 'Sweets', 1, 'guava pastry dessert'],
-    ['Pastelito de carne', 'Flaky pastry with picadillo', 'Sweets', 0, 'beef pastry'],
-    ['Arroz con leche', 'Rice pudding, cinnamon', 'Sweets', 0, 'rice dessert'],
-    ['Natilla', 'Cuban custard with cinnamon', 'Sweets', 0, 'dessert custard'],
-    ['Pudín de pan', 'Bread pudding with rum sauce', 'Sweets', 0, 'dessert bread'],
-    ['Buñuelos', 'Anise fritters in syrup', 'Sweets', 0, 'dessert fritters'],
-    ['Churros', 'With chocolate to dip', 'Sweets', 1, 'dessert chocolate fried'],
-    ['Cascos de guayaba', 'Guava shells with white cheese', 'Sweets', 0, 'guava cheese dessert'],
-    ['Torticas de Morón', 'Butter cookies with lime', 'Sweets', 0, 'cookies dessert'],
-    ['Merengues', 'Crisp meringues', 'Sweets', 0, 'dessert'],
-    ['Coquito', 'Coconut and sugar candy', 'Sweets', 0, 'coconut dessert'],
-    ['Helado de mamey', 'Mamey ice cream', 'Sweets', 0, 'ice cream dessert'],
-    ['Cafecito', 'Sweet Cuban espresso', 'Coffee', 1, 'coffee espresso'],
-    ['Cortadito', 'Espresso with steamed milk', 'Coffee', 1, 'coffee'],
-    ['Colada', 'Cafecito to share, with little cups', 'Coffee', 1, 'coffee share'],
-    ['Café con leche', 'Big, milky, with toast', 'Coffee', 1, 'coffee breakfast'],
-    ['Café bombón', 'Espresso and condensed milk', 'Coffee', 0, 'coffee sweet'],
-    ['Batido de mamey', 'Mamey milkshake', 'Drinks', 1, 'shake fruit'],
-    ['Batido de mango', 'Mango milkshake', 'Drinks', 0, 'shake mango fruit'],
-    ['Batido de guanábana', 'Soursop milkshake', 'Drinks', 0, 'shake fruit'],
-    ['Batido de trigo', 'Puffed wheat shake', 'Drinks', 0, 'shake'],
-    ['Jugo de guayaba', 'Fresh guava juice', 'Drinks', 0, 'guava juice'],
-    ['Guarapo', 'Fresh-pressed sugarcane', 'Drinks', 0, 'sugarcane juice'],
-    ['Limonada', 'Fresh lime, cane sugar', 'Drinks', 0, 'lime lemonade'],
-    ['Malta', 'Malt soda', 'Drinks', 0, 'soda'],
-    ['Materva', 'Yerba mate soda', 'Drinks', 0, 'soda'],
-    ['Jupiña', 'Pineapple soda', 'Drinks', 0, 'soda pineapple'],
-    ['Mojito', 'Rum, mint, lime, soda', 'Bar', 1, 'cocktail rum mint'],
-    ['Daiquirí', 'Rum, lime, sugar, shaken cold', 'Bar', 0, 'cocktail rum'],
-    ['Cuba libre', 'Rum, cola, lime', 'Bar', 0, 'cocktail rum'],
-    ['Presidente', 'Rum, vermouth, orange', 'Bar', 0, 'cocktail rum'],
-    ['Sangría', 'Red wine and fruit, by the pitcher', 'Bar', 0, 'wine'],
-    ['Cerveza fría', 'Ask for what is cold today', 'Bar', 0, 'beer']
-  ];
+  // Miami places: [name, note, kind, popular, extra search words]
+  var MENU = [["South Beach", "Pastel lifeguard towers and the Atlantic", "Beaches", 1, "sobe sand ocean swim"],
+    ["Lummus Park", "Volleyball, palms and the Ocean Drive strip", "Beaches", 0, "beach sand park"],
+    ["Haulover Beach", "Wide sand, kites and the inlet", "Beaches", 0, "sand ocean swim"],
+    ["Crandon Park", "Calm water and a mangrove trail on Key Biscayne", "Beaches", 1, "beach swim family"],
+    ["Bill Baggs Cape Florida", "The old lighthouse at the tip of the key", "Beaches", 1, "lighthouse beach sunset"],
+    ["Virginia Key", "Quiet beach and bike trails across the causeway", "Beaches", 0, "sand bike"],
+    ["Sunny Isles", "Towers right on the sand", "Beaches", 0, "beach ocean"],
+    ["Surfside", "Small-town beach just north of Miami Beach", "Beaches", 0, "sand quiet"],
+    ["Mid-Beach", "The boardwalk stretch past the big hotels", "Beaches", 0, "sand boardwalk"],
+    ["North Beach", "Laid-back sand and the bandshell", "Beaches", 0, "sand music"],
+    ["Matheson Hammock", "A lagoon pool facing the bay", "Beaches", 0, "swim family bay"],
+    ["Hobie Beach", "Windsurfers off the Rickenbacker", "Beaches", 0, "wind water"],
+    ["Venetian Pool", "A swimming hole carved out of coral rock", "Beaches", 1, "swim pool coral gables"],
+    ["Little Havana", "Domino tables, cigars and Calle Ocho", "Neighborhoods", 1, "cuban culture cafecito"],
+    ["Wynwood", "Warehouses covered in murals", "Neighborhoods", 1, "art murals walls"],
+    ["Brickell", "Glass towers and rooftop bars", "Neighborhoods", 1, "downtown night towers"],
+    ["Coconut Grove", "Old banyans and sailboats on the bay", "Neighborhoods", 1, "grove bay trees"],
+    ["Coral Gables", "Mediterranean streets and big fountains", "Neighborhoods", 1, "gables city beautiful"],
+    ["Little Haiti", "Bright storefronts and live konpa", "Neighborhoods", 0, "haitian music culture"],
+    ["Design District", "Fashion houses and public art", "Neighborhoods", 0, "shopping art"],
+    ["Edgewater", "Bay views just north of downtown", "Neighborhoods", 0, "bay"],
+    ["Midtown", "Shops and restaurants under one grid", "Neighborhoods", 0, "shopping"],
+    ["Downtown", "Bayfront parks and the arena", "Neighborhoods", 0, "city center"],
+    ["Allapattah", "Mango trees and a growing art scene", "Neighborhoods", 0, "art"],
+    ["Overtown", "Historic Black Miami and the Lyric Theater", "Neighborhoods", 0, "history music"],
+    ["Hialeah", "Cuban bakeries and the old racetrack", "Neighborhoods", 0, "cuban"],
+    ["Doral", "Golf and the airport side of town", "Neighborhoods", 0, "golf"],
+    ["Key Biscayne", "An island village across the causeway", "Neighborhoods", 1, "island bike beach"],
+    ["Miami Shores", "Quiet streets and old Florida homes", "Neighborhoods", 0, "quiet"],
+    ["North Miami", "The Museum of Contemporary Art and Biscayne Blvd", "Neighborhoods", 0, "art"],
+    ["Kendall", "Strip malls, schools and family dinners", "Neighborhoods", 0, "family"],
+    ["Homestead", "Farms and the road to the Keys", "Neighborhoods", 0, "farm drive"],
+    ["Upper Eastside", "MiMo motels on Biscayne Boulevard", "Neighborhoods", 0, "mimo motel"],
+    ["Brickell Key", "A small island of towers and a park", "Neighborhoods", 0, "island walk"],
+    ["Fisher Island", "Reachable only by boat", "Neighborhoods", 0, "island boat"],
+    ["Star Island", "Mansions you see from the water", "Neighborhoods", 0, "boat mansions"],
+    ["Bal Harbour", "Shopping by the sea", "Neighborhoods", 0, "shopping"],
+    ["Little River", "Workshops, studios and breweries", "Neighborhoods", 0, "beer art"],
+    ["Westchester", "Cuban suburb with great bakeries", "Neighborhoods", 0, "cuban bakery"],
+    ["Ocean Drive", "Neon on Art Deco, all night", "Landmarks", 1, "neon art deco night cars"],
+    ["Calle Ocho", "Eighth Street, the heart of Little Havana", "Landmarks", 1, "little havana cuban"],
+    ["Collins Avenue", "The long hotel strip of Miami Beach", "Landmarks", 0, "hotels drive"],
+    ["Lincoln Road", "A palm-lined walking street", "Landmarks", 0, "walk shopping"],
+    ["Española Way", "A tiny Spanish-style street with lights", "Landmarks", 0, "walk dinner"],
+    ["Biscayne Boulevard", "From downtown north along the bay", "Landmarks", 0, "drive"],
+    ["Rickenbacker Causeway", "The bridge to Key Biscayne, best at sunset", "Landmarks", 1, "sunset bike drive bridge"],
+    ["MacArthur Causeway", "Cruise ships on one side, the skyline on the other", "Landmarks", 0, "drive sunset bridge"],
+    ["Venetian Causeway", "Low bridges hopping between islands", "Landmarks", 0, "bike walk bridge"],
+    ["Freedom Tower", "The Ellis Island of the South", "Landmarks", 0, "history"],
+    ["Vizcaya", "An Italian-style villa and gardens on the bay", "Landmarks", 1, "gardens history"],
+    ["Coral Castle", "Built alone from tons of coral rock", "Landmarks", 0, "weird history"],
+    ["Art Deco District", "Hundreds of pastel buildings from the 1930s", "Landmarks", 1, "art deco history"],
+    ["Domino Park", "Old-timers playing dominoes on Calle Ocho", "Landmarks", 0, "little havana cuban"],
+    ["Miami Tower", "The skyline building that changes color", "Landmarks", 0, "lights downtown"],
+    ["Biltmore Hotel tower", "A landmark tower over Coral Gables", "Landmarks", 0, "history gables"],
+    ["Stiltsville", "Houses on stilts in the middle of the bay", "Landmarks", 0, "boat history"],
+    ["Port of Miami", "Cruise ships leaving at sunset", "Landmarks", 0, "cruise boat"],
+    ["Bayside", "Boats and music on the downtown bay", "Landmarks", 0, "boat music"],
+    ["Brickell Bridge", "The bronze warrior over the river", "Landmarks", 0, "bridge"],
+    ["Wynwood Walls", "The mural park that started it all", "Landmarks", 1, "art murals"],
+    ["Miami Beach Boardwalk", "Miles of path behind the dunes", "Landmarks", 0, "walk bike run"],
+    ["South Pointe Pier", "Fishing and the best view of the inlet", "Landmarks", 1, "sunset pier walk"],
+    ["Government Cut", "Where the cruise ships slide out to sea", "Landmarks", 0, "boats"],
+    ["Pérez Art Museum", "Hanging gardens and art on the bay", "Culture", 1, "pamm museum art"],
+    ["Frost Science", "Planetarium and a giant aquarium", "Culture", 0, "museum science family"],
+    ["The Bass", "Contemporary art in South Beach", "Culture", 0, "museum art"],
+    ["Wolfsonian", "Design and propaganda in Art Deco land", "Culture", 0, "museum design"],
+    ["Adrienne Arsht Center", "Opera, ballet and Broadway shows", "Culture", 0, "theater music"],
+    ["New World Center", "Free concerts projected outdoors", "Culture", 1, "music concert free"],
+    ["Jewish Museum of Florida", "Two old synagogues in South Beach", "Culture", 0, "museum history"],
+    ["HistoryMiami", "How the city came to be", "Culture", 0, "museum history"],
+    ["Lowe Art Museum", "Art on the university campus", "Culture", 0, "museum"],
+    ["Little Haiti Cultural Center", "Art, dance and Caribbean markets", "Culture", 0, "haitian"],
+    ["Tower Theater", "Classic cinema on Calle Ocho", "Culture", 0, "movies"],
+    ["Colony Theatre", "A 1935 stage on Lincoln Road", "Culture", 0, "theater"],
+    ["Fillmore Miami Beach", "Concerts in an old Jackie Gleason hall", "Culture", 0, "music concert"],
+    ["ICA Miami", "Free contemporary art in the Design District", "Culture", 0, "museum art free"],
+    ["Everglades", "Airboats, gators and sawgrass", "Outdoors", 1, "nature alligator"],
+    ["Biscayne National Park", "A park that is 95 percent water", "Outdoors", 0, "boat snorkel"],
+    ["Fairchild Garden", "Tropical plants and butterflies", "Outdoors", 1, "garden nature"],
+    ["Bayfront Park", "Concerts and the bay downtown", "Outdoors", 0, "park music"],
+    ["Maurice Gibb Park", "Paddleboards on the bay", "Outdoors", 0, "water paddle"],
+    ["Oleta River", "Mangrove kayaking and mountain bikes", "Outdoors", 0, "kayak bike nature"],
+    ["Shark Valley", "A tram loop full of alligators", "Outdoors", 0, "everglades gators bike"],
+    ["Zoo Miami", "Open habitats on the south end", "Outdoors", 0, "animals family"],
+    ["Jungle Island", "Parrots and lemurs on Watson Island", "Outdoors", 0, "animals family"],
+    ["Simpson Park", "A slice of old hardwood forest", "Outdoors", 0, "nature walk"],
+    ["Peacock Park", "Open lawn on the Grove waterfront", "Outdoors", 0, "park"],
+    ["Morningside Park", "Bay breezes and tennis", "Outdoors", 0, "park"],
+    ["Snapper Creek", "Paddling through quiet canals", "Outdoors", 0, "kayak"],
+    ["Deering Estate", "Old houses and a nature preserve", "Outdoors", 0, "history nature"],
+    ["The Underline", "A park growing under the Metrorail", "Outdoors", 0, "walk bike"],
+    ["Margaret Pace Park", "Sunsets over the bay", "Outdoors", 0, "sunset park"],
+    ["Rooftop bars in Brickell", "Cocktails forty floors up", "Night", 1, "drinks night view"],
+    ["Salsa on Calle Ocho", "Live bands and dancing in Little Havana", "Night", 1, "dance music cuban"],
+    ["Neon on Collins", "Hotel signs lighting up after sunset", "Night", 0, "neon night"],
+    ["Wynwood after dark", "Music spilling out of warehouses", "Night", 0, "music night art"],
+    ["Art Basel week", "The whole city becomes a gallery in December", "Night", 1, "art december parties"],
+    ["Calle Ocho Festival", "The biggest street party of the year", "Night", 0, "festival music cuban"],
+    ["Moonlit boat rides", "The skyline from Biscayne Bay", "Night", 0, "boat night"],
+    ["Jazz in the Grove", "Small rooms and late sets", "Night", 0, "music jazz"],
+    ["Cafecito windows", "A ventanita on every corner", "Eat", 1, "coffee cuban cafecito"],
+    ["Stone crab season", "October to May, claws with mustard sauce", "Eat", 1, "seafood crab"],
+    ["Cuban sandwich", "Pressed until crisp", "Eat", 1, "food cuban sandwich"],
+    ["Pastelitos", "Guava and cheese, still warm", "Eat", 0, "bakery guava cuban"],
+    ["Haitian griot", "Fried pork with pikliz", "Eat", 0, "food haitian"],
+    ["Key lime pie", "Tart, cold and a little sweet", "Eat", 0, "dessert"],
+    ["Mango season", "Every backyard tree in June", "Eat", 0, "fruit summer"],
+    ["Fritas", "Cuban burgers with shoestring potatoes", "Eat", 0, "food cuban burger"],
+    ["Food trucks in Wynwood", "Something new every weekend", "Eat", 0, "food"],
+    ["Sunset at Monty Trainer Park", "Watching the bay turn pink", "Outdoors", 0, "sunset"]];
   var stage = document.getElementById('stage'), cv = document.getElementById('c'), g = cv.getContext('2d');
   var q = document.getElementById('q'), res = document.getElementById('res'), note = document.getElementById('note');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -222,7 +233,7 @@ html, body { height: 100%; overflow: hidden; background: var(--wine); }
     list.sort(function (a, b) { return MENU[b][3] - MENU[a][3]; });
     res.innerHTML = list.length ? list.slice(0, 5).map(function (i) { var d = MENU[i]; return '<li><span><b>' + d[0] + '</b><small>' + d[1] + '</small></span><i>' + d[2] + '</i></li>'; }).join('')
       + (list.length > 5 ? '<li><small>+ ' + (list.length - 5) + ' more glowing on the wall</small></li>' : '')
-      : '<li class="none">Nothing called that tonight. Try rice, pork or guava.</li>';
+      : '<li class="none">Nothing by that name. Try beach, art or sunset.</li>';
     res.classList.add('on');
     document.getElementById('hint').classList.add('gone');
   }
@@ -253,8 +264,9 @@ html, body { height: 100%; overflow: hidden; background: var(--wine); }
           if (wd.m === hover) target = 1;
           wd.a += (target - wd.a) * 0.12;
           var al = (x + wd.w > cL && x < cR && y > cT && y < cB) ? wd.a * 0.3 : wd.a;
-          g.fillStyle = (hit || wd.m === hover) ? 'rgba(217,178,106,' + al.toFixed(3) + ')' : 'rgba(244,234,216,' + al.toFixed(3) + ')';
-          g.fillText(MENU[wd.m][0], x, y);
+          var glow = hit || wd.m === hover; g.fillStyle = wd.m === hover ? 'rgba(255,63,164,' + al.toFixed(3) + ')' : hit ? 'rgba(70,242,255,' + al.toFixed(3) + ')' : 'rgba(246,234,255,' + al.toFixed(3) + ')';
+          g.shadowBlur = glow ? 14 : 0; g.shadowColor = wd.m === hover ? '#ff3fa4' : '#46f2ff';
+          g.fillText(MENU[wd.m][0], x, y); g.shadowBlur = 0;
         }
       }
     }
@@ -271,7 +283,22 @@ html, body { height: 100%; overflow: hidden; background: var(--wine); }
     }
     requestAnimationFrame(frame);
   }
-  addEventListener('resize', layout); layout(); requestAnimationFrame(frame);
+  // retro grid floor running toward the viewer
+  var fl = document.getElementById('floor'), fg = fl.getContext('2d'), gz = 0;
+  function floor(t) {
+    var fw = fl.clientWidth, fh = fl.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    if (fl.width !== Math.round(fw * d)) { fl.width = Math.round(fw * d); fl.height = Math.round(fh * d); }
+    fg.setTransform(d, 0, 0, d, 0, 0); fg.clearRect(0, 0, fw, fh);
+    var gr = fg.createLinearGradient(0, 0, 0, fh); gr.addColorStop(0, '#2a0b4a'); gr.addColorStop(1, '#0b0620'); fg.fillStyle = gr; fg.fillRect(0, 0, fw, fh);
+    fg.strokeStyle = 'rgba(255,63,164,.75)'; fg.lineWidth = 1.2; fg.shadowBlur = 8; fg.shadowColor = '#ff3fa4';
+    var cx = fw / 2; fg.beginPath();
+    for (var i = -24; i <= 24; i++) { fg.moveTo(cx + i * 14, 0); fg.lineTo(cx + i * fw * 0.16, fh); }
+    if (!reduce) gz = (gz + 0.006) % 1;
+    for (var k = 0; k < 12; k++) { var z = (k + gz) / 12, y = fh * z * z; fg.moveTo(0, y); fg.lineTo(fw, y); }
+    fg.stroke(); fg.shadowBlur = 0;
+    requestAnimationFrame(floor);
+  }
+  addEventListener('resize', layout); layout(); requestAnimationFrame(frame); requestAnimationFrame(floor);
 })();
 </script>
 <script src="fx.js" data-effect="Word wall"></script>
