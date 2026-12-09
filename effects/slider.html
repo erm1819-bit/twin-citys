@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before and after · Twin Citys effects</title>
+<meta name="description" content="Drag one line across a kitchen remodel: the old kitchen on one side, the finished one on the other, shot from the same spot.">
+<link rel="canonical" href="https://twincitys.net/effects/slider.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #1b2a38; --paper: #f3efe7; --brass: #b98a3e; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); }
+.frame { position: fixed; inset: 0; overflow: hidden; touch-action: pan-y; background: #d8d2c4; --p: 50%; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; pointer-events: none; }
+#after { clip-path: inset(0 0 0 var(--p)); }
+.line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(27,42,56,.25), 0 0 24px rgba(0,0,0,.35); pointer-events: none; }
+.grip { position: absolute; top: 56%; left: var(--p); width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.35); display: grid; place-items: center; pointer-events: none; color: var(--ink); }
+.grip svg { width: 26px; height: 26px; }
+.tagx { position: absolute; top: calc(78px + env(safe-area-inset-top, 0px)); padding: 7px 12px; border-radius: 999px; font: 600 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; background: rgba(27,42,56,.82); color: #fff; pointer-events: none; transition: opacity .25s; }
+.tagx.b { left: max(16px, 3vw); } .tagx.a { right: max(16px, 3vw); background: rgba(255,255,255,.92); color: var(--ink); }
+.frame input { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: ew-resize; }
+.frame input:focus-visible ~ .grip { outline: 3px solid var(--brass); outline-offset: 3px; }
+.card { position: fixed; z-index: 4; left: max(20px, 4vw); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); max-width: min(390px, calc(100% - 40px)); padding: 20px 22px; border-radius: 16px; background: rgba(243,239,231,.96); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.card .k { margin: 0 0 8px; font: 600 10.5px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--brass); }
+.card h1 { margin: 0; font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; }
+.card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #4a5560; }
+.card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.card li { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(27,42,56,.25); font-size: 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 14px/1 inherit; text-decoration: none; }
+.btn:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .frame { bottom: auto; height: 56svh; } .frame img { object-position: 38% 50%; } .grip { top: 60%; width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .card { position: fixed; left: 0; right: 0; bottom: 0; top: 56svh; max-width: none; border-radius: 0; box-shadow: none; padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--paper); overflow: auto; }
+  .card p { font-size: 14px; } .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Before%20and%20after">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Drag the line</p>
+<a class="want" href="/start/?effect=Before%20and%20after">Want this on your site? Get a free homepage concept →</a>
+
+<div class="frame" id="frame">
+  <img id="before" src="media/slider/before.webp" alt="Before: a dated kitchen with orange oak cabinets, beige counters and almond appliances">
+  <img id="after" src="media/slider/after.webp" alt="After: the same kitchen with navy cabinets, white quartz counters, brass handles and stainless appliances">
+  <span class="tagx b" id="tb">Before</span><span class="tagx a" id="ta">After</span>
+  <div class="line"></div>
+  <input type="range" id="rng" min="0" max="100" value="50" step="0.5" aria-label="Slide between the before and after photos">
+  <div class="grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+</div>
+<div class="card">
+  <p class="k">Obra Nueva Remodeling · made-up company</p>
+  <h1>Same kitchen. Drag to see it.</h1>
+  <p>People believe a remodel when they can pull the line across it themselves. One photo before, one after, taken from the same spot.</p>
+  <ul><li>New cabinets</li><li>Quartz counters</li><li>Tile to the ceiling</li><li>Wood floor</li></ul>
+  <a class="btn" href="/start/?effect=Before%20and%20after">I want this on my site&nbsp;→</a>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById('frame'), rng = document.getElementById('rng'), tb = document.getElementById('tb'), ta = document.getElementById('ta'), hint = document.getElementById('hint');
+  var p = 50, idle = true, drag = false, t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(v, fromInput) { p = Math.min(100, Math.max(0, v)); f.style.setProperty('--p', p + '%'); if (!fromInput) rng.value = p; tb.style.opacity = p < 12 ? 0 : 1; ta.style.opacity = p > 88 ? 0 : 1; }
+  function at(e) { var r = f.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+  function touch() { idle = false; if (hint) hint.classList.add('gone'); }
+  f.addEventListener('pointerdown', function (e) { if (e.target === rng) { touch(); return; } drag = true; touch(); try { f.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
+  f.addEventListener('pointermove', function (e) { if (drag) at(e); });
+  ['pointerup', 'pointercancel'].forEach(function (n) { f.addEventListener(n, function () { drag = false; }); });
+  rng.addEventListener('input', function () { touch(); set(+rng.value, true); });
+  // until someone grabs it, the line sweeps by itself so the idea is obvious
+  function sweep(t) { if (!idle) return; var k = (t - t0) / 1000; set(50 + 30 * Math.sin(k * 0.9)); requestAnimationFrame(sweep); }
+  set(50); if (!reduce) requestAnimationFrame(sweep);
+})();
+</script>
+<script src="fx.js" data-effect="Before and after"></script>
+</body>
+</html>

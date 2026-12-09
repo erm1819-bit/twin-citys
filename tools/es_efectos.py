@@ -6,16 +6,16 @@ import re, pathlib
 PAIRS = [
     ('<html lang="en">', '<html lang="es">'),
     ('<title>Twin Citys Effects Gallery</title>', '<title>Galería de efectos web · Twin Citys</title>'),
-    ('content="Twenty website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone."',
-     'content="Veinte efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono."'),
+    ('content="Twenty-one website effects Twin Citys builds for Miami businesses. Watch each one, then tap to try it on your own phone."',
+     'content="Veintiún efectos para páginas web que Twin Citys hace para negocios en Miami. Mira cada uno y tócalo para probarlo en tu teléfono."'),
     ('<link rel="canonical" href="https://twincitys.net/effects/">', '<link rel="canonical" href="https://twincitys.net/es/efectos/">'),
     ('content="Website effects you can try · Twin Citys"', 'content="Efectos web que puedes probar · Twin Citys"'),
-    ('content="Scroll, drag, tap and throw. Twenty effects we build for Miami businesses."', 'content="Desliza, arrastra y toca. Veinte efectos que hacemos para negocios en Miami."'),
+    ('content="Scroll, drag, tap and throw. Twenty-one effects we build for Miami businesses."', 'content="Desliza, arrastra y toca. Veintiún efectos que hacemos para negocios en Miami."'),
     ('<meta property="og:url" content="https://twincitys.net/effects/">', '<meta property="og:url" content="https://twincitys.net/es/efectos/">'),
     ('<a class="brand" href="https://twincitys.net/">', '<a class="brand" href="/es/">'),
     ('<nav aria-label="Site"><a href="https://twincitys.net/services/websites/">Websites</a><a href="https://twincitys.net/#work">Work</a><a href="/es/efectos/" hreflang="es" lang="es">Español</a><a class="cta" href="/start/">Start a project</a></nav>',
      '<nav aria-label="Sitio"><a href="/es/servicios/paginas-web/">Páginas web</a><a href="/es/#work">Trabajos</a><a href="/effects/" hreflang="en" lang="en">English</a><a class="cta" href="/es/empezar/">Empezar</a></nav>'),
-    ('<p class="label">Effects gallery</p><h1>Twenty things your website could do.</h1>', '<p class="label">Galería de efectos</p><h1>Veinte cosas que tu página web puede hacer.</h1>'),
+    ('<p class="label">Effects gallery</p><h1>Twenty-one things your website could do.</h1>', '<p class="label">Galería de efectos</p><h1>Veintiuna cosas que tu página web puede hacer.</h1>'),
     ('Tap any one to try it yourself. Every site we build gets one moment like these. Everything else stays fast and simple, so your phone number and booking button are always one tap away.',
      'Toca cualquiera para probarlo. Cada página que hacemos lleva un momento como estos. Todo lo demás se queda rápido y simple, para que tu teléfono y tu botón de reservar estén siempre a un toque.'),
     ('Which one would you put on your site? Tap one to try it, then hit <b>Want this one?</b>', '¿Cuál pondrías en tu página? Toca uno para probarlo y luego dale a <b>Quiero este</b>.'),
@@ -50,6 +50,7 @@ TILES = {  # English name -> (Spanish name, Spanish line)
     'Word wall': ('Muro de palabras', 'Todo lo que ofreces pasa detrás de un buscador; escribe y se ilumina.'),
     'Exploded view': ('Vista por dentro', 'Cada pieza sale flotando con su nombre y luego todo vuelve a su lugar.'),
     'X-ray lens': ('Lente de rayos X', 'Pasa una lente por la pared y mira las tuberías y los cables que hay detrás.'),
+    'Before and after': ('Antes y después', 'Arrastra una línea sobre el trabajo: lo viejo de un lado, lo terminado del otro.'),
     'Reviews wall': ('Muro de reseñas', 'Tus reseñas de Google pasan solas; toca una para leerla.'),
 }
 
