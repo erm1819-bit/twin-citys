@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X-ray lens · Twin Citys effects</title>
+<meta name="description" content="Move a lens over a finished bathroom and see the pipes, drains and wiring behind the wall. One tap opens the whole wall.">
+<link rel="canonical" href="https://twincitys.net/effects/xray.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #10202b; --paper: #f4f7f6; --teal: #0e8f8a; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { height: 100%; overflow: hidden; background: #1a2226; }
+.stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: none; }
+.stage img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+#open { clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%)); transition: clip-path .7s cubic-bezier(.2,.7,.2,1); }
+.moving #open { transition: none; }
+.ring { position: absolute; left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: calc(var(--x) - var(--r)) calc(var(--y) - var(--r)); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(16,32,43,.5), 0 10px 40px rgba(0,0,0,.35), inset 0 0 30px rgba(14,143,138,.35); pointer-events: none; transition: opacity .3s; }
+.ring::after { content: ""; position: absolute; left: 85.4%; top: 85.4%; width: 32%; height: 8%; margin-top: -4%; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px rgba(16,32,43,.5); rotate: 45deg; transform-origin: left center; }
+.full .ring { opacity: 0; }
+.card { position: absolute; z-index: 4; left: max(20px, 4vw); top: calc(84px + env(safe-area-inset-top, 0px)); max-width: min(380px, calc(100% - 40px)); padding: 20px 22px; border-radius: 16px; background: rgba(244,247,246,.95); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.3); cursor: auto; }
+.card .k { margin: 0 0 8px; font: 600 10.5px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--teal); }
+.card h1 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.02; }
+.card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #3b4b55; }
+.card .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font: 600 14px/1 inherit; text-decoration: none; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.pin { position: absolute; z-index: 3; left: 0; top: 0; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.full .pin { opacity: 1; }
+.pin i { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.3), 0 2px 8px rgba(0,0,0,.5); }
+.pin span { position: absolute; left: 16px; top: -13px; white-space: nowrap; padding: 6px 10px; border-radius: 8px; background: rgba(16,32,43,.9); color: #fff; font-size: 12.5px; font-weight: 600; }
+.pin.l span { left: auto; right: 16px; }
+@media (max-width: 640px) { .card { left: 14px; right: 14px; top: calc(66px + env(safe-area-inset-top, 0px)); max-width: none; padding: 16px 18px; } .card p { font-size: 13.5px; } .pin span { font-size: 11px; padding: 5px 8px; } }
+@media (hover: none) { .stage { cursor: auto; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=X-ray%20lens">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Move over the wall</p>
+<a class="want top" href="/start/?effect=X-ray%20lens" style="opacity:0;pointer-events:none">Want this on your site? Get a free homepage concept →</a>
+
+<div class="stage" id="stage">
+  <img id="fin" src="media/xray/wall_finished.webp" alt="A finished bathroom wall with a vanity, round mirror and toilet">
+  <img id="open" src="media/xray/wall_open.webp" alt="The same wall opened up: studs, red and blue water lines, white drain pipes and yellow wiring">
+  <div class="ring" aria-hidden="true"></div>
+  <div id="pins" aria-hidden="true"></div>
+  <div class="card">
+    <p class="k">Marea Plumbing · made-up company</p>
+    <h1>See behind the wall.</h1>
+    <p>Most of what a plumber fixes, you never see. Move the lens over the wall, or open the whole thing.</p>
+    <div class="row"><button class="btn" id="toggle" type="button" aria-pressed="false">Open the wall</button><a class="btn ghost" href="/start/?effect=X-ray%20lens">I want this</a></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var IW = 1600, IH = 1000;
+  // what the pins point at in the open wall (0-1 of the picture)
+  var PINS = [["Hot water",0.353,0.9,1],["Cold water",0.56,0.862,0],["Drain",0.45,0.738,0],["Vent pipe",0.518,0.43,0],["Wiring",0.615,0.3,0],["Insulation",0.72,0.62,1]];
+  var st = document.getElementById('stage'), fin = document.getElementById('fin'), op = document.getElementById('open'), tog = document.getElementById('toggle'), hint = document.getElementById('hint');
+  var pins = PINS.map(function (p) { var d = document.createElement('div'); d.className = 'pin' + (p[3] ? ' l' : ''); d.innerHTML = '<i></i><span>' + p[0] + '</span>'; document.getElementById('pins').appendChild(d); return d; });
+  var W, H, geo, full = false, x, y, R, idle = true, t0 = performance.now(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() {
+    W = st.clientWidth; H = st.clientHeight; var band = W / H < 0.9, s = band ? W / (IW * 0.58) : Math.max(W / IW, H / IH), w = IW * s, h = IH * s;
+    geo = band ? { x: W / 2 - 0.46 * w, y: Math.max(H - h - 20, H * 0.36), w: w, h: h } : { x: (W - w) / 2, y: Math.min(0, Math.max(H - h, (H - h) * 0.7)), w: w, h: h };
+    [fin, op].forEach(function (im) { im.style.width = w + 'px'; im.style.height = h + 'px'; im.style.transform = 'translate(' + geo.x + 'px,' + geo.y + 'px)'; });
+    pins.forEach(function (d, i) { d.style.transform = 'translate(' + (geo.x + PINS[i][1] * w) + 'px,' + (geo.y + PINS[i][2] * h) + 'px)'; });
+    R = Math.max(90, Math.min(W, H) * 0.19); if (x == null || idle) { x = geo.x + w * 0.42; y = geo.y + h * 0.7; } set();
+  }
+  function set() {
+    var r = full ? Math.hypot(W, H) : R;
+    st.style.setProperty('--r', r + 'px'); st.style.setProperty('--x', x + 'px'); st.style.setProperty('--y', y + 'px');
+    // the open picture is clipped in its own box, so give it the lens position in picture space
+    op.style.setProperty('--x', (x - geo.x) + 'px'); op.style.setProperty('--y', (y - geo.y) + 'px');
+  }
+  function move(e) { if (!e.clientX && !e.clientY) return; idle = false; st.classList.add('moving'); x = e.clientX; y = e.clientY; set(); hint.classList.add('gone'); }
+  st.addEventListener('pointermove', move); st.addEventListener('pointerdown', function (e) { if (!e.target.closest('.card')) move(e); });
+  tog.addEventListener('click', function () { full = !full; idle = false; st.classList.remove('moving'); st.classList.toggle('full', full); tog.textContent = full ? 'Close the wall' : 'Open the wall'; tog.setAttribute('aria-pressed', full); hint.classList.add('gone'); set(); });
+  // until someone touches it, the lens drifts by itself so the idea is obvious
+  function drift(t) { if (idle && !reduce) { var k = (t - t0) / 1000; x = geo.x + geo.w * (0.42 + 0.13 * Math.sin(k * 0.6)); y = geo.y + geo.h * (0.62 + 0.2 * Math.sin(k * 0.9 + 1)); st.classList.add('moving'); set(); requestAnimationFrame(drift); } }
+  addEventListener('resize', size); size(); requestAnimationFrame(drift);
+})();
+</script>
+<script src="fx.js" data-effect="X-ray lens"></script>
+</body>
+</html>

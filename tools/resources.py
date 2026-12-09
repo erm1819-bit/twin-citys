@@ -110,8 +110,8 @@ SECTIONS = [
              'Works out the most you can pay for a lead before your ads start losing money.',
              'Calcula lo máximo que puedes pagar por un cliente antes de que tus anuncios pierdan dinero.', '', ''),
             ('Website effects gallery', '/effects/|/es/efectos/',
-             'Nineteen things a website can do, like a menu that turns its pages. Tap any one to try it on your phone.',
-             'Diecinueve cosas que una página web puede hacer, como un menú que pasa sus páginas. Toca cualquiera para probarla en tu teléfono.', '', ''),
+             'Twenty things a website can do, like a menu that turns its pages. Tap any one to try it on your phone.',
+             'Veinte cosas que una página web puede hacer, como un menú que pasa sus páginas. Toca cualquiera para probarla en tu teléfono.', '', ''),
         ],
     },
 ]
