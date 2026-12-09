@@ -110,6 +110,8 @@ body { background: var(--navy); }
 .cutpage i { display: block; margin-top: 10px; font: 600 11px/1 var(--mono); font-style: normal; letter-spacing: .32em; text-transform: uppercase; }
 .shade { background: linear-gradient(90deg, rgba(20,32,47,.5) 0%, rgba(20,32,47,.16) 40%, rgba(20,32,47,0) 62%), linear-gradient(rgba(20,32,47,0) 66%, rgba(20,32,47,.55) 100%); }
 @media (max-width: 640px) { .line.hero { right: 20px; left: 20px; text-align: center; top: 40%; } .line.hero .b { display: block; margin: 16px auto 0; } }
+.stage #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.crest .go { visibility: hidden; } .live .crest .go, .crest.nolive .go { visibility: visible; }
 </style>
 </head>
 <body>
@@ -128,6 +130,7 @@ body { background: var(--navy); }
 <div class="track" id="track">
   <div class="stage" id="stage">
     <canvas id="cv" role="img" aria-label="Scroll to walk through a made-up Art Deco hotel in Miami Beach: the causeway, the arrival, the lobby, the pool, dinner on the terrace, the beach and the sunset"></canvas>
+    <img id="still" alt="" hidden>
     <div class="shade"></div>
 
     <nav class="nav" aria-label="Hotel">
@@ -160,9 +163,13 @@ body { background: var(--navy); }
   </div>
 </div>
 
-<script>
-(function () {
-  // One camera walk through one 3D hotel, rendered to frames. Scroll plays the frames; words appear only where the camera rests.
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<script type="module">
+// A live 3D hotel. The model loads once; scroll moves one camera along a curve through it (position curve + look-at curve).
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/three/loaders/GLTFLoader.js';
+import { DRACOLoader } from './vendor/three/loaders/DRACOLoader.js';
+import { RoomEnvironment } from './vendor/three/environments/RoomEnvironment.js';
   var PATH = {"n": 518, "cut": 135, "stops": [{"name": "Arrive", "frame": 38, "hold": 16}, {"name": "Your car", "frame": 94, "hold": 14}, {"name": "The hotel", "frame": 159, "hold": 16}, {"name": "Lobby", "frame": 229, "hold": 16}, {"name": "Pool", "frame": 295, "hold": 16}, {"name": "Rooftop", "frame": 375, "hold": 16}, {"name": "Beach", "frame": 457, "hold": 16}, {"name": "Sunset", "frame": 503, "hold": 14}]};
   var WORDS = {
     'Arrive': { k: 'Miami Beach · Est. 1936', h: 'The Coralina', it: 'Between the boulevard and the sea.', b: 'Scroll to arrive.' },
@@ -174,23 +181,39 @@ body { background: var(--navy); }
     'Beach': { k: '06 — The beach', h: 'Your umbrella is waiting.', it: 'Private sand, steps from the lobby.', b: 'Follow the boardwalk. Loungers are set up before you wake.' },
     'Sunset': { fin: 1, h: 'Your room by the sea is waiting.', cta: 'Book your stay', book: 1 }
   };
+
   var N = PATH.n, CUT = PATH.cut, STOPS = PATH.stops, NS = STOPS.length;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var track = document.getElementById('track'), cv = document.getElementById('cv'), g = cv.getContext('2d');
+  var track = document.getElementById('track'), cv = document.getElementById('cv'), still = document.getElementById('still');
   var linesEl = document.getElementById('lines'), jbar = document.getElementById('jbar'), fill = document.getElementById('fill'), badge = document.getElementById('badge');
   var opening = document.getElementById('opening'), cutEl = document.getElementById('cut');
 
-  // scroll time per frame: rests get more scroll so there is time to read; the logo cut holds for a beat
+  // ----- the camera path: keys are [position, look-at, steps to the next key]; z is up, as modelled -----
+  var OX = 900, OY = -300;
+  var KA = [[[1.9, 8.6, 8.1], [2.0, 12, 8.1], 38], [[-3.0, -15.0, 2.4], [0.6, 12, 6.3], 16], [[-3.5, -15.8, 2.4], [0.6, 12, 6.2], 40], [[5.0, -11.5, 1.9], [8.6, -1.6, 1.0], 14], [[5.4, -11.0, 1.85], [8.65, -1.6, 0.95], 26], [[8.65, -3.75, 0.72], [8.65, -2.5, 0.68], 0]];
+  KA.forEach(function (k) { k[0] = [k[0][0] + OX, k[0][1] + OY, k[0][2]]; k[1] = [k[1][0] + OX, k[1][1] + OY, k[1][2]]; });
+  var KB = [[[-11.5, -25.5, 1.1], [-2, -12, 7.5], 24], [[0, -41, 1.9], [0, -10, 7.6], 16], [[0, -39.6, 1.9], [0, -10, 7.3], 22], [[0, -26, 1.75], [0, -10, 4.6], 18], [[0, -15.2, 1.75], [-1, -4, 2.2], 14],
+    [[2.6, -10.9, 1.72], [-4.5, -5.0, 1.7], 16], [[2.9, -10.2, 1.72], [-4.8, -4.9, 1.7], 20], [[1.6, -5.6, 1.75], [-0.5, 4, 1.6], 16], [[0, -1.2, 1.8], [0, 10, 0.9], 14],
+    [[3.2, 2.6, 2.3], [-1.5, 13, 0.3], 16], [[3.6, 3.4, 2.3], [-1.6, 13.5, 0.3], 22], [[0, 13, 4.2], [0, 22, 16], 22], [[0, 16.8, 13.6], [-2, 26, 17.4], 20],
+    [[1.4, 22.0, 19.2], [-6, 28, 16.3], 16], [[1.0, 22.8, 18.9], [-6.2, 28.4, 16.3], 22], [[0.5, 30.4, 18.8], [-4, 140, 4], 24], [[-0.4, 36.5, 6.5], [-2, 150, 5], 20],
+    [[0.3, 42.8, 2.0], [2, 120, 2.6], 16], [[0.2, 43.9, 2.0], [2, 120, 2.6], 30], [[-0.4, 53.5, 1.75], [0, 400, 24], 14], [[-0.4, 54.3, 1.8], [0, 400, 58], 0]];
+  function V(a) { return new THREE.Vector3(a[0], a[2], -a[1]); }          // modelled z-up -> three.js y-up
+  function build(K) {
+    var pc = new THREE.CatmullRomCurve3(K.map(function (k) { return V(k[0]); }), false, 'catmullrom', 0.5), lc = new THREE.CatmullRomCurve3(K.map(function (k) { return V(k[1]); }), false, 'catmullrom', 0.5);
+    var n = K.length - 1, pos = [], look = [];
+    for (var i = 0; i < n; i++) for (var f = 0; f < K[i][2]; f++) { var t = (i + f / K[i][2]) / n; pos.push(pc.getPoint(t)); look.push(lc.getPoint(t)); }
+    pos.push(pc.getPoint(1)); look.push(lc.getPoint(1));
+    function smooth(v) { return v.map(function (_, i) { var a = new THREE.Vector3(), tot = 0; for (var d = -6; d <= 6; d++) { var j = Math.min(Math.max(i + d, 0), v.length - 1), w = 7 - Math.abs(d); a.addScaledVector(v[j], w); tot += w; } return a.multiplyScalar(1 / tot); }); }
+    return [smooth(pos), smooth(look)];
+  }
+  var A = build(KA), B = build(KB), POS = A[0].concat(B[0]), LOOK = A[1].concat(B[1]);
+
+  // scroll time per step: rests get more scroll so there is time to read; the logo cut holds for a beat
   var wgt = [], acc = [0];
   for (var i = 0; i < N; i++) { var w = 1; STOPS.forEach(function (s) { if (i >= s.frame && i < s.frame + s.hold) w = 3.2; }); if (i >= CUT - 2 && i <= CUT + 1) w = 5; if (i >= N - 3) w = 6; wgt.push(w); acc.push(acc[i] + w); }
   var TOT = acc[N];
   function frameAt(t) { var x = t * TOT, lo = 0, hi = N - 1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (acc[m] <= x) lo = m; else hi = m - 1; } return lo + Math.min(1, (x - acc[lo]) / wgt[lo]); }
   function tOf(f) { return acc[Math.round(f)] / TOT; }
-
-  var imgs = new Array(N), queue = [], seen = {}, active = 0;
-  [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; queue.push(i); } });
-  function pump() { while (active < 6 && queue.length) { (function (i) { active++; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { active--; if (im.naturalWidth) { imgs[i] = im; if (Math.abs(i - shown) < 9) draw(); } pump(); }; im.src = 'media/coralina/s/j_' + ('00' + i).slice(-3) + '.webp'; })(queue.shift()); } }
-  function nearest(i) { for (var d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
 
   var lines = [], dots = [];
   STOPS.forEach(function (s, i) {
@@ -200,41 +223,86 @@ body { background: var(--navy); }
     var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span>' + s.name + '</span>'; b.setAttribute('aria-label', 'Go to ' + s.name);
     b.style.left = (i / (NS - 1) * 100) + '%'; b.addEventListener('click', function () { goTo(i); }); jbar.insertBefore(b, badge); dots.push(b);
   });
-  var INTRO = 0.012;
   function goTo(i) { var max = track.offsetHeight - innerHeight, s = STOPS[i]; scrollTo({ top: track.offsetTop + (i < 0 ? 0 : max * tOf(s.frame + s.hold * 0.5)), behavior: reduce ? 'auto' : 'smooth' }); }
   document.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var n = a.dataset.go, i = -1; STOPS.forEach(function (s, k) { if (s.name === n) i = k; }); goTo(i); }); });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-book]')) { var c = document.getElementById('cin'); c.focus(); try { c.showPicker && c.showPicker(); } catch (x) {} } });
   document.getElementById('book').addEventListener('submit', function (e) { e.preventDefault(); var f = this; f.classList.add('sent'); setTimeout(function () { f.classList.remove('sent'); }, 2600); });
-
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  var FW = 1280, FH = 720, dpr = 1, VW = 0, VH = 0, shown = 0, target = 0, cur = 0, raf = 0;
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); VW = cv.clientWidth; VH = cv.clientHeight; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); draw(); }
-  function readScroll() { var max = track.offsetHeight - innerHeight; target = max > 0 ? clamp((scrollY - track.offsetTop) / max, 0, 1) : 0; if (!raf) raf = requestAnimationFrame(tick); }
-  function tick() { raf = 0; cur += (target - cur) * (reduce ? 1 : 0.18); if (Math.abs(target - cur) < 0.00004) cur = target; draw(); if (cur !== target) raf = requestAnimationFrame(tick); }
 
-  function draw() {
-    if (!VW) return;
+  // ----- the live scene -----
+  var renderer = null, scene, camera, sun, car, live = false;
+  try { if (!reduce) renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
+  if (renderer) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    scene = new THREE.Scene(); scene.background = new THREE.Color('#8fb4de'); scene.fog = new THREE.Fog('#f0c3b0', 150, 1700);
+    camera = new THREE.PerspectiveCamera(42.6, 16 / 9, 0.1, 6000);
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.add(new THREE.HemisphereLight('#ffe9da', '#d6b3a0', 0.9));
+    sun = new THREE.DirectionalLight('#ffd9b0', 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
+    var sc = sun.shadow.camera; sc.left = -45; sc.right = 45; sc.top = 45; sc.bottom = -45; sc.near = 1; sc.far = 260; scene.add(sun); scene.add(sun.target);
+    [[0, 4.3, 6, 60], [-6.5, 4.2, 6, 30], [6, 4.2, 6, 30]].forEach(function (p) { var l = new THREE.PointLight('#ffdcae', p[3], 30, 2); l.position.set(p[0], p[1], p[2]); scene.add(l); });
+    var draco = new DRACOLoader(); draco.setDecoderPath('./vendor/three/draco/');
+    var loader = new GLTFLoader(); loader.setDRACOLoader(draco);
+    loader.load('media/coralina/coralina.glb', function (gltf) {
+      gltf.scene.traverse(function (o) {
+        if (!o.isMesh) return;
+        var ms = Array.isArray(o.material) ? o.material : [o.material]; o.castShadow = true; o.receiveShadow = true;
+        ms.forEach(function (m, i) {
+          if (m.name === 'skyphoto') { var b = new THREE.MeshBasicMaterial({ map: m.emissiveMap, fog: false, toneMapped: false }); if (Array.isArray(o.material)) o.material[i] = b; else o.material = b; o.castShadow = o.receiveShadow = false; return; }
+          if (m.name === 'billboard_art') { m.emissiveIntensity = 0.45; m.map.anisotropy = 8; }
+          if (m.name === 'glass_clear') { m.transmission = 0; m.transparent = true; m.opacity = 0.28; o.castShadow = false; }
+          if (m.name === 'neon' || m.name === 'neon_mint') { m.emissiveIntensity = 3; o.castShadow = false; }
+          if (m.name === 'bulb') { m.emissiveIntensity = 4; o.castShadow = false; }
+          if (m.name === 'glass') { m.emissiveIntensity = 0.5; m.roughness = 0.25; }
+          m.envMapIntensity = 0.55;
+          if (m.name === 'gold') { m.color.set('#e0b566'); m.metalness = 0.85; m.roughness = 0.32; m.envMapIntensity = 1.3; }
+          if (m.name === 'ocean' || m.name === 'poolwater') { o.castShadow = false; m.roughness = 0.22; m.metalness = 0; m.envMapIntensity = 0.9; }
+          if (m.name === 'ocean') m.color.set('#58aecb'); if (m.name === 'poolwater') m.color.set('#35d3d6');
+        });
+      });
+      car = gltf.scene.getObjectByName('CAR_ROAD'); scene.add(gltf.scene); live = true; still.hidden = true; document.documentElement.classList.add('live'); size(); draw();
+      if (!reduce) requestAnimationFrame(loop);
+    }, undefined, function () { renderer = null; cv.hidden = true; draw(); });
+  } else cv.hidden = true;
+
+  var VW = 0, VH = 0, target = 0, cur = 0, raf = 0, tp = new THREE.Vector3(), tl = new THREE.Vector3(), SD = new THREE.Vector3(-0.55, 0.62, 0.56).normalize();
+  function size() {
+    VW = cv.parentNode.clientWidth; VH = cv.parentNode.clientHeight;
+    if (renderer) { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, VW < 700 ? 1.5 : 2)); renderer.setSize(VW, VH, false); var asp = VW / VH; camera.aspect = asp; camera.fov = asp > 16 / 9 ? 2 * Math.atan(Math.tan(34.7 * Math.PI / 180) / asp) * 180 / Math.PI : 42.6; camera.updateProjectionMatrix(); }
+    draw();
+  }
+  function readScroll() { var max = track.offsetHeight - innerHeight; target = max > 0 ? clamp((scrollY - track.offsetTop) / max, 0, 1) : 0; if (!live && !raf) raf = requestAnimationFrame(function () { raf = 0; cur = target; draw(); }); }
+  function loop(now) { cur += (target - cur) * 0.12; if (Math.abs(target - cur) < 0.00002) cur = target; draw(now); requestAnimationFrame(loop); }
+
+  function draw(now) {
     var f = frameAt(clamp(cur, 0, 0.99999)), k = 0;
     for (var i = 0; i < NS; i++) if (f >= STOPS[i].frame - 4) k = i;
-    if (reduce) f = STOPS[k].frame + STOPS[k].hold / 2;   // no flying: jump from rest to rest
-    shown = Math.round(f); var im = nearest(shown);
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (im) { var sc = Math.max(VW / FW, VH / FH); g.drawImage(im, (VW - FW * sc) / 2, (VH - FH * sc) / 2, FW * sc, FH * sc); } else { g.fillStyle = '#14202f'; g.fillRect(0, 0, VW, VH); }
-    // opening crest fades while the camera is still inside the billboard painting
-    var o = clamp(1 - f / 9, 0, 1); opening.style.opacity = o; opening.style.visibility = o > 0 ? '' : 'hidden';
-    // the one cut: the crest on the car door fills the screen, then opens on the hotel
-    var c = f < CUT ? clamp((f - (CUT - 9)) / 8, 0, 1) : clamp(1 - (f - CUT - 1) / 7, 0, 1);
+    if (!live) {   // reduced motion or no 3D: one still picture per stop
+      f = STOPS[k].frame + STOPS[k].hold / 2; var src = 'media/coralina/still/' + k + '.webp'; if (!renderer) { if (still.getAttribute('src') !== src) still.src = src; still.hidden = false; }
+    } else {
+      var i0 = Math.floor(f), i1 = Math.min(N - 1, i0 + 1), u = f - i0; if (i0 === CUT - 1) { i1 = i0; }       // never blend across the cut
+      tp.lerpVectors(POS[i0], POS[i1], u); tl.lerpVectors(LOOK[i0], LOOK[i1], u);
+      if (now) { tp.x += Math.sin(now / 1900) * 0.012; tp.y += Math.sin(now / 1300) * 0.008; }                  // a breath of handheld life at the rests
+      camera.position.copy(tp); camera.lookAt(tl);
+      if (car) { var ct = clamp((f - 50) / 42, 0, 1); car.position.x = OX - 60 + 69 * (1 - Math.pow(1 - ct, 3)); }
+      sun.target.position.copy(tp); sun.position.copy(tp).addScaledVector(SD, 120); sun.target.updateMatrixWorld();
+      renderer.render(scene, camera);
+    }
+    var o = !renderer ? 0 : live ? clamp(1 - f / 9, 0, 1) : 1;
+    opening.style.opacity = o; opening.style.visibility = o > 0 ? '' : 'hidden';
+    var c = !live ? 0 : f < CUT ? clamp((f - (CUT - 9)) / 8, 0, 1) : clamp(1 - (f - CUT - 1) / 7, 0, 1);
     cutEl.style.opacity = c; cutEl.style.visibility = c > 0 ? '' : 'hidden'; cutEl.firstElementChild.style.scale = (0.82 + 0.22 * (f < CUT ? c : 2 - c)).toFixed(3);
     for (var j = 0; j < NS; j++) {
       var s = STOPS[j], lo = Math.min(clamp((f - s.frame + 1) / 4, 0, 1), j === NS - 1 ? 1 : clamp(1 - (f - s.frame - s.hold + 1) / 4, 0, 1));
+      if (!live) lo = j === k && !renderer ? 1 : 0;
       lines[j].style.opacity = lo; lines[j].style.setProperty('--dy', ((1 - lo) * 14).toFixed(1) + 'px'); lines[j].classList.toggle('on', lo > 0.5);
     }
     var pos = 0; for (var m = 0; m < NS - 1; m++) { var a = STOPS[m].frame + STOPS[m].hold / 2, b2 = STOPS[m + 1].frame + STOPS[m + 1].hold / 2; if (f >= a) pos = m + clamp((f - a) / (b2 - a), 0, 1); }
     fill.style.width = (pos / (NS - 1) * 100) + '%'; badge.style.left = (pos / (NS - 1) * 100) + '%';
     for (var d = 0; d < NS; d++) { dots[d].classList.toggle('past', d <= pos + 0.02); dots[d].classList.toggle('here', Math.abs(d - pos) < 0.3); }
   }
-  addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', size); pump(); size(); readScroll();
-})();
+  addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', size); size(); readScroll();
 </script>
 <script src="fx.js" data-effect="Scroll journey"></script>
 </body>
