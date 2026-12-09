@@ -16,7 +16,7 @@
 :root { --ink: #1f2a3a; --navy: #14202f; --cream: #fbf4ea; --gold: #e2b86b; --coral: #f08b7e; --mint: #9fd8c8;
   --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 body { background: var(--navy); }
-.track { position: relative; height: 1300vh; }
+.track { position: relative; height: 1500vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy); }
 
 /* one camera flying through the hotel: frames drawn on a canvas */
@@ -99,6 +99,17 @@ body { background: var(--navy); }
   .book button { padding: 0 14px; font-size: 10px; }
   .made { display: none; }
 }
+.line { translate: 0 calc(-40% + var(--dy, 0px)); }
+.line.hero { left: auto; right: max(24px, 6vw); text-align: right; top: 56%; } .line.hero .b { margin-left: auto; font: 600 11px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; }
+.line.hero h2 { font-size: clamp(54px, 8vw, 120px); }
+.line.fin { left: 50%; top: 36%; translate: -50% calc(-50% + var(--dy, 0px)); text-align: center; max-width: min(760px, 90vw); }
+.line.fin svg { width: clamp(70px, 9vw, 110px); color: var(--cream); --crest-bg: transparent; } .line.fin h2 { margin-top: 14px; font-size: clamp(32px, 4.4vw, 60px); font-style: italic; }
+.line.fin .cta { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.cutpage { position: absolute; inset: 0; z-index: 28; display: grid; place-items: center; background: #f4ead6; color: #b8873a; opacity: 0; visibility: hidden; text-align: center; }
+.cutpage svg { width: clamp(120px, 18vw, 220px); display: block; margin: 0 auto; } .cutpage b { display: block; margin-top: 16px; font: 500 clamp(30px, 4vw, 52px)/1 var(--serif); color: var(--ink); letter-spacing: .04em; text-transform: uppercase; }
+.cutpage i { display: block; margin-top: 10px; font: 600 11px/1 var(--mono); font-style: normal; letter-spacing: .32em; text-transform: uppercase; }
+.shade { background: linear-gradient(90deg, rgba(20,32,47,.5) 0%, rgba(20,32,47,.16) 40%, rgba(20,32,47,0) 62%), linear-gradient(rgba(20,32,47,0) 66%, rgba(20,32,47,.55) 100%); }
+@media (max-width: 640px) { .line.hero { right: 20px; left: 20px; text-align: center; top: 40%; } .line.hero .b { display: block; margin: 16px auto 0; } }
 </style>
 </head>
 <body>
@@ -113,7 +124,6 @@ body { background: var(--navy); }
   </symbol>
 </svg>
 <div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Scroll%20journey">Get this <span>on your site</span></a></div>
-<p class="hint" id="hint">Scroll to arrive</p>
 
 <div class="track" id="track">
   <div class="stage" id="stage">
@@ -121,8 +131,8 @@ body { background: var(--navy); }
     <div class="shade"></div>
 
     <nav class="nav" aria-label="Hotel">
-      <a class="logo" href="#" data-go="-1"><svg viewBox="0 0 120 150" style="--crest-bg:#fbf4ea" aria-hidden="true"><use href="#crest"/></svg>The Coralina</a>
-      <a class="l" href="#" data-go="2">Rooms</a><a class="l" href="#" data-go="3">Pool</a><a class="l" href="#" data-go="4">Dining</a><a class="l" href="#" data-go="5">Beach</a><a class="l" href="#" data-go="6">Contact</a>
+      <a class="logo" href="#" data-go="top"><svg viewBox="0 0 120 150" style="--crest-bg:#fbf4ea" aria-hidden="true"><use href="#crest"/></svg>The Coralina</a>
+      <a class="l" href="#" data-go="The hotel">Rooms</a><a class="l" href="#" data-go="Pool">Pool</a><a class="l" href="#" data-go="Rooftop">Bar</a><a class="l" href="#" data-go="Beach">Beach</a><a class="l" href="#" data-go="Sunset">Contact</a>
       <button class="book-btn" type="button" data-book>Book your stay</button>
     </nav>
 
@@ -134,6 +144,7 @@ body { background: var(--navy); }
       <p class="go">Scroll to arrive</p>
     </div>
 
+    <div class="cutpage" id="cut" aria-hidden="true"><div><svg viewBox="0 0 120 150" style="--crest-bg:#fbf4ea"><use href="#crest"/></svg><b>The Coralina</b><i>Est. 1936 · Miami Beach</i></div></div>
     <div id="lines"></div>
 
     <div class="jbar" id="jbar"><div class="rail"></div><div class="fill" id="fill"></div><div class="badge" id="badge" aria-hidden="true">C</div></div>
@@ -151,119 +162,78 @@ body { background: var(--navy); }
 
 <script>
 (function () {
-  // One camera path through seven connected scenes. Each scene: a run of 3D frames, then a zoom through its opening into the next scene.
-  var P = [{"n": "road", "count": 46, "rect": [0.1345, 0.0444, 0.9595, 0.8694], "open": [0.147, 0.0444, 0.947, 0.8694], "zoom": 10}, {"n": "arrival", "count": 35, "rect": [0.4861, 0.5422, 0.7038, 0.7599], "open": [0.5159, 0.543, 0.6756, 0.7607], "zoom": 34}, {"n": "lobby", "count": 32, "rect": [0.2706, 0.2666, 0.6971, 0.693], "open": [0.3809, 0.2666, 0.5868, 0.693], "zoom": 19}, {"n": "pool", "soft": 1, "count": 30, "rect": [0.3566, 0.2799, 0.6344, 0.5576], "open": [0.3774, 0.2243, 0.6135, 0.6132], "zoom": 28}, {"n": "dining", "soft": 1, "count": 20, "rect": [0.6078, 0.3015, 0.8687, 0.5624], "open": [0.6133, 0.2906, 0.8633, 0.5732], "zoom": 30}, {"n": "beach", "soft": 1, "count": 19, "rect": [0.4355, 0.1742, 0.7581, 0.4968], "open": [0.328, 0.1419, 0.8656, 0.4323], "zoom": 25}, {"n": "sunset", "count": 40}];
-  var WORDS = [
-    { nav: 'Arrive', k: '01 — The causeway', h: 'One mile to the sea.', it: 'Over the bay at golden hour.', b: 'Follow the old painted sign. It leads you straight to Ocean Drive.' },
-    { nav: 'Arrival', k: '02 — Arrival', h: 'We’ll take the keys.', it: 'Valet on Ocean Drive.', b: 'The neon comes on as you pull up. Your bags go up before you do.', cta: 'Plan your arrival' },
-    { nav: 'Lobby', k: '03 — The lobby', h: 'Check in under the fans.', it: 'Terrazzo, brass and a cold towel.', b: 'Straight through the lobby, the doors are already open to the pool.', cta: 'See the rooms' },
-    { nav: 'Pool', k: '04 — The courtyard pool', h: 'Stay in the water.', it: 'Open from seven until sundown.', b: 'Striped cabanas, cold towels and a flamingo that never leaves.', cta: 'Reserve a cabana' },
-    { nav: 'Dining', k: '05 — Terrace dining', h: 'Dinner where the sand starts.', it: 'Stone crab in season.', b: 'Candles on every table and the ocean one step past the railing.', cta: 'Book a table' },
-    { nav: 'Beach', k: '06 — The beach', h: 'Your umbrella is waiting.', it: 'Private sand, steps from the lobby.', b: 'Loungers set up before you wake, towels refreshed all day.' },
-    { nav: 'Sunset', k: '07 — Sunset', h: 'Stay for this.', it: 'Every night, from the sand.', b: 'Book a few nights and see how the light changes.', cta: 'Book your stay', book: 1 }
-  ];
-  var N = P.length, INTRO = 0.04;
+  // One camera walk through one 3D hotel, rendered to frames. Scroll plays the frames; words appear only where the camera rests.
+  var PATH = {"n": 518, "cut": 135, "stops": [{"name": "Arrive", "frame": 38, "hold": 16}, {"name": "Your car", "frame": 94, "hold": 14}, {"name": "The hotel", "frame": 159, "hold": 16}, {"name": "Lobby", "frame": 229, "hold": 16}, {"name": "Pool", "frame": 295, "hold": 16}, {"name": "Rooftop", "frame": 375, "hold": 16}, {"name": "Beach", "frame": 457, "hold": 16}, {"name": "Sunset", "frame": 503, "hold": 14}]};
+  var WORDS = {
+    'Arrive': { k: 'Miami Beach · Est. 1936', h: 'The Coralina', it: 'Between the boulevard and the sea.', b: 'Scroll to arrive.' },
+    'Your car': { k: '01 — Arrival', h: 'We collect you.', it: 'Top down, over the causeway.', b: 'Our driver meets you on the mainland. The hotel is one mile ahead.', cta: 'Plan your arrival' },
+    'The hotel': { k: '02 — The hotel', h: 'An Art Deco original.', it: 'On Ocean Drive since 1936.', b: 'Four floors of cream, coral and mint, and a neon sign you can see from the water.', cta: 'See the rooms' },
+    'Lobby': { k: '03 — The lobby', h: 'Check in under the chandelier.', it: 'Terrazzo, brass and a cold towel.', b: 'The front desk has been in the same spot since the day we opened.' },
+    'Pool': { k: '04 — The courtyard pool', h: 'Stay in the water.', it: 'Open from seven until sundown.', b: 'Cabanas, cold towels and a flamingo that never leaves.', cta: 'Reserve a cabana' },
+    'Rooftop': { k: '05 — Sunset Bar', h: 'Cocktails above the palms.', it: 'Up top from five.', b: 'The best seat on Miami Beach is a mint stool on our roof.', cta: 'See the menu' },
+    'Beach': { k: '06 — The beach', h: 'Your umbrella is waiting.', it: 'Private sand, steps from the lobby.', b: 'Follow the boardwalk. Loungers are set up before you wake.' },
+    'Sunset': { fin: 1, h: 'Your room by the sea is waiting.', cta: 'Book your stay', book: 1 }
+  };
+  var N = PATH.n, CUT = PATH.cut, STOPS = PATH.stops, NS = STOPS.length;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var track = document.getElementById('track'), cv = document.getElementById('cv'), g = cv.getContext('2d');
-  var linesEl = document.getElementById('lines'), jbar = document.getElementById('jbar'), fill = document.getElementById('fill'), badge = document.getElementById('badge'), crest = document.getElementById('opening');
-  var off = document.createElement('canvas'), og = off.getContext('2d');
+  var linesEl = document.getElementById('lines'), jbar = document.getElementById('jbar'), fill = document.getElementById('fill'), badge = document.getElementById('badge');
+  var opening = document.getElementById('opening'), cutEl = document.getElementById('cut');
 
-  // timeline: each scene = its 3D frames plus "zoom" steps; the camera never stops
-  var segs = [], T = 0;
-  P.forEach(function (p, i) { var a = T; T += p.count + (p.zoom || 0); segs.push({ a: a, b: T, p: p, i: i }); });
+  // scroll time per frame: rests get more scroll so there is time to read; the logo cut holds for a beat
+  var wgt = [], acc = [0];
+  for (var i = 0; i < N; i++) { var w = 1; STOPS.forEach(function (s) { if (i >= s.frame && i < s.frame + s.hold) w = 3.2; }); if (i >= CUT - 2 && i <= CUT + 1) w = 5; if (i >= N - 3) w = 6; wgt.push(w); acc.push(acc[i] + w); }
+  var TOT = acc[N];
+  function frameAt(t) { var x = t * TOT, lo = 0, hi = N - 1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (acc[m] <= x) lo = m; else hi = m - 1; } return lo + Math.min(1, (x - acc[lo]) / wgt[lo]); }
+  function tOf(f) { return acc[Math.round(f)] / TOT; }
 
-  // images: load a coarse pass first, then fill in
-  var frames = P.map(function (p) { return new Array(p.count); }), hi = P.map(function () { return null; });
-  function src(p, i) { return 'media/coralina/f/' + p.n + '_' + (i < 10 ? '0' : '') + i + '.webp'; }
-  var queue = [];
-  P.forEach(function (p, k) { if (p.zoom) queue.push(['h', k]); });
-  [8, 4, 2, 1].forEach(function (st) { P.forEach(function (p, k) { for (var i = 0; i < p.count; i += st) queue.push(['f', k, i]); }); });
-  var seen = {}, active = 0;
-  function pump() {
-    while (active < 6 && queue.length) {
-      var q = queue.shift(), key = q.join('_'); if (seen[key]) continue; seen[key] = 1; active++;
-      (function (q) { var im = new Image(); im.decoding = 'async';
-        im.onload = im.onerror = function () { active--; if (im.naturalWidth) { if (q[0] === 'h') hi[q[1]] = im; else frames[q[1]][q[2]] = im; draw(); } pump(); };
-        im.src = q[0] === 'h' ? 'media/coralina/hi/' + P[q[1]].n + '.webp' : src(P[q[1]], q[2]); })(q);
-    }
-  }
-  pump();
-  function frameAt(k, i) { var f = frames[k]; for (var d = 0; d < f.length; d++) { if (f[i - d]) return f[i - d]; if (f[i + d]) return f[i + d]; } return null; }
+  var imgs = new Array(N), queue = [], seen = {}, active = 0;
+  [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; queue.push(i); } });
+  function pump() { while (active < 6 && queue.length) { (function (i) { active++; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { active--; if (im.naturalWidth) { imgs[i] = im; if (Math.abs(i - shown) < 9) draw(); } pump(); }; im.src = 'media/coralina/s/j_' + ('00' + i).slice(-3) + '.webp'; })(queue.shift()); } }
+  function nearest(i) { for (var d = 0; d < N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
 
-  // words and journey bar
   var lines = [], dots = [];
-  WORDS.forEach(function (w, i) {
-    var l = document.createElement('div'); l.className = 'line';
-    l.innerHTML = '<p class="k">' + w.k + '</p><h2>' + w.h + '</h2><p class="it">' + w.it + '</p><p class="b">' + w.b + '</p>' + (w.cta ? '<button class="cta" type="button"' + (w.book ? ' data-book' : '') + '>' + w.cta + '</button>' : '');
+  STOPS.forEach(function (s, i) {
+    var w = WORDS[s.name], l = document.createElement('div'); l.className = 'line' + (w.fin ? ' fin' : '') + (i === 0 ? ' hero' : '');
+    l.innerHTML = (w.fin ? '<svg viewBox="0 0 120 150" aria-hidden="true"><use href="#crest"/></svg>' : '<p class="k">' + w.k + '</p>') + '<h2>' + w.h + '</h2>' + (w.it ? '<p class="it">' + w.it + '</p>' : '') + (w.b ? '<p class="b">' + w.b + '</p>' : '') + (w.cta ? '<button class="cta" type="button"' + (w.book ? ' data-book' : '') + '>' + w.cta + '</button>' : '');
     linesEl.appendChild(l); lines.push(l);
-    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span>' + w.nav + '</span>'; b.setAttribute('aria-label', 'Go to ' + w.nav);
-    b.style.left = (i / (N - 1) * 100) + '%'; b.addEventListener('click', function () { goTo(i); });
-    jbar.insertBefore(b, badge); dots.push(b);
+    var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<span>' + s.name + '</span>'; b.setAttribute('aria-label', 'Go to ' + s.name);
+    b.style.left = (i / (NS - 1) * 100) + '%'; b.addEventListener('click', function () { goTo(i); }); jbar.insertBefore(b, badge); dots.push(b);
   });
-  function stopAt(i) { var s = segs[i]; return INTRO + (1 - INTRO) * ((s.a + Math.min(s.p.count * 0.35, s.b - s.a - 1)) / T); }
-  function goTo(i) { var max = track.offsetHeight - innerHeight; scrollTo({ top: track.offsetTop + (i < 0 ? 0 : max * stopAt(i)), behavior: reduce ? 'auto' : 'smooth' }); }
-  document.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); goTo(+a.dataset.go); }); });
+  var INTRO = 0.012;
+  function goTo(i) { var max = track.offsetHeight - innerHeight, s = STOPS[i]; scrollTo({ top: track.offsetTop + (i < 0 ? 0 : max * tOf(s.frame + s.hold * 0.5)), behavior: reduce ? 'auto' : 'smooth' }); }
+  document.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var n = a.dataset.go, i = -1; STOPS.forEach(function (s, k) { if (s.name === n) i = k; }); goTo(i); }); });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-book]')) { var c = document.getElementById('cin'); c.focus(); try { c.showPicker && c.showPicker(); } catch (x) {} } });
   document.getElementById('book').addEventListener('submit', function (e) { e.preventDefault(); var f = this; f.classList.add('sent'); setTimeout(function () { f.classList.remove('sent'); }, 2600); });
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function sstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-  var FW = 1280, FH = 720, dpr = 1, VW = 0, VH = 0, sc = 1, ox = 0, oy = 0;
-  function size() {
-    dpr = Math.min(2, devicePixelRatio || 1); VW = cv.clientWidth; VH = cv.clientHeight;
-    cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); off.width = cv.width; off.height = cv.height;
-    sc = Math.max(VW / FW, VH / FH); ox = (VW - FW * sc) / 2; oy = (VH - FH * sc) / 2; draw();
-  }
-  // draw an image so that frame-space box [x0,y0,x1,y1] (0..1) lands on the screen
-  function put(ctx, im, x0, y0, x1, y1) { ctx.drawImage(im, ox + x0 * FW * sc, oy + y0 * FH * sc, (x1 - x0) * FW * sc, (y1 - y0) * FH * sc); }
-  function rr(ctx, x0, y0, x1, y1, r) { var X0 = ox + x0 * FW * sc, Y0 = oy + y0 * FH * sc, X1 = ox + x1 * FW * sc, Y1 = oy + y1 * FH * sc; r = Math.min(r, (X1 - X0) / 2, (Y1 - Y0) / 2); ctx.beginPath(); ctx.moveTo(X0 + r, Y0); ctx.arcTo(X1, Y0, X1, Y1, r); ctx.arcTo(X1, Y1, X0, Y1, r); ctx.arcTo(X0, Y1, X0, Y0, r); ctx.arcTo(X0, Y0, X1, Y0, r); ctx.closePath(); }
-
-  var target = 0, cur = 0, raf = 0;
+  var FW = 1280, FH = 720, dpr = 1, VW = 0, VH = 0, shown = 0, target = 0, cur = 0, raf = 0;
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); VW = cv.clientWidth; VH = cv.clientHeight; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); draw(); }
   function readScroll() { var max = track.offsetHeight - innerHeight; target = max > 0 ? clamp((scrollY - track.offsetTop) / max, 0, 1) : 0; if (!raf) raf = requestAnimationFrame(tick); }
-  function tick() { raf = 0; cur += (target - cur) * (reduce ? 1 : 0.16); if (Math.abs(target - cur) < 0.00005) cur = target; draw(); if (cur !== target) raf = requestAnimationFrame(tick); }
+  function tick() { raf = 0; cur += (target - cur) * (reduce ? 1 : 0.18); if (Math.abs(target - cur) < 0.00004) cur = target; draw(); if (cur !== target) raf = requestAnimationFrame(tick); }
 
   function draw() {
     if (!VW) return;
-    var p = cur, t = clamp((p - INTRO) / (1 - INTRO), 0, 1) * T; if (t >= T) t = T - 0.001;
-    var k = 0; while (k < N - 1 && t >= segs[k].b) k++;
-    var sg = segs[k], q = sg.p, lt = t - sg.a;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#14202f'; g.fillRect(0, 0, VW, VH);
-    if (lt < q.count || !q.zoom) {
-      var fi = reduce ? 0 : Math.min(q.count - 1, Math.floor(lt)); var im = frameAt(k, fi); if (im) put(g, im, 0, 0, 1, 1);
-    } else {
-      // zoom through the opening into the next scene
-      var t2 = (lt - q.count) / q.zoom, R = q.rect, w = R[2] - R[0], Z1 = 1 / w, Z = reduce ? 1 : Math.pow(Z1, t2);
-      var Px = (0.5 - ((R[0] + R[2]) / 2) * Z1) / (1 - Z1), Py = (0.5 - ((R[1] + R[3]) / 2) * Z1) / (1 - Z1);
-      function tx(x) { return Px + (x - Px) * Z; } function ty(y) { return Py + (y - Py) * Z; }
-      var base = hi[k] || frameAt(k, q.count - 1); if (base) put(g, base, tx(0), ty(0), tx(1), ty(1));
-      var nxt = frameAt(k + 1, 0);
-      if (nxt && q.soft) { g.globalAlpha = reduce ? t2 : sstep(0.3, 1, t2); put(g, nxt, 0, 0, 1, 1); g.globalAlpha = 1; }
-      else if (nxt) {
-        var a = reduce ? t2 : q.soft ? sstep(0.05, 0.7, t2) : sstep(0, 0.45, t2), m = reduce ? 1 : sstep(0.25, 0.95, t2), O = q.open;
-        var mx0 = Math.max(R[0], O[0]) * (1 - m) + R[0] * m, my0 = Math.max(R[1], O[1]) * (1 - m) + R[1] * m, mx1 = Math.min(R[2], O[2]) * (1 - m) + R[2] * m, my1 = Math.min(R[3], O[3]) * (1 - m) + R[3] * m;
-        og.setTransform(dpr, 0, 0, dpr, 0, 0); og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, VW, VH);
-        put(og, nxt, tx(R[0]), ty(R[1]), tx(R[2]), ty(R[3]));
-        // soft mask, pulled in from the edges so the feather never shows the image border
-        var bl = (q.soft ? 0.08 * VW : 14) * (1 - m) + 1, ix = 1.3 * bl / (FW * sc), iy = 1.3 * bl / (FH * sc);
-        og.globalCompositeOperation = 'destination-in'; og.filter = 'blur(' + Math.round(bl) + 'px)';
-        var X0 = tx(mx0) + ix, Y0 = ty(my0) + iy, X1 = tx(mx1) - ix, Y1 = ty(my1) - iy;
-        if (X1 > X0 && Y1 > Y0) { rr(og, X0, Y0, X1, Y1, 18 * (1 - m)); og.fillStyle = '#000'; og.fill(); } else og.clearRect(0, 0, VW, VH);
-        og.filter = 'none';
-        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.drawImage(off, 0, 0); g.restore();
-      }
+    var f = frameAt(clamp(cur, 0, 0.99999)), k = 0;
+    for (var i = 0; i < NS; i++) if (f >= STOPS[i].frame - 4) k = i;
+    if (reduce) f = STOPS[k].frame + STOPS[k].hold / 2;   // no flying: jump from rest to rest
+    shown = Math.round(f); var im = nearest(shown);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (im) { var sc = Math.max(VW / FW, VH / FH); g.drawImage(im, (VW - FW * sc) / 2, (VH - FH * sc) / 2, FW * sc, FH * sc); } else { g.fillStyle = '#14202f'; g.fillRect(0, 0, VW, VH); }
+    // opening crest fades while the camera is still inside the billboard painting
+    var o = clamp(1 - f / 9, 0, 1); opening.style.opacity = o; opening.style.visibility = o > 0 ? '' : 'hidden';
+    // the one cut: the crest on the car door fills the screen, then opens on the hotel
+    var c = f < CUT ? clamp((f - (CUT - 9)) / 8, 0, 1) : clamp(1 - (f - CUT - 1) / 7, 0, 1);
+    cutEl.style.opacity = c; cutEl.style.visibility = c > 0 ? '' : 'hidden'; cutEl.firstElementChild.style.scale = (0.82 + 0.22 * (f < CUT ? c : 2 - c)).toFixed(3);
+    for (var j = 0; j < NS; j++) {
+      var s = STOPS[j], lo = Math.min(clamp((f - s.frame + 1) / 4, 0, 1), j === NS - 1 ? 1 : clamp(1 - (f - s.frame - s.hold + 1) / 4, 0, 1));
+      lines[j].style.opacity = lo; lines[j].style.setProperty('--dy', ((1 - lo) * 14).toFixed(1) + 'px'); lines[j].classList.toggle('on', lo > 0.5);
     }
-    crest.style.opacity = clamp(1 - p / INTRO, 0, 1); crest.style.visibility = p > INTRO ? 'hidden' : '';
-    // words show while the camera is in the scene, not during the zoom
-    for (var i = 0; i < N; i++) {
-      var lo = 0;
-      if (i === k && p >= INTRO) { var c = segs[i].p.count, f = lt / c; lo = i === N - 1 ? sstep(0.05, 0.2, f) : Math.min(sstep(0.04, 0.16, f), 1 - sstep(0.72, 0.92, f)); }
-      lines[i].style.opacity = lo; lines[i].style.translate = '0 calc(-40% + ' + ((1 - lo) * 16).toFixed(1) + 'px)'; lines[i].classList.toggle('on', lo > 0.5);
-    }
-    var pos = k + clamp(lt / (sg.b - sg.a), 0, 1), bp = clamp(pos / (N - 1), 0, 1);
-    fill.style.width = (bp * 100) + '%'; badge.style.left = (bp * 100) + '%';
-    for (var j = 0; j < N; j++) { dots[j].classList.toggle('past', j <= pos + 0.001); dots[j].classList.toggle('here', j === k); }
+    var pos = 0; for (var m = 0; m < NS - 1; m++) { var a = STOPS[m].frame + STOPS[m].hold / 2, b2 = STOPS[m + 1].frame + STOPS[m + 1].hold / 2; if (f >= a) pos = m + clamp((f - a) / (b2 - a), 0, 1); }
+    fill.style.width = (pos / (NS - 1) * 100) + '%'; badge.style.left = (pos / (NS - 1) * 100) + '%';
+    for (var d = 0; d < NS; d++) { dots[d].classList.toggle('past', d <= pos + 0.02); dots[d].classList.toggle('here', Math.abs(d - pos) < 0.3); }
   }
-  addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', size); size(); readScroll();
+  addEventListener('scroll', readScroll, { passive: true }); addEventListener('resize', size); pump(); size(); readScroll();
 })();
 </script>
 <script src="fx.js" data-effect="Scroll journey"></script>
