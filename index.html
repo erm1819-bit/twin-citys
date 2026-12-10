@@ -1194,18 +1194,18 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
         </button>
         <figcaption>Lucerne Bakery. Coral Way, online.</figcaption>
       </figure>
-      <figure class="panel" data-case-panel="bouquets" data-client="Bouquets by Snow" data-chapter="Florist website and 3D bouquet designer" data-desc="Custom rose bouquets made by hand in Miami. Real orders up front, and a 3D designer where customers build their own bouquet." data-tags="2026 · Website · 3D designer" data-open="Open the case">
-        <button type="button" class="panel__btn" style="--bg: url(work/bbs-cover.webp)" data-case="bouquets" aria-haspopup="dialog" aria-controls="casev" aria-label="Open the case: Bouquets by Snow">
-          <img src="work/bbs-cover.webp" alt="" width="2560" height="1440">
+      <figure class="panel" data-case-panel="bouquets" data-client="Bouquets by Snow" data-chapter="Florist website: real work, clear prices and a 3D bouquet designer" data-desc="What a florist’s site should do: show the real work, price it clearly, and let customers design their bouquet before they ever send a message." data-tags="2026 · Florist website · 3D designer" data-open="Open the case">
+        <button type="button" class="panel__btn" style="--bg: url(work/bbs-cover2.webp)" data-case="bouquets" aria-haspopup="dialog" aria-controls="casev" aria-label="Open the case: Bouquets by Snow">
+          <img src="work/bbs-cover2.webp" alt="" width="2560" height="1440">
           <span class="panel__shade" aria-hidden="true"></span>
           <span class="panel__cap">
             <span class="panel__n">03 / 04</span>
             <span class="panel__client">Bouquets by Snow</span>
-            <span class="panel__title">Design your own</span>
-            <span class="panel__foot"><span class="panel__open">Open the case</span><span class="panel__tags">2026 · Website · 3D designer</span></span>
+            <span class="panel__title">Built for florists</span>
+            <span class="panel__foot"><span class="panel__open">Open the case</span><span class="panel__tags">2026 · Florist website · 3D designer</span></span>
           </span>
         </button>
-        <figcaption>Bouquets by Snow. Design your own.</figcaption>
+        <figcaption>Bouquets by Snow. Built for florists.</figcaption>
       </figure>
       <figure class="panel" data-case-panel="marino" data-client="Marino Plumbing" data-chapter="Teardown: a trades site that gets the call" data-desc="A Miami plumber's site that gets it right: everything a customer needs, on the first screen." data-tags="2026 · Teardown · Trades" data-open="Open the teardown">
         <button type="button" class="panel__btn" style="--bg: url(work/mp-hero.webp)" data-case="marino" aria-haspopup="dialog" aria-controls="casev" aria-label="Open the teardown: Marino Plumbing">
@@ -1456,12 +1456,13 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
       <button type="button" class="casev__close" data-close-case>Close</button>
       <div>
         <h2 class="casev__client">Bouquets by Snow</h2>
-        <p class="casev__sub">Custom rose bouquets, made by hand in Miami.</p>
-        <p class="casev__tags">2026 · Website · 3D designer</p>
+        <p class="casev__sub">A Miami florist making custom bouquets by hand, and what every flower shop’s site should do.</p>
+        <p class="casev__tags">2026 · Florist website · 3D designer</p>
       </div>
       <nav class="casev__nav" aria-label="Chapters">
-        <a href="#bb-home" aria-current="true">The homepage</a>
-        <a href="#bb-design">Design yours</a>
+        <a href="#bb-work" aria-current="true">Show the work</a>
+        <a href="#bb-prices">Prices up front</a>
+        <a href="#bb-design">Let them design it</a>
       </nav>
     </aside>
     <div class="casev__main">
@@ -1469,17 +1470,31 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
         <img src="work/bbs-home.webp" alt="The Bouquets by Snow homepage: Fresh blooms, made with love, beside two of her real bouquets pinned up like polaroids" width="2560" height="1424">
       </figure>
       <div class="casev__rest">
-        <section class="casev__sec" id="bb-home">
-          <h3>The homepage</h3>
-          <p>Her real orders open the page, pinned up like polaroids, with booking one tap away. How ordering works, the deposit and pickup or delivery sit right below, so nobody has to message to ask.</p>
-        </section>
+        <div class="casev__row">
+          <figure class="casev__fig">
+            <img src="work/bbs-gallery.webp" alt="Her recent orders: Forever My Queen, Mommy to Be and I Love You bouquets, each on a polaroid with what went into it" width="2560" height="1424">
+          </figure>
+          <section class="casev__sec" id="bb-work">
+            <h3>Show the work</h3>
+            <p>People buy flowers with their eyes. Her real orders open the page and fill a gallery pinned up like polaroids, each one named and described, so customers can point at exactly what they want.</p>
+          </section>
+        </div>
+        <div class="casev__row casev__row--flip">
+          <figure class="casev__fig">
+            <img src="work/bbs-menu.webp" alt="Her menu: real and artificial rose bouquets by size, custom bouquets and add-ons, each with a price" width="2560" height="1424">
+          </figure>
+          <section class="casev__sec" id="bb-prices">
+            <h3>Prices up front</h3>
+            <p>Florists get asked “how much?” all day in their DMs. Her menu lists real and artificial bouquets and every add-on with a price, and the deposit and delivery fee are spelled out, so the messages that reach her are ready to order.</p>
+          </section>
+        </div>
         <div class="casev__row">
           <figure class="casev__fig">
             <img src="work/bbs-design.webp" alt="The bouquet designer: a 3D rose bouquet in a black wrap with a Happy Birthday sash, beside choices for roses, colors, wrap, sash text and finishing touches" width="2560" height="1424">
           </figure>
           <section class="casev__sec" id="bb-design">
-            <h3>Design yours</h3>
-            <p>A live 3D bouquet customers build themselves: real or eternal roses, up to two colors, the wrap, the sash and its words, plus a tiara, butterflies or pearls. They turn it to see every side, then send the design straight to her.</p>
+            <h3>Let them design it</h3>
+            <p>A custom request usually takes ten messages back and forth. Here customers build the bouquet themselves in 3D: real or eternal roses, up to two colors, the wrap, the sash and its words, a tiara or butterflies. They turn it to check every side, then send her the finished design.</p>
           </section>
         </div>
         <div class="casev__foot">

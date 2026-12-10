@@ -1195,18 +1195,18 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
         </button>
         <figcaption>Lucerne Bakery. Coral Way, en línea.</figcaption>
       </figure>
-      <figure class="panel" data-case-panel="bouquets" data-client="Bouquets by Snow" data-chapter="Página de floristería y diseñador de ramos en 3D" data-desc="Ramos de rosas personalizados, hechos a mano en Miami. Pedidos reales al frente y un diseñador en 3D donde el cliente arma su propio ramo." data-tags="2026 · Página web · Diseñador 3D" data-open="Ver el caso">
-        <button type="button" class="panel__btn" style="--bg: url(/work/bbs-cover.webp)" data-case="bouquets" aria-haspopup="dialog" aria-controls="casev" aria-label="Ver el caso: Bouquets by Snow">
-          <img src="/work/bbs-cover.webp" alt="" width="2560" height="1440">
+      <figure class="panel" data-case-panel="bouquets" data-client="Bouquets by Snow" data-chapter="Página para floristería: trabajo real, precios claros y un diseñador de ramos en 3D" data-desc="Lo que debe hacer la página de una floristería: mostrar el trabajo real, dar precios claros y dejar que el cliente diseñe su ramo antes de escribir." data-tags="2026 · Página para floristería · Diseñador 3D" data-open="Ver el caso">
+        <button type="button" class="panel__btn" style="--bg: url(/work/bbs-cover2.webp)" data-case="bouquets" aria-haspopup="dialog" aria-controls="casev" aria-label="Ver el caso: Bouquets by Snow">
+          <img src="/work/bbs-cover2.webp" alt="" width="2560" height="1440">
           <span class="panel__shade" aria-hidden="true"></span>
           <span class="panel__cap">
             <span class="panel__n">03 / 04</span>
             <span class="panel__client">Bouquets by Snow</span>
-            <span class="panel__title">Diseña el tuyo</span>
-            <span class="panel__foot"><span class="panel__open">Ver el caso</span><span class="panel__tags">2026 · Página web · Diseñador 3D</span></span>
+            <span class="panel__title">Hecha para floristas</span>
+            <span class="panel__foot"><span class="panel__open">Ver el caso</span><span class="panel__tags">2026 · Página para floristería · Diseñador 3D</span></span>
           </span>
         </button>
-        <figcaption>Bouquets by Snow. Diseña el tuyo.</figcaption>
+        <figcaption>Bouquets by Snow. Hecha para floristas.</figcaption>
       </figure>
       <figure class="panel" data-case-panel="marino" data-client="Marino Plumbing" data-chapter="Análisis: una página de servicios que consigue la llamada" data-desc="La página de un plomero de Miami que lo hace bien: todo lo que el cliente necesita, en la primera pantalla." data-tags="2026 · Análisis · Servicios" data-open="Ver el análisis">
         <button type="button" class="panel__btn" style="--bg: url(/work/mp-hero.webp)" data-case="marino" aria-haspopup="dialog" aria-controls="casev" aria-label="Ver el análisis: Marino Plumbing">
@@ -1455,12 +1455,13 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
       <button type="button" class="casev__close" data-close-case>Cerrar</button>
       <div>
         <h2 class="casev__client">Bouquets by Snow</h2>
-        <p class="casev__sub">Ramos de rosas personalizados, hechos a mano en Miami.</p>
-        <p class="casev__tags">2026 · Página web · Diseñador 3D</p>
+        <p class="casev__sub">Una florista de Miami que hace ramos a mano, y lo que debe hacer la página de toda floristería.</p>
+        <p class="casev__tags">2026 · Página para floristería · Diseñador 3D</p>
       </div>
       <nav class="casev__nav" aria-label="Capítulos">
-        <a href="#bb-home" aria-current="true">La página principal</a>
-        <a href="#bb-design">Diseña el tuyo</a>
+        <a href="#bb-work" aria-current="true">Mostrar el trabajo</a>
+        <a href="#bb-prices">Precios a la vista</a>
+        <a href="#bb-design">Que lo diseñen ellos</a>
       </nav>
     </aside>
     <div class="casev__main">
@@ -1468,17 +1469,31 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
         <img src="/work/bbs-home.webp" alt="La página principal de Bouquets by Snow: flores frescas, hechas con amor, junto a dos de sus ramos reales pegados como polaroids" width="2560" height="1424">
       </figure>
       <div class="casev__rest">
-        <section class="casev__sec" id="bb-home">
-          <h3>La página principal</h3>
-          <p>Sus pedidos reales abren la página, pegados como polaroids, con reservar a un toque. Cómo pedir, el depósito y si es para recoger o entrega están justo debajo, así nadie tiene que escribir para preguntar.</p>
-        </section>
+        <div class="casev__row">
+          <figure class="casev__fig">
+            <img src="/work/bbs-gallery.webp" alt="Sus pedidos recientes: los ramos Forever My Queen, Mommy to Be e I Love You, cada uno en una polaroid con lo que lleva" width="2560" height="1424">
+          </figure>
+          <section class="casev__sec" id="bb-work">
+            <h3>Mostrar el trabajo</h3>
+            <p>Las flores se compran por los ojos. Sus pedidos reales abren la página y llenan una galería pegada como polaroids, cada uno con su nombre y lo que lleva, así el cliente señala exactamente lo que quiere.</p>
+          </section>
+        </div>
+        <div class="casev__row casev__row--flip">
+          <figure class="casev__fig">
+            <img src="/work/bbs-menu.webp" alt="Su menú: ramos de rosas naturales y artificiales por tamaño, ramos personalizados y extras, cada uno con su precio" width="2560" height="1424">
+          </figure>
+          <section class="casev__sec" id="bb-prices">
+            <h3>Precios a la vista</h3>
+            <p>A las floristas les preguntan “¿cuánto cuesta?” todo el día por mensaje. Su menú tiene los ramos naturales y artificiales y cada extra con su precio, y el depósito y la entrega están explicados, así los mensajes que le llegan ya vienen listos para pedir.</p>
+          </section>
+        </div>
         <div class="casev__row">
           <figure class="casev__fig">
             <img src="/work/bbs-design.webp" alt="El diseñador de ramos: un ramo de rosas en 3D con papel negro y banda de Happy Birthday, junto a las opciones de rosas, colores, papel, texto de la banda y detalles" width="2560" height="1424">
           </figure>
           <section class="casev__sec" id="bb-design">
-            <h3>Diseña el tuyo</h3>
-            <p>Un ramo en 3D que el cliente arma solo: rosas naturales o eternas, hasta dos colores, el papel, la banda y su mensaje, y una tiara, mariposas o perlas. Lo gira para verlo por todos lados y le manda el diseño directo a ella.</p>
+            <h3>Que lo diseñen ellos</h3>
+            <p>Un pedido personalizado suele llevar diez mensajes. Aquí el cliente arma el ramo solo en 3D: rosas naturales o eternas, hasta dos colores, el papel, la banda y su mensaje, una tiara o mariposas. Lo gira para verlo por todos lados y le manda el diseño terminado.</p>
           </section>
         </div>
         <div class="casev__foot">
