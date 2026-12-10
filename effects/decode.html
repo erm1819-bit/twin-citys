@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decoding labels · Twin Citys effects</title>
+<meta name="description" content="A technical drawing that a scan line turns into the real product as you scroll, while every label decodes from code into plain words.">
+<link rel="canonical" href="https://twincitys.net/effects/decode.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --blue: #1d4470; --line: #cfe6ff; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { background: #0b0c0f; color: #eef3f8; }
+.track { height: 340vh; } .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0b0c0f; }
+.plate { position: absolute; top: 50%; left: 0; aspect-ratio: 16 / 9; height: 100%; min-width: 100%; translate: var(--px, 0px) -50%; --x: 0%; will-change: translate; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#plan { clip-path: inset(0 0 0 var(--x)); }
+.grid { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); background: linear-gradient(rgba(207,230,255,.1) 1px, transparent 1px) 0 0 / 100% 5.555%, linear-gradient(90deg, rgba(207,230,255,.1) 1px, transparent 1px) 0 0 / 3.125% 100%; pointer-events: none; }
+.scan { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 18px 3px rgba(150,205,255,.9); }
+.scan b { position: absolute; top: 12%; left: 10px; font: 600 10.5px/1 var(--mono); letter-spacing: .14em; white-space: nowrap; color: #fff; }
+.tag { position: absolute; width: 0; height: 0; font-family: var(--mono); }
+.tag i { position: absolute; left: -5px; top: -5px; width: 8px; height: 8px; border: 1.5px solid var(--line); border-radius: 50%; transition: background .3s; } .tag.on i { background: #fff; border-color: #fff; }
+.tag s { position: absolute; left: -.5px; width: 1px; background: var(--line); opacity: .7; }
+.tag div { position: absolute; translate: -50% 0; white-space: nowrap; text-align: center; padding: 5px 8px; border: 1px solid rgba(207,230,255,.45); background: rgba(13,30,52,.72); font-size: clamp(9px, .78vw, 12px); line-height: 1.45; letter-spacing: .08em; text-transform: uppercase; transition: background .4s, border-color .4s; }
+.tag div b { display: block; font-weight: 700; color: #fff; } .tag div span { color: #9fc4ea; } .tag.on div { background: rgba(11,12,15,.82); border-color: rgba(255,255,255,.25); } .tag.on div span { color: #c9ced6; } .tag:first-of-type div { translate: -12% 0; text-align: left; }
+.corner { position: absolute; width: 26px; height: 26px; border: 2px solid rgba(255,255,255,.7); z-index: 3; } .corner.a { left: 18px; top: calc(70px + env(safe-area-inset-top, 0px)); border-right: 0; border-bottom: 0; } .corner.b { right: 18px; top: calc(70px + env(safe-area-inset-top, 0px)); border-left: 0; border-bottom: 0; } .corner.c { left: 18px; bottom: 18px; border-right: 0; border-top: 0; } .corner.d { right: 18px; bottom: 18px; border-left: 0; border-top: 0; }
+.read { position: absolute; z-index: 3; right: 54px; bottom: 24px; font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-align: right; color: #c9ddf2; }
+.head { position: absolute; z-index: 3; left: max(54px, 5vw); bottom: max(46px, 7vh); max-width: min(430px, calc(100% - 108px)); transition: opacity .4s; }
+.head .k { margin: 0 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: #9fc4ea; }
+.head h1 { margin: 0; font-size: clamp(30px, 4.2vw, 56px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; } .head p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #c3cbd6; }
+.end { position: absolute; z-index: 4; left: 50%; bottom: max(40px, 7vh); translate: -50% 12px; opacity: 0; pointer-events: none; transition: opacity .4s, translate .4s; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0b0c0f; font: 600 15px/1 inherit; text-decoration: none; white-space: nowrap; }
+.is-end .end { opacity: 1; translate: -50% 0; pointer-events: auto; } .is-mid .head { opacity: 0; }
+.want { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .plate { height: 52svh; top: 40%; } .tag div { font-size: 9px; padding: 4px 6px; } .head { left: 22px; bottom: 26px; max-width: calc(100% - 44px); } .head h1 { font-size: 28px; } .head p { font-size: 14px; } .read, .hint { display: none; } .corner.c, .corner.d { display: none; } .is-mid .head { opacity: 1; } .end { bottom: 20px; } .is-end .head { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .tag i, .tag div, .head, .end { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Decoding%20labels">Get this <span>on your site</span></a></div>
+<p class="hint" id="hint">Scroll</p>
+<a class="want" href="/start/?effect=Decoding%20labels">Want this on your site? Get a free homepage concept →</a>
+
+<div class="track" id="track"><div class="stage" id="stage">
+  <div class="plate" id="plate">
+    <img id="real" src="media/decode/real.webp" alt="A gaming PC taken apart, each part floating in front of the case">
+    <img id="plan" src="media/decode/plan.webp" alt="" aria-hidden="true"><div class="grid"></div>
+    <div class="scan"><b id="pct">SCAN 000</b></div>
+  </div>
+  <span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+  <div class="read" id="read"></div>
+  <div class="head"><p class="k">ARCA One · made-up brand</p><h1>Scroll to read the drawing.</h1><p>The page opens as a technical drawing in code. Scroll, and a scan line turns it into the real product while every label decodes into plain words.</p></div>
+  <a class="end" href="/start/?effect=Decoding%20labels">I want this on my site&nbsp;→</a>
+</div></div>
+
+<script>
+(function () {
+  var PARTS = [["Glass panel","Tempered, tool-free",0.078,0.36,"u",0.07],["Graphics card","Runs every game",0.33,0.6,"d",0.09],["Power supply","750 watts",0.435,0.69,"d",0.15],["Cooler","Under 70 degrees",0.475,0.3,"u",0.1],["Memory","32 GB",0.585,0.2,"u",0.07],["Processor","16 cores",0.619,0.385,"d",0.05],["Storage","2 TB",0.617,0.585,"d",0.1],["Motherboard","Everything plugs in",0.71,0.53,"d",0.22]];
+  var G = '▚▞▙▟#/<>01XZ%=+', plate = document.getElementById('plate'), stage = document.getElementById('stage'), track = document.getElementById('track'), pct = document.getElementById('pct'), read = document.getElementById('read'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function junk(s) { return s.replace(/[^ ]/g, function () { return G[Math.floor(Math.random() * G.length)]; }); }
+  var tags = PARTS.map(function (p) {
+    var t = document.createElement('div'); t.className = 'tag'; t.style.left = p[2] * 100 + '%'; t.style.top = p[3] * 100 + '%'; t.innerHTML = '<i></i><s></s><div><b></b><span></span></div>'; plate.appendChild(t); if (p[2] < 0.1) t.querySelector('div').style.cssText = 'translate:-12% 0;text-align:left';
+    var o = { el: t, b: t.querySelector('b'), sp: t.querySelector('span'), name: p[0], spec: p[1], x: p[2], up: p[4] === 'u', len: p[5], on: null, k: 0 }; return o;
+  });
+  function size() { var h = plate.clientHeight; tags.forEach(function (o) { var len = o.len * h, s = o.el.querySelector('s'), d = o.el.querySelector('div'); s.style.height = len + 'px'; s.style.top = (o.up ? -len - 6 : 6) + 'px'; d.style.top = (o.up ? -len - 6 - d.offsetHeight : len + 6) + 'px'; }); paint(); }
+  // each label is noise until the scan line passes it, then it resolves one letter at a time
+  function tick() { var busy = false; tags.forEach(function (o) { var full = o.name.length + o.spec.length, goal = o.on ? full : 0; if (o.k !== goal) { o.k += o.on ? 1 : -2; if (o.k < 0) o.k = 0; busy = true; }
+      var a = Math.min(o.k, o.name.length), b2 = Math.max(0, o.k - o.name.length); o.b.textContent = o.name.slice(0, a) + junk(o.name.slice(a)); o.sp.textContent = o.spec.slice(0, b2) + junk(o.spec.slice(b2)); });
+    if (busy) setTimeout(tick, 28); else ticking = false; }
+  var ticking = false;
+  function paint() {
+    var r = track.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), x = Math.min(1, Math.max(0, (p - 0.06) / 0.8));
+    var W = stage.clientWidth, pw = plate.clientWidth, px = pw > W * 1.15 ? Math.min(0, Math.max(W - pw, W / 2 - x * pw)) : (W - pw) / 2;
+    plate.style.setProperty('--x', x * 100 + '%'); plate.style.setProperty('--px', px + 'px');
+    pct.textContent = 'SCAN ' + ('00' + Math.round(x * 100)).slice(-3); tags.forEach(function (o) { var on = x > o.x + 0.01; if (on !== o.on) { o.on = on; o.el.classList.toggle('on', on); } });
+    read.innerHTML = 'ARCA ONE · SHEET 01 / 01<br>X ' + x.toFixed(3) + ' · ' + tags.filter(function (o) { return o.on; }).length + ' OF 8 PARTS READ';
+    if (!ticking) { ticking = true; tick(); }
+    stage.classList.toggle('is-mid', p > 0.1); stage.classList.toggle('is-end', p > 0.93);
+  }
+  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', size); size(); setTimeout(size, 600);
+  // noise keeps shimmering on the labels that are still unread
+  if (!reduce) setInterval(function () { if (!ticking) tags.forEach(function (o) { if (!o.on) { o.b.textContent = junk(o.name); o.sp.textContent = junk(o.spec); } }); }, 140);
+})();
+</script>
+<script src="fx.js" data-effect="Decoding labels"></script>
+</body>
+</html>
