@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today's special · Twin Citys effects</title>
+<meta name="description" content="A letter board on the homepage that the owner changes by typing one line. The site is never out of date.">
+<link rel="canonical" href="https://twincitys.net/effects/special.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #2c2018; --paper: #efe3d0; --acc: #b5532a; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { min-height: 100%; background: var(--paper); color: var(--ink); }
+.wrap { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4vw; padding: calc(80px + env(safe-area-inset-top, 0px)) max(20px, 5vw) calc(64px + env(safe-area-inset-bottom, 0px)); max-width: 1180px; margin: 0 auto; box-sizing: border-box; }
+.shot { position: relative; justify-self: center; height: min(78svh, 760px); aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(60,40,20,.28); background: #cdb89a; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.felt { position: absolute; left: 28.45%; top: 29.07%; width: 43.06%; height: 44.28%; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #f7f4ec; text-transform: uppercase; font-weight: 800; }
+.felt .top { font-size: 5.4cqw; letter-spacing: .32em; margin-right: -.32em; color: #e9c46a; } .felt .rule { width: 34cqw; height: .7cqw; margin: 4.5cqw 0 5cqw; background: #f7f4ec; opacity: .85; }
+.felt .main { max-width: 88cqw; font-size: 11.5cqw; line-height: 1.27; letter-spacing: .1em; } .felt .main.long { font-size: 9.2cqw; }
+.felt .foot { margin-top: 6cqw; font-size: 4.6cqw; letter-spacing: .28em; margin-right: -.28em; opacity: .8; }
+.felt span.w { display: inline-block; white-space: nowrap; margin: 0 .22em; } .felt span.l { display: inline-block; text-shadow: 0 .06em 0 rgba(0,0,0,.55), 0 .12em .18em rgba(0,0,0,.5); animation: set .34s cubic-bezier(.3,1.6,.5,1) backwards; }
+@keyframes set { from { opacity: 0; translate: 0 -.5em; rotate: -8deg; } }
+.k { margin: 0 0 12px; font: 600 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--acc); }
+h1 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 50px); font-weight: 700; letter-spacing: -.035em; line-height: 1.03; }
+.sub { margin: 0 0 20px; font-size: 15.5px; line-height: 1.5; color: #6d5a4a; max-width: 42ch; }
+label { display: block; margin-bottom: 8px; font: 600 11px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: #6d5a4a; }
+.field { display: flex; max-width: 440px; border-radius: 14px; background: #fff; border: 1.5px solid #d9c6ab; overflow: hidden; } .field:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(181,83,42,.2); }
+.field input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border: 0; background: none; color: var(--ink); font: 500 16px/1 inherit; outline: none; } .field em { align-self: center; padding-right: 14px; font: 500 12px/1 var(--mono); color: #a08a74; font-style: normal; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 460px; }
+.chips button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #d9c6ab; background: #f8efe1; color: var(--ink); font: 500 13.5px/1 inherit; cursor: pointer; } .chips button:hover { border-color: var(--acc); } .chips button:focus-visible, .btn:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.stamp { margin: 16px 0 0; font-size: 13px; color: #6d5a4a; } .stamp b { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 14.5px/1 inherit; text-decoration: none; }
+@media (max-width: 800px) {
+  .wrap { grid-template-columns: 1fr; gap: 14px; align-items: start; padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+  .shot { height: 44svh; }
+  h1 { font-size: 26px; } .sub { display: none; } .k { margin-bottom: 6px; } .want, .hint { display: none; } .btn { margin-top: 12px; } .stamp { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .felt span.l { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Today%27s%20special">Get this <span>on your site</span></a></div>
+<a class="want" href="/start/?effect=Today%27s%20special">Want this on your site? Get a free homepage concept →</a>
+
+<main class="wrap">
+  <div class="shot"><img src="media/special/board.webp" alt="A felt letter board on a café counter beside a cup of coffee and a small vase of flowers">
+    <div class="felt" aria-live="polite"><div class="top">Today's special</div><div class="rule"></div><div class="main" id="main"></div><div class="foot">Until we run out</div></div>
+  </div>
+  <div>
+    <p class="k">Cafecito Lindo · made-up café</p>
+    <h1>Change one line. The site is current.</h1>
+    <p class="sub">The owner types today's special from their phone and it is on the homepage a second later. No designer, no login maze, nothing stale from last month.</p>
+    <label for="txt">Type today's special</label>
+    <div class="field"><input id="txt" type="text" maxlength="34" autocomplete="off" spellcheck="false" enterkeyhint="done"><em id="left">34</em></div>
+    <div class="chips" id="chips"></div>
+    <p class="stamp" id="stamp"></p>
+    <a class="btn" href="/start/?effect=Today%27s%20special">I want this on my site&nbsp;→</a>
+  </div>
+</main>
+
+<script>
+(function () {
+  var main = document.getElementById('main'), txt = document.getElementById('txt'), left = document.getElementById('left'), stamp = document.getElementById('stamp'), prev = '';
+  var PRE = ['Guava pastelito + cortadito', 'Pan con lechón, Fridays only', 'Iced café con leche, large', 'Closed Monday, see you Tuesday'];
+  function set(v, quiet) {
+    v = v.replace(/\s+/g, ' ').slice(0, 34); var up = v.toUpperCase(), n = 0, same = 0; while (same < up.length && same < prev.length && up[same] === prev[same]) same++;
+    main.textContent = ''; main.classList.toggle('long', up.length > 22);
+    (up || ' ').split(' ').forEach(function (word) { var w = document.createElement('span'); w.className = 'w';
+      word.split('').forEach(function (ch) { var l = document.createElement('span'); l.className = 'l'; l.textContent = ch; if (n < same) l.style.animation = 'none'; else l.style.animationDelay = Math.min(n - same, 30) * 28 + 'ms'; n++; w.appendChild(l); }); n++; main.appendChild(w); });
+    prev = up; left.textContent = 34 - v.length;
+    if (!quiet) { var d = new Date(); stamp.innerHTML = 'Updated <b>today at ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</b>. That is the whole job.'; }
+  }
+  txt.addEventListener('input', function () { set(txt.value); });
+  PRE.forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.textContent = p; b.addEventListener('click', function () { txt.value = p; prev = ''; set(p); }); document.getElementById('chips').appendChild(b); });
+  txt.value = PRE[0]; set(PRE[0], true); stamp.innerHTML = 'Updated <b>today at 7:42 AM</b> by the owner, from her phone.';
+})();
+</script>
+<script src="fx.js" data-effect="Today's special"></script>
+</body>
+</html>
