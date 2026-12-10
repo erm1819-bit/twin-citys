@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text us button · Twin Citys effects</title>
+<meta name="description" content="A live open-now badge that reads your hours and the clock, and one green button that opens a text to you already started.">
+<link rel="canonical" href="https://twincitys.net/effects/textus.html">
+<link rel="stylesheet" href="fx.css">
+<script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if (location.search.indexOf('clean') > -1) document.documentElement.classList.add('clean');</script>
+<style>
+:root { --ink: #f3f1ec; --bg: #0d0e10; --green: #25d366; --dim: #a5a8ad; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
+.hero { position: fixed; inset: 0; } .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; } .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,14,16,.88) 0, rgba(13,14,16,.5) 34%, rgba(13,14,16,0) 60%); }
+.copy { position: fixed; z-index: 2; left: max(22px, 5vw); top: 50%; translate: 0 -50%; width: min(400px, calc(100% - 44px)); }
+.badge { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 0 14px 0 12px; border-radius: 999px; background: rgba(255,255,255,.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 13.5px; font-weight: 600; }
+.badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(37,211,102,.7); animation: ping 1.8s infinite; } .closed .badge i { background: #ff6b5e; animation: none; } .badge span { font-weight: 400; color: var(--dim); }
+@keyframes ping { to { box-shadow: 0 0 0 10px rgba(37,211,102,0); } }
+.k { margin: 18px 0 10px; font: 600 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: #c9a15a; }
+h1 { margin: 0; font-size: clamp(32px, 4.4vw, 56px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+.sub { margin: 12px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--dim); }
+.hours { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 360px; } .hours li { padding: 7px 0; border-radius: 8px; background: rgba(255,255,255,.06); text-align: center; font: 500 10.5px/1.5 var(--mono); color: var(--dim); } .hours li b { display: block; color: var(--ink); font-weight: 600; } .hours li.now { background: rgba(255,255,255,.16); outline: 1px solid rgba(255,255,255,.3); }
+.flip { margin-top: 14px; padding: 8px 0; border: 0; background: none; color: var(--dim); font: 500 13px/1 inherit; text-decoration: underline; cursor: pointer; }
+.fab { position: fixed; z-index: 5; right: max(20px, 3vw); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: var(--green); color: #06301a; font: 700 16px/1 inherit; cursor: pointer; box-shadow: 0 14px 40px rgba(37,211,102,.4); animation: bob 2.6s ease-in-out infinite; }
+.fab svg { width: 26px; height: 26px; } @keyframes bob { 50% { translate: 0 -5px; } } .open-sheet .fab { animation: none; }
+.sheet { position: fixed; z-index: 6; right: max(20px, 3vw); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); width: min(340px, calc(100% - 40px)); padding: 16px; border-radius: 20px; background: #f6f4ef; color: #17191c; box-shadow: 0 30px 80px rgba(0,0,0,.5); opacity: 0; translate: 0 14px; scale: .96; transform-origin: 100% 100%; pointer-events: none; transition: opacity .25s, translate .3s cubic-bezier(.2,.8,.2,1), scale .3s cubic-bezier(.2,.8,.2,1); }
+.open-sheet .sheet { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
+.sheet h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; } .sheet p.s { margin: 0 0 12px; font-size: 12.5px; color: #6a6f76; }
+.sheet button.q { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #dcd8cf; background: #fff; color: #17191c; font: 500 14.5px/1.2 inherit; text-align: left; cursor: pointer; } .sheet button.q:hover { border-color: #17191c; }
+.chat { display: none; flex-direction: column; gap: 8px; } .chatting .chat { display: flex; } .chatting .qs { display: none; }
+.bub { max-width: 84%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.4; animation: up .35s cubic-bezier(.2,.8,.2,1) backwards; } .bub.me { align-self: flex-end; background: #d9fdd3; border-bottom-right-radius: 5px; } .bub.them { align-self: flex-start; background: #fff; border-bottom-left-radius: 5px; animation-delay: .9s; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+@keyframes up { from { opacity: 0; translate: 0 8px; } }
+.sheet .fine { margin: 10px 0 0; font-size: 11.5px; line-height: 1.4; color: #6a6f76; } .sheet .again { margin-top: 6px; padding: 6px 0; border: 0; background: none; color: #17191c; font: 600 13px/1 inherit; text-decoration: underline; cursor: pointer; }
+.fab:focus-visible, .sheet button:focus-visible, .flip:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .sheet button:focus-visible { outline-color: #17191c; }
+.want { display: none; } .hint { bottom: auto; top: calc(74px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 760px) {
+  .hero img { object-position: 62% 50%; height: 52%; } .hero::after { background: linear-gradient(180deg, rgba(13,14,16,0) 30%, var(--bg) 52%); }
+  .copy { top: auto; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); translate: none; left: 18px; width: calc(100% - 36px); } h1 { font-size: 30px; } .sub { font-size: 14px; } .k { margin-top: 12px; } .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fab, .badge i, .bub { animation: none; } .sheet { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← All effects</a><a class="go" href="/start/?effect=Text%20us%20button">Get this <span>on your site</span></a></div>
+<a class="want" href="/start/?effect=Text%20us%20button">Want this on your site? Get a free homepage concept →</a>
+
+<div class="hero"><img src="media/textus/hero.webp" alt="A white espresso machine on a dark counter with a small cup beside it"></div>
+<div class="copy">
+  <div class="badge" id="badge" aria-live="polite"><i></i><b id="state"></b><span id="until"></span></div>
+  <p class="k">Cafetal · made-up coffee bar</p>
+  <h1>Text us. A real person answers.</h1>
+  <p class="sub">The badge reads your hours and the clock, so nobody drives over to a locked door. The green button opens a text to you, already started.</p>
+  <ul class="hours" id="hours" aria-label="Opening hours"></ul>
+  <button class="flip" id="flip" type="button"></button>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Text Cafetal">
+  <div class="qs"><h2>What do you want to ask?</h2><p class="s" id="lead"></p></div>
+  <div class="chat" id="chat"></div>
+</div>
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20l1.200-4.800A8.500 8.500 0 1 1 21 11.500z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg>Text us</button>
+
+<script>
+(function () {
+  // hours by weekday, 0 = Sunday, in the shop's own time zone (Miami)
+  var HOURS = [[8, 15], [7, 18], [7, 18], [7, 18], [7, 18], [7, 20], [8, 20]], DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], force = null;
+  function fmt(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  function miami() { try { var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); return { d: DAYS.indexOf(p.weekday), h: (+p.hour % 24) + (+p.minute) / 60 }; } catch (e) { var n = new Date(); return { d: n.getDay(), h: n.getHours() + n.getMinutes() / 60 }; } }
+  var root = document.documentElement, st;
+  function paint() {
+    var t = miami(), hrs = HOURS[t.d], open = t.h >= hrs[0] && t.h < hrs[1]; if (force !== null) open = force;
+    var next = t.h < hrs[0] && force === null ? 'today at ' + fmt(hrs[0]) : 'tomorrow at ' + fmt(HOURS[(t.d + 1) % 7][0]);
+    st = { open: open, close: fmt(hrs[1]), next: next }; root.classList.toggle('closed', !open);
+    document.getElementById('state').textContent = open ? 'Open now' : 'Closed now'; document.getElementById('until').textContent = open ? '· until ' + st.close + ' in Miami' : '· opens ' + next;
+    document.getElementById('lead').textContent = open ? 'We usually answer in a few minutes.' : 'We are closed, so we will answer first thing.';
+    document.getElementById('flip').textContent = open ? 'See what it does when you are closed' : 'See what it does when you are open';
+    var ul = document.getElementById('hours'); ul.textContent = ''; HOURS.forEach(function (h, i) { var li = document.createElement('li'); if (i === t.d) li.className = 'now'; li.innerHTML = '<b>' + DAYS[i] + '</b>' + (h[0] % 12 || 12) + '–' + (h[1] % 12 || 12); ul.appendChild(li); });
+  }
+  var QS = [['Are you open right now?', function () { return st.open ? 'Yes! We are here until ' + st.close + '. Come by.' : 'Not right now. We open ' + st.next + ', see you then.'; }], ['Do you have oat milk?', function () { return st.open ? 'We do, and almond too. No extra charge.' : 'We do! We are closed now but open ' + st.next + '.'; }], ['Can I order 12 coffees for 9 AM?', function () { return 'Absolutely. What name should we put on the order?'; }]];
+  var sheet = document.getElementById('sheet'), fab = document.getElementById('fab'), chat = document.getElementById('chat'), qs = sheet.querySelector('.qs');
+  QS.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.className = 'q'; b.textContent = q[0]; b.addEventListener('click', function () {
+    chat.innerHTML = '<div class="bub me"></div><div class="bub them"></div><p class="fine">On a real site the green button opens WhatsApp or your texts with this message ready to send. This reply is only a demo.</p><button class="again" type="button">Ask something else</button>';
+    chat.children[0].textContent = q[0]; chat.children[1].textContent = q[1](); chat.querySelector('.again').addEventListener('click', function () { sheet.classList.remove('chatting'); }); sheet.classList.add('chatting'); }); qs.appendChild(b); });
+  function toggle(on) { root.classList.toggle('open-sheet', on); fab.setAttribute('aria-expanded', on); if (!on) sheet.classList.remove('chatting'); var h = document.getElementById('hint'); if (h) h.classList.add('gone'); }
+  fab.addEventListener('click', function () { toggle(!root.classList.contains('open-sheet')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  document.getElementById('flip').addEventListener('click', function () { force = !st.open; sheet.classList.remove('chatting'); paint(); });
+  paint(); setInterval(function () { if (force === null) paint(); }, 60000);
+})();
+</script>
+<script src="fx.js" data-effect="Text us button"></script>
+</body>
+</html>
