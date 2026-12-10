@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seasonal themes · Twin Citys effects</title>
-<meta name="description" content="A shop website that changes its own look by the date: Valentine's, Halloween and the holidays, with nobody logging in to switch it.">
+<meta name="description" content="A shop website that dresses itself for each holiday by the date: Valentine's, Ramadan and Eid, Easter, Halloween, Hanukkah and Christmas.">
 <link rel="canonical" href="https://twincitys.net/effects/seasons.html">
 <link rel="stylesheet" href="fx.css">
 <script data-goatcounter="https://twincitys.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -13,6 +13,9 @@
 :root { --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; --bg: #f4efe2; --ink: #1d2b27; --acc: #2f6f5e; --card: rgba(250,246,236,.95); --dim: #5c6a64; }
 [data-t="valentines"] { --bg: #ffe9ee; --ink: #4a1626; --acc: #d9547a; --card: rgba(255,244,246,.95); --dim: #86566a; }
 [data-t="halloween"] { --bg: #17131f; --ink: #f6ead8; --acc: #f08a2c; --card: rgba(24,19,32,.9); --dim: #b7a9c9; }
+[data-t="easter"] { --bg: #f1ecfa; --ink: #33284d; --acc: #8a6fd1; --card: rgba(250,247,255,.95); --dim: #6f6690; }
+[data-t="hanukkah"] { --bg: #0f1a3a; --ink: #f2f5ff; --acc: #8fb2ff; --card: rgba(14,24,52,.9); --dim: #a9b6d8; }
+[data-t="eid"] { --bg: #14173a; --ink: #f8f0dc; --acc: #e3b655; --card: rgba(18,21,52,.9); --dim: #b3afd0; }
 [data-t="holidays"] { --bg: #101a30; --ink: #f6efe0; --acc: #e2b04a; --card: rgba(15,24,44,.9); --dim: #a9b4cc; }
 html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); transition: background .6s; }
 .pic { position: fixed; inset: 0; overflow: hidden; }
@@ -25,11 +28,11 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spac
 .why { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font-size: 13px; line-height: 1.5; color: var(--dim); }
 .why b { color: var(--ink); font-weight: 600; }
 .btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; padding: 0 18px; border-radius: 999px; background: var(--acc); color: #fff; font: 600 14px/1 inherit; text-decoration: none; }
-[data-t="holidays"] .btn, [data-t="halloween"] .btn { color: #14110c; }
+[data-t="holidays"] .btn, [data-t="halloween"] .btn, [data-t="hanukkah"] .btn, [data-t="eid"] .btn { color: #14110c; }
 .strip { position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
 .strip div { display: flex; gap: 4px; max-width: calc(100% - 24px); padding: 6px; border-radius: 999px; background: var(--card); box-shadow: 0 12px 40px rgba(0,0,0,.3); overflow-x: auto; scrollbar-width: none; }
 .strip button { flex: none; min-width: 44px; min-height: 40px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: var(--dim); font: 600 12.5px/1 inherit; cursor: pointer; }
-.strip button[aria-pressed="true"] { background: var(--acc); color: #fff; } [data-t="holidays"] .strip button[aria-pressed="true"], [data-t="halloween"] .strip button[aria-pressed="true"] { color: #14110c; }
+.strip button[aria-pressed="true"] { background: var(--acc); color: #fff; } [data-t="holidays"] .strip button[aria-pressed="true"], [data-t="halloween"] .strip button[aria-pressed="true"], [data-t="hanukkah"] .strip button[aria-pressed="true"], [data-t="eid"] .strip button[aria-pressed="true"] { color: #14110c; }
 .strip button:focus-visible, .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .hint, .want { display: none; }
 @media (max-width: 760px) {
@@ -45,9 +48,12 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spac
 <a class="want" href="/start/?effect=Seasonal%20themes">Want this on your site? Get a free homepage concept →</a>
 
 <div class="pic" id="pic">
-  <img data-t="everyday" src="media/seasons/everyday.webp" alt="A flower shop on a sunny day with a green striped awning and bouquets in the window">
+  <img data-t="everyday" data-src="media/seasons/everyday.webp" alt="A flower shop on a sunny day with a green striped awning and bouquets in the window">
   <img data-t="valentines" data-src="media/seasons/valentines.webp" alt="The same shop dressed for Valentine's Day: pink awning, a string of hearts and red balloons">
   <img data-t="halloween" data-src="media/seasons/halloween.webp" alt="The same shop at dusk dressed for Halloween: glowing pumpkins, bats on the glass and orange lights">
+  <img data-t="eid" data-src="media/seasons/eid.webp" alt="The same shop at night dressed for Ramadan and Eid: glowing gold lanterns and a crescent moon on the door">
+  <img data-t="easter" data-src="media/seasons/easter.webp" alt="The same shop dressed for Easter: pastel awning, big painted eggs and a white bunny by the door">
+  <img data-t="hanukkah" data-src="media/seasons/hanukkah.webp" alt="The same shop at night dressed for Hanukkah: a lit menorah in the window, blue and white lights and a star on the door">
   <img data-t="holidays" data-src="media/seasons/holidays.webp" alt="The same shop at night dressed for the holidays: warm string lights, a wreath on the door and a small tree">
 </div>
 <div class="card" aria-live="polite">
@@ -57,31 +63,46 @@ h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spac
   <p class="why" id="why"></p>
   <a class="btn" href="/start/?effect=Seasonal%20themes">I want this on my site&nbsp;→</a>
 </div>
-<nav class="strip" aria-label="Try another time of year"><div id="strip"></div></nav>
+<nav class="strip" aria-label="Try another holiday"><div id="strip"></div></nav>
 
 <script>
 (function () {
   var T = {
-    everyday: ['Fresh flowers, cut this morning.', 'Walk in or text us before noon for same-day bouquets.', 'an ordinary week'],
-    valentines: ['Roses for the 14th.', 'Order by February 12 and we hold your bouquet at the counter.', 'the weeks before Valentine\'s Day'],
-    halloween: ['Spooky bouquets, all October.', 'Black dahlias, orange marigolds and one very serious pumpkin.', 'October'],
-    holidays: ['Wreaths and poinsettias are in.', 'Holiday centerpieces made to order through December 24.', 'the holidays']
+    everyday: ['Fresh flowers, cut this morning.', 'Walk in or text us before noon for same-day bouquets.', 'an ordinary day', ''],
+    valentines: ['Roses for the 14th.', 'Order by February 12 and we hold your bouquet at the counter.', 'Valentine\'s Day', 'Valentine\'s'],
+    eid: ['Ramadan Mubarak.', 'Flowers for the iftar table and Eid gift bouquets, ready before sunset.', 'Ramadan and Eid', 'Ramadan & Eid'],
+    easter: ['Easter lilies are here.', 'Tulips, lilies and table arrangements for Sunday brunch.', 'Easter', 'Easter'],
+    halloween: ['Spooky bouquets are back.', 'Black dahlias, orange marigolds and one very serious pumpkin.', 'Halloween', 'Halloween'],
+    hanukkah: ['Happy Hanukkah.', 'Blue and white arrangements for all eight nights.', 'Hanukkah', 'Hanukkah'],
+    holidays: ['Wreaths and poinsettias are in.', 'Christmas centerpieces made to order through December 24.', 'Christmas', 'Christmas']
   };
-  var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  // the whole trick: one small calendar decides the look
-  function themeFor(m, d) { if ((m === 0 && d >= 15) || (m === 1 && d <= 14)) return 'valentines'; if (m === 9) return 'halloween'; if ((m === 10 && d >= 25) || m === 11) return 'holidays'; return 'everyday'; }
+  var LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DAY = 864e5;
+  function parts(d, cal, month) { try { var o = {}; new Intl.DateTimeFormat('en-u-ca-' + cal, { month: month, day: 'numeric' }).formatToParts(d).forEach(function (p) { o[p.type] = p.value; }); return o; } catch (e) { return {}; } }
+  function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = (h + l - 7 * m + 114) % 31 + 1; return new Date(y, mo - 1, da, 12); }
+  // the whole trick: one small calendar decides the look. Holidays that move every year are worked out, not typed in.
+  function themeFor(d) {
+    var m = d.getMonth(), day = d.getDate(), i, h, es;
+    for (i = 0; i < 8; i++) { h = parts(new Date(+d - i * DAY), 'hebrew', 'long'); if (h.month === 'Kislev' && +h.day === 25) return 'hanukkah'; }
+    h = parts(d, 'islamic-umalqura', 'numeric'); if (+h.month === 9 || (+h.month === 10 && +h.day <= 3)) return 'eid';
+    es = (easter(d.getFullYear()) - d) / DAY; if (es > -1 && es <= 14) return 'easter';
+    if (m === 1 && day <= 14) return 'valentines'; if (m === 9 && day >= 15) return 'halloween'; if (m === 11 && day <= 25) return 'holidays'; return 'everyday';
+  }
   var root = document.documentElement, imgs = [].slice.call(document.querySelectorAll('#pic img')), strip = document.getElementById('strip'), now = new Date(), btns = [];
-  function show(m, d, isToday) {
-    var t = themeFor(m, d); root.setAttribute('data-t', t);
+  now = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  function show(d, isToday, key) {
+    var t = themeFor(d); root.setAttribute('data-t', t);
     imgs.forEach(function (im) { if (im.dataset.t === t && !im.getAttribute('src')) im.src = im.dataset.src; im.classList.toggle('on', im.dataset.t === t); });
     document.getElementById('head').textContent = T[t][0]; document.getElementById('offer').textContent = T[t][1];
-    document.getElementById('why').innerHTML = (isToday ? 'Today is <b>' + LONG[m] + ' ' + d + '</b>' : 'If today were <b>' + LONG[m] + ' ' + d + '</b>') + ', so the site dressed itself for <b>' + T[t][2] + '</b>. Nobody had to log in and change it.';
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', isToday ? b.dataset.m === 't' : +b.dataset.m === m); });
+    var when = '<b>' + LONG[d.getMonth()] + ' ' + d.getDate() + '</b>';
+    document.getElementById('why').innerHTML = t === 'everyday' ? 'Today is ' + when + ', no holiday, so the shop looks like itself. Tap a holiday below to see it change.' : (isToday ? 'Today is ' + when : 'On ' + when) + ' the site dresses itself for <b>' + T[t][2] + '</b>. Nobody logs in to change it, even for holidays that move every year.';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === key); });
   }
-  function add(label, m, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.m = m; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', fn); strip.appendChild(b); btns.push(b); }
-  add('Today', 't', function () { show(now.getMonth(), now.getDate(), true); });
-  M.forEach(function (name, m) { add(name, m, function () { show(m, m === 1 ? 10 : 20, false); }); });
-  show(now.getMonth(), now.getDate(), true);
+  function add(label, key, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.k = key; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', fn); strip.appendChild(b); btns.push(b); }
+  add('Today', 'today', function () { show(now, true, 'today'); });
+  // find the next time each holiday comes round, in calendar order from today
+  var seen = {}, i, d, t;
+  for (i = 1; i < 400; i++) { d = new Date(+now + i * DAY); t = themeFor(d); if (t !== 'everyday' && t !== themeFor(now) && !seen[t]) { seen[t] = 1; (function (t, d) { var mid = new Date(+d + 2 * DAY); if (themeFor(mid) !== t) mid = d; add(T[t][3], t, function () { show(mid, false, t); }); })(t, d); } }
+  show(now, true, 'today');
   setTimeout(function () { imgs.forEach(function (im) { if (!im.getAttribute('src')) im.src = im.dataset.src; }); }, 1500);
 })();
 </script>

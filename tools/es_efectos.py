@@ -52,7 +52,7 @@ TILES = {  # English name -> (Spanish name, Spanish line)
     'X-ray lens': ('Lente de rayos X', 'Pasa una lente por la pared y mira las tuberías y los cables que hay detrás.'),
     'Before and after': ('Antes y después', 'Arrastra una línea sobre el trabajo: lo viejo de un lado, lo terminado del otro.'),
     'Occasion finder': ('Buscador por ocasión', 'Tres toques eligen el pastel y dejan el pedido escrito como mensaje de texto.'),
-    'Seasonal themes': ('Temas de temporada', 'La página cambia sola según la fecha: San Valentín, Halloween, las fiestas.'),
+    'Seasonal themes': ('Temas de temporada', 'La página se viste sola para cada fiesta según la fecha, incluso las que cambian cada año.'),
     'Build your own': ('Ármalo a tu gusto', 'Apila las bolas, elige lo de arriba y el pedido se escribe solo.'),
     "Today's special": ('Especial del día', 'Un tablero de letras en tu página que cambias escribiendo una sola línea.'),
     'Order ticket form': ('Formulario de comanda', 'Un formulario que imprime cada respuesta en una comanda mientras escribes.'),
