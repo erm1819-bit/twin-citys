@@ -779,7 +779,7 @@ html.has-case { overflow: hidden; }
 .spot { background: var(--ivory); color: var(--black); padding: clamp(56px, 8vw, 104px) var(--gutter) clamp(48px, 7vw, 88px); text-align: center; }
 .spot__label { font-size: var(--t-label); font-weight: 500; letter-spacing: .4em; text-transform: uppercase; color: #6b665d; }
 .spot__h { display: inline-flex; align-items: center; margin: 0; padding-left: .32em; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: .32em; text-transform: uppercase; }
-.spot__grid { list-style: none; margin: clamp(40px, 6vw, 72px) auto 0; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 820px; gap: clamp(24px, 4vw, 56px) clamp(16px, 3vw, 40px); }
+.spot__grid { list-style: none; margin: clamp(40px, 6vw, 72px) auto 0; padding: 0; max-width: 1080px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1040px; gap: clamp(24px, 4vw, 56px) clamp(16px, 3vw, 40px); }
 .spot__logo { display: grid; place-items: center; height: 96px; color: var(--black); text-decoration: none; transition: transform .35s var(--ease); }
 .spot__logo:hover { transform: scale(1.08); text-decoration: none; }
 .lg-img { display: block; width: auto; height: auto; max-width: 100%; max-height: 66px; }
@@ -796,7 +796,7 @@ html.has-case { overflow: hidden; }
 .spot__logo--open:hover span { border-color: var(--black); color: var(--black); }
 .spot__note { margin: clamp(36px, 5vw, 56px) auto 0; max-width: 46ch; color: #57524a; font-size: 14px; }
 .spot__note a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 820px) { .spot__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .spot__logo { height: 80px; } }
+@media (max-width: 820px) { .spot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .spot__logo { height: 80px; } }
 @media (max-width: 420px) { .lg--vasca b { font-size: 21px; } .lg--lucerne b { font-size: 19px; letter-spacing: .2em; } .lg--marino b { font-size: 21px; } }
 
 .pill { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; transform-origin: 0 0; will-change: transform; visibility: hidden; transition: background-color .25s, color .25s, opacity .25s; }
@@ -1355,6 +1355,7 @@ html.has-case .pill.is-ready { opacity: 0; pointer-events: none; }
       <li><a class="spot__logo" href="#work" data-spot-case="la-vasca" aria-label="La Vasca Deli Miami"><img class="lg-img" src="logos/lavasca.webp" alt="La Vasca Deli" width="568" height="160"></a></li>
       <li><a class="spot__logo" href="#work" data-spot-case="lucerne" aria-label="Lucerne Bakery"><img class="lg-img" src="logos/lucerne.webp" alt="Lucerne Bakery" width="313" height="160"></a></li>
       <li><a class="spot__logo" href="#work" data-spot-case="marino" aria-label="Marino Plumbing"><img class="lg-img" src="logos/marino.webp" alt="Marino Plumbing" width="617" height="160"></a></li>
+      <li><a class="spot__logo" href="#work" data-spot-case="bouquets" aria-label="Bouquets by Snow"><img class="lg-img" src="logos/bouquets.webp" alt="Bouquets by Snow" width="381" height="160"></a></li>
     </ul>
     <p class="spot__note">Every logo here started with one free homepage.</p>
   </section>
