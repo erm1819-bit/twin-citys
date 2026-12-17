@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Nico Varela posters</title>
+<style>
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../../vendor/fonts/archivo-latin-standard-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-display:swap;font-weight:400 700;src:url(../../vendor/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2')}
+</style>
+</head>
+<body>
+<meta name="claude:search" content="Portfolio page for Nico Varela, a made-up poster designer in Little Haiti, Miami. A portrait turns to follow the cursor or finger while Miami location photos flash behind it, and nine event posters rise into a 3D spiral as you scroll; tap a poster to pull it forward. Practice build of a designer portfolio with a cursor-following portrait and a scroll-driven poster helix.">
+<style>
+/* Layout: paper-white studio wall. One framed "window" where the designer watches you, then one tall sticky stage where his nine posters wind into a helix. Everything else stays quiet. */
+:root{
+  color-scheme: light;
+  --paper:#F2F0EA; --ink:#15120F; --soft:#5B554D; --line:#D8D3C8;
+  --mango:#FF9A1F; --hibiscus:#EF2F72; --cobalt:#2438C8; --bay:#0C7C80; --sun:#FFD23F; --cream:#FBF4E4; --night:#101A4A;
+  --display:"Archivo","Arial Narrow",Arial,Helvetica,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;margin:0;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.tag{font-family:var(--display);font-stretch:110%;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.top b{font-family:var(--display);font-stretch:125%;font-weight:800;letter-spacing:.02em}
+.top nav{display:flex;gap:4px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(24px,4vw,48px) clamp(40px,6vw,80px)}
+.hero h1{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(64px,24cqw,230px);line-height:.8;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 .18em;text-wrap:balance}
+.hero .txt{container-type:inline-size}
+.hero h1 span{display:block;width:max-content}
+.hero h1 span+span{color:var(--hibiscus)}
+.lede{font-size:clamp(18px,1.6vw,22px);max-width:34ch;margin:0 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0;margin:0;list-style:none;color:var(--soft)}
+.facts li{min-width:0}
+.facts b{display:block;color:var(--ink);font-weight:600}
+.hint{margin:24px 0 0;display:flex;align-items:center;gap:10px;color:var(--soft)}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--hibiscus);flex:none}
+
+.stage{position:relative;aspect-ratio:5/7;width:100%;max-width:460px;justify-self:end;overflow:hidden;background:var(--bay);isolation:isolate;touch-action:pan-y}
+.stage .loc{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;opacity:0;transform:translate3d(var(--bx,0),var(--by,0),0)}
+.stage .loc.on{opacity:1}
+.stage .loc.flash{animation:flash .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes flash{from{scale:1.09;filter:brightness(1.35) saturate(1.2)}to{scale:1;filter:none}}
+.stage .man{position:absolute;left:0;right:0;bottom:-1px;transform:translate3d(var(--px,0),0,0)}
+.stage .man img{display:block;width:100%;height:auto;opacity:0;transition:opacity .11s linear}
+.stage .man img+img{position:absolute;inset:0}
+.stage .man img.on{opacity:1;z-index:2}
+.stage .man img.prev{opacity:1;z-index:1;transition:none}
+.place{position:absolute;left:12px;top:12px;z-index:3;background:var(--ink);color:var(--paper);padding:8px 12px;display:grid;gap:2px;max-width:calc(100% - 24px)}
+.place span{font-size:13px;font-variant-numeric:tabular-nums;opacity:.75}
+.count{position:absolute;right:12px;top:12px;z-index:3;background:var(--paper);color:var(--ink);padding:8px 10px;font-variant-numeric:tabular-nums}
+
+/* spiral */
+.spiral{position:relative;height:520vh;background:var(--ink);color:var(--paper)}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.shead{position:absolute;z-index:4;left:0;right:0;top:0;padding-block:clamp(16px,3vh,32px);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.shead h2{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.86;text-transform:uppercase;margin:0}
+.shead p{margin:6px 0 0;color:#B9B2A6;max-width:30ch}
+.now{text-align:right;min-width:0}
+.now b{display:block;white-space:nowrap;font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(32px,4.4vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.now span{color:#B9B2A6}
+.scene{position:absolute;inset:0;perspective:1200px;perspective-origin:50% 46%}
+.ring{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d}
+.poster{position:absolute;left:calc(var(--pw) / -2);top:calc(var(--pw) * -.75);width:var(--pw);aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.poster .face,.poster .back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.poster .face svg{display:block;width:100%;height:100%}
+.poster .back{transform:rotateY(180deg);background:#2B2622;display:grid;place-items:center;color:#4A433C}
+.poster .back span{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:calc(var(--pw) * .16);letter-spacing:.04em}
+.poster.pull{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s;z-index:5}
+.ring.focus .poster:not(.pull){pointer-events:none}
+.veil{display:none}
+.poster{transition:opacity .35s}
+.ring.focus .poster:not(.pull){opacity:.16}
+.card{position:absolute;z-index:6;left:0;right:0;bottom:0;padding-block:16px max(16px, env(safe-area-inset-bottom, 0px));background:var(--paper);color:var(--ink);transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.card.on{transform:none;visibility:visible}
+.card .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.card h3{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(30px,4vw,48px);line-height:.95;text-transform:uppercase;margin:0 0 4px}
+.card p{margin:0;color:var(--soft)}
+.card button{flex:none;min-width:44px;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:600 16px var(--body);cursor:pointer}
+.card button:hover{background:var(--hibiscus);border-color:var(--hibiscus)}
+.plist{display:none}
+svg text{font-family:var(--display)}
+.t9{font-weight:900;font-stretch:62%}
+.tm{font-weight:700;font-stretch:100%;letter-spacing:.08em}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(48px,8vw,112px)}
+.about h2{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(44px,6.4vw,92px);line-height:.88;text-transform:uppercase;margin:0;text-wrap:balance}
+.about p{max-width:60ch;margin:0 0 16px}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.spec dt{color:var(--soft)} .spec dd{margin:0;font-weight:500}
+.contact{background:var(--hibiscus);color:var(--ink)}
+.contact .wrap{padding-block:clamp(40px,6vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.contact h2{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(52px,9vw,132px);line-height:.84;text-transform:uppercase;margin:0}
+.mail{font-size:clamp(18px,2vw,24px);font-weight:600;user-select:all;overflow-wrap:anywhere}
+.contact p{margin:0 0 6px;max-width:36ch}
+footer .wrap{padding-block:18px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--soft);font-size:16px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start}
+  .stage{justify-self:stretch;max-width:none;order:2}
+  .hero{container-type:inline-size}
+  .hero .txt{display:contents;container-type:normal}
+  .hero h1{order:1;margin:0}
+  .hero .rest{order:3}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .shead p{display:none}
+  .top nav a{padding:0 8px}
+}
+
+/* reduced motion: still portrait, one place, posters in a plain grid */
+@media (prefers-reduced-motion:reduce){
+  .stage .man img,.stage .loc.flash{transition:none;animation:none}
+  .spiral{height:auto;padding-block:48px}
+  .sticky{position:static;height:auto;overflow:visible}
+  .shead{position:static;padding-block:0 28px}
+  .now,.veil,.card{display:none}
+  .scene{position:static;perspective:none}
+  .scene .ring{position:static;width:auto;height:auto;max-width:1240px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px;transform:none !important}
+  .poster{position:relative;left:auto;top:auto;width:100%;transform:none !important;cursor:default;margin-bottom:56px}
+  .poster .back{display:none}
+  .poster::after{content:attr(data-cap);position:absolute;left:0;right:0;top:100%;padding-top:8px;text-align:left;color:var(--paper);font:500 16px/1.3 var(--body)}
+  .hint{display:none}
+}
+</style>
+
+<header class="wrap top">
+  <b>NV</b>
+  <nav aria-label="Sections"><a href="#posters">Posters</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="wrap hero" id="hero">
+  <div class="txt">
+    <h1><span>Nico</span><span>Varela</span></h1>
+    <div class="rest">
+      <p class="lede">Posters for the nights, tournaments and parades Miami actually throws. Drawn and printed in Little Haiti.</p>
+      <ul class="facts">
+        <li><b>Graphic designer</b>Posters, flyers, event identity</li>
+        <li><b>Little Haiti, Miami</b>Studio on NE 59th Terrace</li>
+      </ul>
+      <p class="hint"><i></i><span id="hintText">Move your cursor. He follows it, and the city changes behind him.</span></p>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-label="Portrait of Nico Varela in front of Miami locations">
+    <img class="loc on" src="loc_haiti.jpg" alt="Painted mural wall in Little Haiti" width="1280" height="720">
+    <img class="loc" src="loc_ocho.jpg" alt="" width="1280" height="720">
+    <img class="loc" src="loc_beach.jpg" alt="" width="1280" height="720">
+    <img class="loc" src="loc_wynwood.jpg" alt="" width="1280" height="720">
+    <img class="loc" src="loc_bay.jpg" alt="" width="1280" height="720">
+    <div class="man" id="man">
+      <img class="on" data-d="c" src="p_c.webp" alt="Nico Varela, head and shoulders, in a plain off-white t-shirt" width="832" height="1098">
+      <img data-d="ul" src="p_ul.webp" alt="" width="832" height="1098"><img data-d="u" src="p_u.webp" alt="" width="832" height="1098"><img data-d="ur" src="p_ur.webp" alt="" width="832" height="1098">
+      <img data-d="l" src="p_l.webp" alt="" width="832" height="1098"><img data-d="r" src="p_r.webp" alt="" width="832" height="1098">
+      <img data-d="dl" src="p_dl.webp" alt="" width="832" height="1098"><img data-d="d" src="p_d.webp" alt="" width="832" height="1098"><img data-d="dr" src="p_dr.webp" alt="" width="832" height="1098">
+    </div>
+    <div class="place"><b class="tag" id="placeName">Little Haiti</b><span id="placeGeo">Mural wall · 25.825° N, 80.191° W</span></div>
+    <div class="count tag" id="placeCount">1 / 5</div>
+  </div>
+</section>
+
+<section class="spiral" id="posters" aria-label="Nine posters">
+  <div class="sticky" id="sticky">
+    <div class="wrap shead">
+      <div><h2>Nine posters</h2><p id="shint">Keep scrolling to wind them up. Tap one to pull it out.</p></div>
+      <div class="now" aria-live="polite"><b id="nowNum">01 / 09</b><span id="nowName">Jazz en el Patio</span></div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="ring" id="ring">
+
+<button class="poster" data-t="Jazz en el Patio" data-m="Patio Azul, Little Haiti · 2025 · two-colour risograph, 18 × 24 in" data-cap="Jazz en el Patio, 2025"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Jazz en el Patio"><rect width="400" height="600" fill="#2438C8"/><circle cx="270" cy="170" r="150" fill="#EF2F72"/><path d="M120 170a150 150 0 0 1 300 0z" fill="#FF9A1F"/><g fill="#15120F"><rect x="0" y="250" width="34" height="96"/><rect x="50" y="250" width="34" height="96"/><rect x="100" y="250" width="34" height="96"/><rect x="150" y="250" width="34" height="96"/></g><rect x="0" y="346" width="400" height="6" fill="#FBF4E4"/><text class="t9" x="20" y="496" font-size="170" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">JAZZ</text><text class="t9" x="20" y="548" font-size="50" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#FFD23F">EN EL PATIO</text><text class="tm" x="20" y="578" font-size="13" fill="#FBF4E4">FIRST FRIDAYS · 8 PM · PATIO AZUL · NE 59TH ST</text><text class="tm" x="20" y="34" font-size="13" fill="#FBF4E4">LITTLE HAITI · MIAMI</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Torneo de Dominó" data-m="Calle Ocho Domino Club · 2024 · screenprint, 18 × 24 in" data-cap="Torneo de Dominó, 2024"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Torneo de Dominó"><rect width="400" height="600" fill="#FBF4E4"/><g transform="rotate(-14 200 210)"><rect x="60" y="70" width="130" height="260" rx="14" fill="#15120F"/><rect x="72" y="198" width="106" height="4" fill="#FBF4E4"/><g fill="#FBF4E4"><circle cx="100" cy="105" r="11"/><circle cx="150" cy="105" r="11"/><circle cx="100" cy="135" r="11"/><circle cx="150" cy="135" r="11"/><circle cx="100" cy="165" r="11"/><circle cx="150" cy="165" r="11"/><circle cx="125" cy="265" r="11"/><circle cx="96" cy="232" r="11"/><circle cx="154" cy="298" r="11"/></g><rect x="205" y="110" width="130" height="260" rx="14" fill="#EF2F72"/><rect x="217" y="238" width="106" height="4" fill="#FBF4E4"/><g fill="#FBF4E4"><circle cx="270" cy="175" r="11"/><circle cx="242" cy="272" r="11"/><circle cx="298" cy="272" r="11"/><circle cx="242" cy="336" r="11"/><circle cx="298" cy="336" r="11"/><circle cx="270" cy="304" r="11"/></g></g><text class="tm" x="20" y="420" font-size="20" fill="#15120F">TORNEO DE</text><text class="t9" x="20" y="536" font-size="140" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#15120F">DOMINÓ</text><text class="tm" x="20" y="578" font-size="13" fill="#EF2F72">64 MESAS · SAT 14 MARCH · CALLE OCHO</text><text class="tm" x="20" y="34" font-size="13" fill="#15120F">DOUBLE NINE · BRING YOUR PARTNER</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Biscayne Boat Parade" data-m="Bayfront Neighbors Association · 2025 · two-colour risograph, 18 × 24 in" data-cap="Biscayne Boat Parade, 2025"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Biscayne Boat Parade"><rect width="400" height="600" fill="#0C7C80"/><circle cx="318" cy="252" r="54" fill="#FFD23F"/><path d="M70 392L150 232v160z" fill="#FBF4E4"/><path d="M160 392V200l96 192z" fill="#EF2F72"/><path d="M262 392l52-104v104z" fill="#FF9A1F"/><g fill="none" stroke-width="18" stroke-linecap="butt"><path d="M-20 420q35-26 70 0t70 0 70 0 70 0 70 0 70 0 70 0" stroke="#FBF4E4"/><path d="M-55 456q35-26 70 0t70 0 70 0 70 0 70 0 70 0 70 0" stroke="#2438C8"/><path d="M-20 492q35-26 70 0t70 0 70 0 70 0 70 0 70 0 70 0" stroke="#FBF4E4"/><path d="M-55 528q35-26 70 0t70 0 70 0 70 0 70 0 70 0 70 0" stroke="#2438C8"/></g><text class="t9" x="20" y="118" font-size="118" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">BOAT</text><text class="t9" x="20" y="196" font-size="76" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#FFD23F">PARADE</text><text class="tm" x="20" y="578" font-size="13" fill="#FBF4E4">BISCAYNE BAY · DEC 12 · LINES OFF AT SUNDOWN</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Mango Fest" data-m="Redland Growers Market · 2024 · screenprint, 18 × 24 in" data-cap="Mango Fest, 2024"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Mango Fest"><rect width="400" height="600" fill="#FF9A1F"/><ellipse cx="205" cy="230" rx="128" ry="168" transform="rotate(24 205 230)" fill="#EF2F72"/><ellipse cx="190" cy="250" rx="92" ry="128" transform="rotate(24 190 250)" fill="#FFD23F"/><path d="M262 78c40-52 96-50 122-36-22 44-74 66-122 36z" fill="#0C7C80"/><rect x="254" y="60" width="10" height="36" transform="rotate(20 259 78)" fill="#15120F"/><text class="t9" x="20" y="500" font-size="128" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#15120F">MANGO</text><text class="t9" x="20" y="552" font-size="52" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">FEST</text><text class="tm" x="186" y="534" font-size="13" fill="#15120F">JULY 18–19 · REDLAND</text><text class="tm" x="186" y="552" font-size="13" fill="#15120F">40 VARIETIES TO TASTE</text><text class="tm" x="20" y="34" font-size="13" fill="#15120F">HADEN · KENT · NAM DOC MAI</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Vinyl Swap" data-m="Sunday Crates · 2023 · one-colour screenprint on black, 18 × 24 in" data-cap="Vinyl Swap, 2023"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Vinyl Swap"><rect width="400" height="600" fill="#15120F"/><g fill="none" stroke="#FFD23F"><circle cx="300" cy="330" r="250" stroke-width="3"/><circle cx="300" cy="330" r="222" stroke-width="3"/><circle cx="300" cy="330" r="194" stroke-width="3"/><circle cx="300" cy="330" r="166" stroke-width="3"/><circle cx="300" cy="330" r="138" stroke-width="3"/><circle cx="300" cy="330" r="110" stroke-width="3"/></g><circle cx="300" cy="330" r="82" fill="#EF2F72"/><circle cx="300" cy="330" r="12" fill="#15120F"/><text class="t9" x="20" y="142" font-size="140" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">VINYL</text><text class="t9" x="20" y="232" font-size="96" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#FFD23F">SWAP</text><text class="tm" x="20" y="560" font-size="13" fill="#FBF4E4">SUNDAY CRATES · 11 AM TO 4 PM</text><text class="tm" x="20" y="578" font-size="13" fill="#FBF4E4">NW 2ND AVE · BRING A BOX, TAKE A BOX</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Liv, Libros, Books" data-m="Little Haiti Book Fair · 2025 · two-colour risograph, 18 × 24 in" data-cap="Liv, Libros, Books, 2025"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Liv, Libros, Books. Little Haiti Book Fair"><rect width="400" height="600" fill="#FBF4E4"/><g><rect x="20" y="330" width="46" height="210" fill="#2438C8"/><rect x="70" y="290" width="34" height="250" fill="#EF2F72"/><rect x="108" y="352" width="56" height="188" fill="#FF9A1F"/><rect x="168" y="310" width="28" height="230" fill="#15120F"/><rect x="200" y="340" width="50" height="200" fill="#0C7C80"/><rect x="254" y="300" width="38" height="240" fill="#FFD23F"/><rect x="296" y="330" width="44" height="210" fill="#EF2F72" transform="rotate(9 318 540)"/><rect x="20" y="540" width="360" height="6" fill="#15120F"/></g><g fill="#FBF4E4"><rect x="28" y="352" width="30" height="6"/><rect x="114" y="372" width="44" height="6"/><rect x="206" y="360" width="38" height="6"/></g><text class="t9" x="20" y="104" font-size="104" fill="#15120F">LIV</text><text class="t9" x="20" y="186" font-size="92" fill="#EF2F72">LIBROS</text><text class="t9" x="20" y="268" font-size="92" fill="#2438C8">BOOKS</text><text class="tm" x="20" y="578" font-size="13" fill="#15120F">LITTLE HAITI BOOK FAIR · NOV 7–8 · FREE</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Cafecito Run 5K" data-m="Ventanita Run Club · 2026 · two-colour risograph, 18 × 24 in" data-cap="Cafecito Run 5K, 2026"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Cafecito Run 5K"><rect width="400" height="600" fill="#EF2F72"/><text class="t9" x="14" y="330" font-size="400" textLength="372" lengthAdjust="spacingAndGlyphs" fill="#2438C8">5K</text><circle cx="304" cy="408" r="62" fill="#FBF4E4"/><circle cx="304" cy="408" r="44" fill="#5A2E12"/><path d="M362 392a22 22 0 0 1 0 34" fill="none" stroke="#FBF4E4" stroke-width="10"/><text class="t9" x="20" y="430" font-size="64" textLength="210" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">CAFECITO</text><text class="t9" x="20" y="500" font-size="80" textLength="150" lengthAdjust="spacingAndGlyphs" fill="#FFD23F">RUN</text><text class="tm" x="20" y="560" font-size="13" fill="#15120F">SUNRISE START · 6:30 AM</text><text class="tm" x="20" y="578" font-size="13" fill="#15120F">VENETIAN CAUSEWAY · COLADA AT THE FINISH</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Kompa Night" data-m="Sosyete Kompa · 2024 · screenprint, 18 × 24 in" data-cap="Kompa Night, 2024"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Kompa Night"><rect width="400" height="600" fill="#FFD23F"/><g fill="none" stroke-width="22" stroke-linejoin="miter"><path d="M-10 250l42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50" stroke="#15120F"/><path d="M-10 300l42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50" stroke="#EF2F72"/><path d="M-10 350l42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50" stroke="#2438C8"/><path d="M-10 400l42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50 42-50 42 50" stroke="#15120F"/></g><text class="t9" x="20" y="150" font-size="142" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#15120F">KOMPA</text><text class="t9" x="20" y="520" font-size="96" textLength="230" lengthAdjust="spacingAndGlyphs" fill="#EF2F72">NIGHT</text><text class="tm" x="264" y="500" font-size="13" fill="#15120F">LIVE BAND</text><text class="tm" x="264" y="518" font-size="13" fill="#15120F">SAT · 9 PM</text><text class="tm" x="20" y="578" font-size="13" fill="#15120F">NE 54TH ST · DANSE JISKA BAR LA FÈMEN</text></svg></span><span class="back"><span>NV</span></span></button>
+
+<button class="poster" data-t="Cine al Aire" data-m="Hurricane Season Film Series · 2026 · two-colour risograph, 18 × 24 in" data-cap="Cine al Aire, 2026"><span class="face"><svg viewBox="0 0 400 600" role="img" aria-label="Poster: Cine al Aire, Hurricane Season Film Series"><rect width="400" height="600" fill="#101A4A"/><g fill="none" stroke-linecap="butt" transform="translate(200 250)"><circle r="150" stroke="#FBF4E4" stroke-width="26" stroke-dasharray="330 142" transform="rotate(20)"/><circle r="112" stroke="#0C7C80" stroke-width="26" stroke-dasharray="250 102" transform="rotate(140)"/><circle r="74" stroke="#FBF4E4" stroke-width="26" stroke-dasharray="170 62" transform="rotate(250)"/><circle r="36" stroke="#EF2F72" stroke-width="22" stroke-dasharray="84 30" transform="rotate(30)"/></g><circle cx="200" cy="250" r="10" fill="#FFD23F"/><text class="t9" x="20" y="500" font-size="118" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#FBF4E4">CINE</text><text class="t9" x="20" y="552" font-size="52" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#FFD23F">AL AIRE</text><text class="tm" x="258" y="462" font-size="13" fill="#FBF4E4">JUNE TO</text><text class="tm" x="258" y="480" font-size="13" fill="#FBF4E4">NOVEMBER</text><text class="tm" x="258" y="498" font-size="13" fill="#FBF4E4">FREE</text><text class="tm" x="20" y="578" font-size="13" fill="#FBF4E4">HURRICANE SEASON FILM SERIES · LEGION PARK</text><text class="tm" x="20" y="34" font-size="13" fill="#FBF4E4">BRING A CHAIR · SHOWS AT DARK</text></svg></span><span class="back"><span>NV</span></span></button>
+
+      </div>
+    </div>
+    <div class="veil" id="veil"></div>
+    <div class="card" id="card" role="dialog" aria-label="Poster details">
+      <div class="wrap"><div><h3 id="cardT">Jazz en el Patio</h3><p id="cardM"></p></div><button type="button" id="cardX">Put it back</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about" id="about">
+  <h2>One desk, two inks, a lot of tape</h2>
+  <div>
+    <p>Nico grew up between Little Haiti and Hialeah and learned type from hand-painted botanica signs and domino club flyers. He works alone, starts every job with cut paper, and keeps most posters to two colours so a neighborhood group can afford the print run.</p>
+    <p>If your event has a date, a place and a reason, that is enough to start.</p>
+    <dl class="spec">
+      <dt>Format</dt><dd>18 × 24 in posters, plus the flyer and the square</dd>
+      <dt>Print</dt><dd>Risograph or screenprint, runs of 50 to 500</dd>
+      <dt>Turnaround</dt><dd>Two weeks from first sketch to wet ink</dd>
+      <dt>Languages</dt><dd>English, Español, Kreyòl</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Got a night coming up?</h2>
+    <div><p>Send the date, the place and who is playing.</p><span class="mail">hola@nicovarela.example</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Nico Varela, Little Haiti, Miami</span><span>Demo page. Made-up brand.</span></div></footer>
+
+<script>
+(function(){
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){ return document.getElementById(id); };
+  var clamp = function(v,a,b){ return v<a?a:v>b?b:v; };
+
+  /* fit the name to its column whatever font actually loaded */
+  var h1 = document.querySelector('.hero h1');
+  function fitName(){
+    h1.style.fontSize = '';
+    var box = h1.clientWidth, w = 0;
+    h1.querySelectorAll('span').forEach(function(sp){ w = Math.max(w, sp.offsetWidth); });
+    if (!w || !box) return;
+    var fs = parseFloat(getComputedStyle(h1).fontSize) * box / w;
+    h1.style.fontSize = Math.min(fs, 250).toFixed(1) + 'px';
+  }
+  fitName();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+  window.addEventListener('resize', fitName);
+
+  /* ---------- portrait follows pointer, places flash behind ---------- */
+  var stage = $('stage'), man = $('man');
+  var faces = {}; man.querySelectorAll('img').forEach(function(im){ faces[im.dataset.d] = im; });
+  var grid = [['ul','u','ur'],['l','c','r'],['dl','d','dr']];
+  var locs = stage.querySelectorAll('.loc');
+  var places = [
+    ['Little Haiti','Mural wall · 25.825° N, 80.191° W'],
+    ['Calle Ocho','Dusk, after rain · 25.766° N, 80.219° W'],
+    ['South Beach','Lifeguard tower · 25.782° N, 80.130° W'],
+    ['Wynwood','Warehouse row · 25.801° N, 80.199° W'],
+    ['Biscayne Bay','Sunrise · 25.780° N, 80.160° W']
+  ];
+  var cur = 'c', col = 1, row = 1, prevTimer = 0, locI = 0;
+
+  function show(d){
+    if (d === cur) return;
+    var a = faces[cur], b = faces[d];
+    Object.keys(faces).forEach(function(k){ faces[k].classList.remove('prev'); });
+    a.classList.remove('on'); a.classList.add('prev');
+    b.classList.add('on');
+    clearTimeout(prevTimer);
+    prevTimer = setTimeout(function(){ a.classList.remove('prev'); }, 140);
+    cur = d;
+  }
+  function nextPlace(){
+    locs[locI].classList.remove('on','flash');
+    locI = (locI + 1) % locs.length;
+    var el = locs[locI];
+    el.classList.add('on'); void el.offsetWidth; el.classList.add('flash');
+    $('placeName').textContent = places[locI][0];
+    $('placeGeo').textContent = places[locI][1];
+    $('placeCount').textContent = (locI + 1) + ' / ' + locs.length;
+  }
+  function cell(v, c){ /* hysteresis so the face does not chatter on a boundary */
+    var lo = c === 0 ? -0.42 : -0.56, hi = c === 2 ? 0.42 : 0.56;
+    return v < lo ? 0 : v > hi ? 2 : 1;
+  }
+  function look(x, y){
+    var r = stage.getBoundingClientRect();
+    var fx = r.left + r.width * 0.5, fy = r.top + r.height * 0.36;
+    var reach = clamp(r.width * 0.55, 150, 300);
+    var nx = (x - fx) / reach, ny = (y - fy) / (reach * 0.8);
+    col = cell(nx, col); row = cell(ny, row);
+    show(grid[row][col]);
+    stage.style.setProperty('--px', (clamp(nx,-1.5,1.5) * 5).toFixed(1) + 'px');
+    stage.style.setProperty('--bx', (clamp(nx,-1.5,1.5) * -7).toFixed(1) + 'px');
+    stage.style.setProperty('--by', (clamp(ny,-1.5,1.5) * -5).toFixed(1) + 'px');
+  }
+
+  if (!RM){
+    var lastX = null, lastY = null, travel = 0, lastInput = -1e9, STEP = 240;
+    function input(x, y){
+      lastInput = performance.now();
+      if (lastX !== null){ travel += Math.hypot(x - lastX, y - lastY); }
+      lastX = x; lastY = y;
+      if (travel > STEP){ travel = 0; nextPlace(); }
+      look(x, y);
+    }
+    window.addEventListener('pointermove', function(e){ if (e.pointerType !== 'touch') input(e.clientX, e.clientY); }, {passive:true});
+    var touch = function(e){ var t = e.touches[0]; if (t) input(t.clientX, t.clientY); };
+    window.addEventListener('touchstart', function(e){ lastX = null; touch(e); }, {passive:true});
+    window.addEventListener('touchmove', touch, {passive:true});
+    if (window.matchMedia('(hover: none)').matches) $('hintText').textContent = 'Drag a finger around. He follows it, and the city changes behind him.';
+
+    /* idle drift: when nobody is steering, he looks around on his own */
+    var t0 = performance.now(), lastPlace = t0, heroVisible = true;
+    new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(stage);
+    setInterval(function(){
+      var now = performance.now();
+      if (!heroVisible || document.hidden || now - lastInput < 2600) { lastPlace = now; return; }
+      var r = stage.getBoundingClientRect(), s = (now - t0) / 1000;
+      var reach = clamp(r.width * 0.55, 150, 300);
+      look(r.left + r.width * 0.5 + Math.sin(s * 0.55) * reach * 0.95, r.top + r.height * 0.36 + Math.sin(s * 0.83 + 1) * reach * 0.7);
+      if (now - lastPlace > 3600){ lastPlace = now; nextPlace(); }
+    }, 220);
+  }
+
+  /* ---------- nine posters wind into a helix on native scroll ---------- */
+  var sec = $('posters'), ring = $('ring'), scene = $('scene'), veil = $('veil'), card = $('card');
+  var posters = [].slice.call(ring.querySelectorAll('.poster'));
+  var N = posters.length, focus = -1, focusY = 0, S = {s:0, t:0, R:0, W:0}, ticking = false, lastIdx = -1;
+  if (RM){ return; }
+
+  function smooth(x){ x = clamp(x,0,1); return x*x*(3-2*x); }
+  function layout(){
+    var vw = scene.clientWidth, vh = scene.clientHeight;
+    var W = Math.round(Math.min(vw * 0.5, vh * 0.34, 290));
+    ring.style.setProperty('--pw', W + 'px');
+    S.W = W; S.R = W * 1.55; S.vw = vw; S.vh = vh;
+  }
+  function tf(i){
+    var s = S.s, d = i - S.t, W = S.W;
+    var rowGap = Math.min(W * 0.66, (S.vw - W - 32) / (N - 1));
+    var x = (1 - s) * (i - (N - 1) / 2) * rowGap;
+    var y = s * d * W * 0.5 + (1 - s) * S.vh * 0.07;
+    var a = s * d * 34;
+    return 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotateY(' + a.toFixed(2) + 'deg) translateZ(' + (S.R * s).toFixed(1) + 'px)';
+  }
+  function update(){
+    ticking = false;
+    var r = sec.getBoundingClientRect(), span = r.height - S.vh;
+    var p = clamp(-r.top / span, 0, 1);
+    /* the rise starts a little before the section pins, so it is already moving as it arrives */
+    var pre = clamp((S.vh - r.top) / S.vh, 0, 1);
+    S.s = smooth(clamp((pre - 0.75) / 0.25, 0, 1) * 0.25 + clamp(p / 0.14, 0, 1) * 0.75);
+    S.t = clamp((p - 0.14) / 0.8, 0, 1) * (N - 1);
+    ring.style.transform = 'translateZ(' + (-S.R * S.s).toFixed(1) + 'px) rotateX(' + (-5 * S.s).toFixed(2) + 'deg)';
+    for (var i = 0; i < N; i++){ if (i !== focus) posters[i].style.transform = tf(i); }
+    var idx = Math.round(S.t);
+    if (idx !== lastIdx){
+      lastIdx = idx;
+      $('nowNum').textContent = ('0' + (idx + 1)).slice(-2) + ' / 0' + N;
+      $('nowName').textContent = posters[idx].dataset.t;
+    }
+    if (focus >= 0 && Math.abs(window.scrollY - focusY) > 60) release();
+  }
+  function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+
+  function pull(i){
+    if (focus === i){ release(); return; }
+    if (focus >= 0) release();
+    focus = i; focusY = window.scrollY;
+    var p = posters[i];
+    p.classList.add('pull'); ring.classList.add('focus');
+    var lift = Math.min(S.vh * 0.1, 80);
+    /* undo the ring's push-back so the poster lands flat and close */
+    p.style.transform = 'translate3d(0,' + (-lift).toFixed(0) + 'px,0) rotateX(' + (5 * S.s).toFixed(2) + 'deg) translateZ(' + (S.R * S.s + 190).toFixed(0) + 'px)';
+    $('cardT').textContent = p.dataset.t; $('cardM').textContent = p.dataset.m;
+    veil.classList.add('on'); card.classList.add('on');
+  }
+  function release(){
+    if (focus < 0) return;
+    var i = focus, p = posters[i]; focus = -1;
+    p.style.transform = tf(i);
+    ring.classList.remove('focus'); veil.classList.remove('on'); card.classList.remove('on');
+    setTimeout(function(){ if (focus !== i) p.classList.remove('pull'); }, 560);
+  }
+  posters.forEach(function(p, i){ p.addEventListener('click', function(){ pull(i); }); });
+  scene.addEventListener('click', function(e){ if (focus >= 0 && !e.target.closest('.poster')) release(); });
+  $('cardX').addEventListener('click', release);
+  window.addEventListener('keydown', function(e){ if (e.key === 'Escape') release(); });
+
+  layout(); update();
+  window.addEventListener('scroll', req, {passive:true});
+  window.addEventListener('resize', function(){ layout(); req(); });
+})();
+</script>
+
+</body>
+</html>

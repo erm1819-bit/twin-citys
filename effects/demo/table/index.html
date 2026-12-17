@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Medianoche late counter</title>
+<style>
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../../vendor/fonts/archivo-latin-standard-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(../../vendor/fonts/figtree-latin-wght-normal.woff2) format('woff2')}
+</style>
+</head>
+<body>
+<meta name="claude:search" content="Menu page for Medianoche, a made-up late-night Cuban counter in Miami. Seven dishes sit on a turning round wooden table; drag the table, use the arrows or drag the hour knob to bring a dish to the front while the colours and light move from golden dusk to neon night to closing time. Interactive 3D lazy susan menu demo.">
+<style>
+/* Layout: one screen. Big dish name behind a turning table, one console at the bottom (dish card + hour rail). */
+:root {
+  color-scheme: dark;
+  --bg1: #ffc76e; --bg2: #e5743b;            /* room gradient, repainted by the hour */
+  --ink: #3a1306;                            /* all text and controls */
+  --accent: #b3261e;                         /* price, knob glow, neon */
+  --panel: rgba(229, 116, 59, .8);           /* console backing */
+  --blinds: .34; --neon: 0;
+  --display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
+  --foot: 41%; --cap: 30vh; --fit: .94;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--text); font-size: 16px; line-height: 1.4; color: var(--ink); -webkit-font-smoothing: antialiased;
+  background: #e5743b; background: radial-gradient(120% 85% at 50% 16%, var(--bg1) 0%, var(--bg2) 76%);
+  position: relative; user-select: none; -webkit-user-select: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* window blinds throw slats of late sun across the room; they fade once it is dark */
+.blinds { position: absolute; inset: -25%; pointer-events: none; opacity: var(--blinds);
+  background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(40, 10, 0, .55) 46px 74px);
+  filter: blur(9px); mix-blend-mode: multiply;
+  -webkit-mask: linear-gradient(100deg, #000 18%, transparent 62%); mask: linear-gradient(100deg, #000 18%, transparent 62%);
+  transform: rotate(-16deg) translateY(var(--slide, 0px)); }
+/* after dark the sign outside takes over */
+.neon { position: absolute; inset: 0; pointer-events: none; opacity: var(--neon);
+  background: radial-gradient(46% 30% at 50% 62%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 72%); }
+
+.stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; filter: saturate(1.1) contrast(1.06); }
+.stage.dragging { cursor: grabbing; }
+.stage.over { cursor: pointer; }
+
+.title { position: absolute; left: 0; right: 0; top: 0; height: var(--foot); pointer-events: none; overflow: hidden; }
+.title .row { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; white-space: nowrap;
+  font-family: var(--display); font-weight: 900; font-stretch: 62%; font-size: 120px; line-height: .82; letter-spacing: .005em; text-transform: uppercase; }
+.title .row span { display: inline-block; will-change: transform, opacity; }
+
+header { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-block: 14px; padding-left: var(--gl); padding-right: var(--gr); pointer-events: none; z-index: 4; }
+.brand { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 20px; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; }
+.brand i { width: 18px; height: 18px; border-radius: 50%; background: currentColor; position: relative; overflow: hidden; display: block;
+  box-shadow: 0 0 calc(var(--neon) * 14px) var(--accent); }
+.brand i::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: var(--bg1); transform: translateX(calc((1.1 - var(--moon, 0) * .7) * 100%)); }
+.where { font-size: 15px; font-weight: 500; text-align: right; }
+.kicker { position: absolute; left: 0; right: 0; top: 54px; display: flex; justify-content: center; align-items: baseline; gap: 10px; pointer-events: none; z-index: 4;
+  font-size: 17px; }
+.kicker b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* console: the dish at the front, then the night as a rail */
+.console { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 5;
+  width: min(560px, calc(100% - var(--gl) - var(--gr))); padding: 12px 12px 6px; border-radius: 22px;
+  background: var(--panel); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); display: grid; gap: 4px; }
+.dish { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 8px; row-gap: 4px; }
+.dish .head { display: flex; justify-content: center; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; text-align: center; }
+.dish h2 { font-family: var(--display); font-weight: 800; font-stretch: 100%; font-size: 21px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+.dish .price { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; padding: 1px 9px; border-radius: 999px;
+  background: var(--ink); color: var(--bg2); }
+.dish p { grid-column: 1 / -1; text-align: center; font-size: 16px; text-wrap: balance; min-height: 2.8em; padding-inline: 4px; }
+.arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 13%, transparent); transition: background .25s; }
+.arrow:hover { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.arrow svg { width: 18px; height: 18px; }
+
+.track { position: relative; height: 60px; margin-inline: 24px; cursor: grab; touch-action: none; --p: 0; border-radius: 12px; }
+.track.scrub { cursor: grabbing; }
+.track::before, .track .fill { content: ''; position: absolute; left: 0; top: 20px; height: 3px; border-radius: 3px; }
+.track::before { right: 0; background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.track .fill { width: calc(var(--p) * 100%); background: var(--ink); pointer-events: none; }
+.tick { position: absolute; top: 0; height: 60px; width: 44px; margin-left: -22px; display: grid; justify-items: center; align-content: end; padding-bottom: 4px;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ink) 66%, transparent); transition: color .3s; }
+.tick i { position: absolute; top: 17px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg2); border: 2px solid color-mix(in srgb, var(--ink) 60%, transparent); transition: transform .3s; }
+.tick.past i { background: var(--ink); border-color: var(--ink); }
+.tick.on { color: var(--ink); }
+.tick.on span { font-weight: 800; }
+.tick:hover i { transform: scale(1.5); }
+.knob { position: absolute; top: 21.5px; left: calc(var(--p) * 100%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--ink);
+  overflow: hidden; pointer-events: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--ink) 16%, transparent), 0 0 calc(10px + var(--neon) * 16px) var(--accent); }
+/* the knob is the sun at nine and a thin moon by three */
+.knob::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: var(--bg2); transform: translateX(calc((1.08 - var(--moon, 0) * .66) * 100%)); }
+.halo { position: absolute; top: 21.5px; left: calc(var(--p) * 100%); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--ink);
+  opacity: 0; pointer-events: none; animation: ring 2.8s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(.55); opacity: .55 } 100% { transform: scale(1.35); opacity: 0 } }
+
+.hint, .demo { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 15px; font-weight: 500; z-index: 4; max-width: 22ch;
+  color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.hint { left: var(--gl); }
+.demo { right: var(--gr); text-align: right; }
+.flat { position: absolute; left: 50%; top: 56%; width: min(70vw, 460px); transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .35)); }
+
+@media (max-width: 760px) {
+  :root { --foot: 33%; --cap: 17vh; }
+  .where { display: none; }
+  .kicker { top: 58px; font-size: 16px; }
+  .hint { display: none; }
+  .demo { bottom: auto; top: 12px; right: var(--gr); max-width: 17ch; font-size: 13px; line-height: 1.25; }
+  .console { padding: 10px 10px 4px; }
+  .dish h2 { font-size: 18px; }
+  .dish { column-gap: 6px; }
+  .track { margin-inline: 22px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --cap: 30vh; --foot: 50%; --fit: .5; }
+  .kicker { top: 14px; font-size: 16px; }
+  .where, .hint { display: none; }
+  .demo { bottom: auto; top: 12px; right: var(--gr); max-width: 17ch; font-size: 13px; line-height: 1.25; }
+  .console { left: auto; right: var(--gr); transform: none; width: min(350px, 46%); padding: 8px 10px 2px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .dish p { min-height: 0; }
+  .title .row { text-align: left; padding-left: var(--gl); }
+}
+@media (prefers-reduced-motion: reduce) { .halo { animation: none; } .tick i, .arrow, .tick { transition: none; } }
+</style>
+
+<div class="blinds" aria-hidden="true"></div>
+<div class="neon" aria-hidden="true"></div>
+<div class="title" aria-hidden="true"><div class="row" id="rowA"></div><div class="row" id="rowB"></div></div>
+<canvas class="stage" id="stage" aria-label="Round table with seven dishes. Drag sideways to turn it, or tap a dish to bring it to the front."></canvas>
+<img class="flat" id="flat" alt="" hidden>
+
+<header>
+  <div class="brand"><i aria-hidden="true"></i>Medianoche</div>
+  <div class="where">Late counter on Calle Ocho · 9 pm to 3 am</div>
+</header>
+<h1 class="sr">Medianoche late-night menu</h1>
+<div class="kicker"><b id="when">9:00 PM</b><span id="what">Doors open</span></div>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<p class="hint" id="hint">Drag the table or the hour to turn the night</p>
+<p class="demo">Demo page. Made-up brand. Sample prices.</p>
+
+<section class="console" aria-label="Dish at the front">
+  <div class="dish">
+    <button class="arrow" type="button" id="prev" aria-label="Earlier dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="head"><h2 id="name">Tostones con mojo</h2><span class="price" id="price">$7</span></div>
+    <button class="arrow" type="button" id="next" aria-label="Later dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p id="desc">Smashed green plantain, fried twice, with garlic mojo.</p>
+  </div>
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="Hour of the night" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="9 PM, Tostones con mojo">
+    <div class="fill"></div><div class="halo"></div><div class="knob"></div>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": { "three": "../../vendor/three.module.min.js" } }
+</script>
+<script type="module">
+// Sample menu for a made-up counter. Each dish owns an hour and the room's colours at that hour.
+const DISHES = [
+  { id: 'tostones', title: 'Tostones', name: 'Tostones con mojo', price: 7, hour: '9', time: '9:00 PM', label: 'Doors open',
+    desc: 'Smashed green plantain, fried twice, with garlic mojo.',
+    bg: ['#ffc76e', '#e5743b'], ink: '#3a1306', accent: '#b3261e', blinds: .36, neon: 0, sun: ['#ffd9a0', 3.0], amb: 1.25, tint: '#ffffff', w: 1.62, cy: .44 },
+  { id: 'croquetas', title: 'Croquetas', name: 'Croquetas de jamón', price: 6, hour: '10', time: '10:00 PM', label: 'Sun is down',
+    desc: 'Ham croquetas, crisp outside, creamy inside, with lime.',
+    bg: ['#ff9d7a', '#c2315e'], ink: '#33061a', accent: '#7a0f3c', blinds: .2, neon: .15, sun: ['#ffb48a', 2.5], amb: 1.1, tint: '#fff2ea', w: 1.62, cy: .44 },
+  { id: 'cubano', title: 'Cubano', name: 'El Cubano', price: 13, hour: '11', time: '11:00 PM', label: 'Neon is on',
+    desc: 'Roast pork, ham, Swiss, pickles and mustard, pressed hot.',
+    bg: ['#f0489a', '#4a1278'], ink: '#fff0f7', accent: '#3ff0e0', blinds: .06, neon: .75, sun: ['#ff9fd0', 2.0], amb: .85, tint: '#ffe9f3', w: 1.62, cy: .44 },
+  { id: 'medianoche', title: 'Medianoche', name: 'Medianoche', price: 12, hour: '12', time: '12:00 AM', label: 'Midnight',
+    desc: 'The Cubano’s midnight cousin, on sweet egg bread.',
+    bg: ['#3348d6', '#090b3d'], ink: '#e4f4ff', accent: '#ff4fa3', blinds: 0, neon: 1, sun: ['#aebcff', 1.8], amb: .7, tint: '#e9eeff', w: 1.62, cy: .44 },
+  { id: 'mojito', title: 'Mojito', name: 'Mojito de la casa', price: 11, hour: '1', time: '1:00 AM', label: 'Second round',
+    desc: 'White rum, lime, mint and cane sugar over crushed ice.',
+    bg: ['#12a394', '#04262f'], ink: '#eafff2', accent: '#d8ff5a', blinds: 0, neon: .9, sun: ['#a4f0df', 1.8], amb: .7, tint: '#eafff6', w: 1.05, cy: .2 },
+  { id: 'pastelito', title: 'Pastelito', name: 'Pastelitos', price: 5, hour: '2', time: '2:00 AM', label: 'Sweet tooth',
+    desc: 'Flaky pastry filled with guava and cream cheese.',
+    bg: ['#9434a6', '#1f0a31'], ink: '#ffe6f4', accent: '#ff86c2', blinds: 0, neon: .7, sun: ['#ffb6e6', 1.7], amb: .65, tint: '#ffeef8', w: 1.62, cy: .44 },
+  { id: 'cafecito', title: 'Cafecito', name: 'Cafecito', price: 2, hour: '3', time: '3:00 AM', label: 'Last call',
+    desc: 'Short, sweet Cuban espresso with espumita on top.',
+    bg: ['#6b4631', '#140c08'], ink: '#ffe9cc', accent: '#ffb14a', blinds: 0, neon: .25, sun: ['#ffc58a', 1.5], amb: .5, tint: '#ffe9d2', w: 1.2, cy: .3 },
+];
+const N = DISHES.length, STEP = Math.PI * 2 / N, R = 2.08, TOP = .11;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement.style;
+const wrapIdx = (i) => ((i % N) + N) % N;
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const rgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const mixRgb = (a, b, t) => rgb(a).map((v, k) => Math.round(lerp(v, rgb(b)[k], t)));
+const css = (c, a) => a === undefined ? `rgb(${c.join(',')})` : `rgba(${c.join(',')},${a})`;
+
+// ---------- one turn value drives everything
+let angle = 0, target = 0;                       // radians; angle / STEP = which hour is at the front
+const stepBy = (d) => { target = (Math.round(target / STEP) + d) * STEP; nudged(); };
+const goTo = (i) => { const cur = Math.round(target / STEP); let d = wrapIdx(i - wrapIdx(cur)); if (d > N / 2) d -= N; target = (cur + d) * STEP; nudged(); };
+let hintGone = false;
+const nudged = () => { if (!hintGone) { hintGone = true; $('hint').textContent = 'Tap a dish to bring it round'; } };
+$('prev').onclick = () => stepBy(-1);
+$('next').onclick = () => stepBy(1);
+
+// ---------- hour rail
+const track = $('track');
+DISHES.forEach((d, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tick'; b.tabIndex = -1; b.style.left = (i / (N - 1) * 100) + '%';
+  b.setAttribute('aria-label', `${d.time}, ${d.name}`); b.innerHTML = `<i></i><span>${d.hour}</span>`;
+  track.appendChild(b);
+});
+const ticks = [...track.querySelectorAll('.tick')];
+let scrub = null;
+const frac = (x) => { const r = track.getBoundingClientRect(); return clamp01((x - r.left) / r.width); };
+const scrubTo = (x, snap) => {
+  const lap = Math.floor(Math.round(target / STEP) / N) * N, pos = frac(x) * (N - 1);
+  target = (lap + (snap ? Math.round(pos) : pos)) * STEP;
+};
+track.addEventListener('pointerdown', (e) => { scrub = { x: e.clientX, moved: 0 }; try { track.setPointerCapture(e.pointerId); } catch (_) {} track.classList.add('scrub'); nudged(); });
+track.addEventListener('pointermove', (e) => { if (!scrub) return; scrub.moved = Math.max(scrub.moved, Math.abs(e.clientX - scrub.x)); if (scrub.moved > 3) scrubTo(e.clientX, false); });
+const endScrub = (e) => { if (!scrub) return; scrubTo(e.clientX, true); scrub = null; track.classList.remove('scrub'); };
+track.addEventListener('pointerup', endScrub); track.addEventListener('pointercancel', endScrub);
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || (e.key === 'ArrowUp' && document.activeElement === track)) { stepBy(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || (e.key === 'ArrowDown' && document.activeElement === track)) { stepBy(-1); e.preventDefault(); }
+  else if (e.key === 'Home' && document.activeElement === track) { goTo(0); e.preventDefault(); }
+  else if (e.key === 'End' && document.activeElement === track) { goTo(N - 1); e.preventDefault(); }
+});
+
+// ---------- big name: two rows cross over letter by letter as the table turns
+const rowA = $('rowA'), rowB = $('rowB');
+let shownA = -1, shownB = -1, lettersA = [], lettersB = [];
+const fitRow = (row) => {
+  row.style.fontSize = '120px';
+  const w = (row.lastChild.getBoundingClientRect().right - row.firstChild.getBoundingClientRect().left) || 1, capPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cap')) / 100 * innerHeight;
+  row.style.fontSize = Math.min(120 * (innerWidth * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fit')) || .94)) / w, capPx || 200).toFixed(1) + 'px';
+};
+const fill = (row, text) => { row.innerHTML = [...text].map((c) => `<span>${c}</span>`).join(''); fitRow(row); return [...row.children]; };
+function setTitle(f, force) {
+  const i0 = wrapIdx(Math.floor(f)), i1 = wrapIdx(i0 + 1), t = f - Math.floor(f);
+  if (i0 !== shownA || force) { lettersA = fill(rowA, DISHES[i0].title); shownA = i0; }
+  if (i1 !== shownB || force) { lettersB = fill(rowB, DISHES[i1].title); shownB = i1; }
+  const paint = (ls, leaving) => ls.forEach((s, j) => {
+    const p = reduce ? (t > .5 ? 1 : 0) : smooth((t - (j / ls.length) * .4) / .6), q = leaving ? p : 1 - p;
+    s.style.opacity = (1 - q).toFixed(3);
+    s.style.transform = q < .001 ? 'none' : `translateY(${((leaving ? -1 : 1) * q * 22).toFixed(1)}%) scaleY(${(1 - q * .3).toFixed(3)})`;
+    s.style.filter = q > .02 && !reduce ? `blur(${(q * 12).toFixed(1)}px)` : 'none';
+  });
+  paint(lettersA, true); paint(lettersB, false);
+}
+
+// ---------- colours, copy and light by the hour
+const light = { sun: [255, 217, 160], sunI: 3, amb: 1.25, tint: [255, 255, 255], neon: 0, accent: [179, 38, 30] };
+let lastFront = -1;
+function paintHour(f) {
+  const i0 = wrapIdx(Math.floor(f)), i1 = wrapIdx(i0 + 1), t = smooth(f - Math.floor(f)), A = DISHES[i0], B = DISHES[i1];
+  const bg1 = mixRgb(A.bg[0], B.bg[0], t), bg2 = mixRgb(A.bg[1], B.bg[1], t), ink = mixRgb(A.ink, B.ink, t), acc = mixRgb(A.accent, B.accent, t);
+  root.setProperty('--bg1', css(bg1)); root.setProperty('--bg2', css(bg2)); root.setProperty('--ink', css(ink)); root.setProperty('--accent', css(acc));
+  root.setProperty('--panel', css(bg2, .8));
+  root.setProperty('--blinds', lerp(A.blinds, B.blinds, t).toFixed(3)); root.setProperty('--neon', lerp(A.neon, B.neon, t).toFixed(3));
+  root.setProperty('--slide', (-f * 34).toFixed(1) + 'px');
+  light.sun = mixRgb(A.sun[0], B.sun[0], t); light.sunI = lerp(A.sun[1], B.sun[1], t); light.amb = lerp(A.amb, B.amb, t);
+  light.tint = mixRgb(A.tint, B.tint, t); light.neon = lerp(A.neon, B.neon, t); light.accent = acc; light.f = f;
+  // from the last hour back to the first, the knob runs home along the rail
+  const w = ((f % N) + N) % N, p = w <= N - 1 ? w / (N - 1) : 1 - smooth(w - (N - 1));
+  track.style.setProperty('--p', p.toFixed(4)); root.setProperty('--moon', p.toFixed(3));
+  const fi = wrapIdx(Math.round(f));
+  ticks.forEach((b, i) => { b.classList.toggle('past', i / (N - 1) <= p + .001); b.classList.toggle('on', i === fi); });
+  if (fi !== lastFront) {
+    lastFront = fi; const d = DISHES[fi];
+    $('when').textContent = d.time; $('what').textContent = d.label;
+    $('name').textContent = d.name; $('price').textContent = '$' + d.price; $('desc').textContent = d.desc;
+    $('live').textContent = `${d.time}. ${d.name}, ${d.price} dollars. ${d.desc}`;
+    track.setAttribute('aria-valuenow', fi); track.setAttribute('aria-valuetext', `${d.time}, ${d.name}`);
+    if (!gl) { $('flat').src = d.id + '.webp'; $('flat').alt = d.name; }
+  }
+}
+
+// ---------- the table (three.js, everything built in code)
+let gl = null, THREE = null;
+const stage = $('stage');
+try {
+  THREE = await import('three');
+  const renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  gl = build(renderer);
+} catch (err) {
+  console.warn('3D table unavailable, showing the flat menu', err);
+  stage.hidden = true; $('flat').hidden = false; $('hint').textContent = 'Use the arrows or the hour to move through the night';
+}
+
+function build(renderer) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(26, 1, .1, 100);
+  const hemi = new THREE.HemisphereLight(0xfff1e0, 0x3a2216, 1.2); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffd9a0, 3); sun.position.set(-4, 8, 3); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xfff2e0, 1.4); rim.position.set(2, 4, -7); scene.add(rim);
+  const sign = new THREE.PointLight(0xff4fa3, 0, 14, 1.6); sign.position.set(3.4, 1.6, -2.2); scene.add(sign);   // the neon outside the window
+  const sign2 = new THREE.PointLight(0xff4fa3, 0, 12, 1.6); sign2.position.set(-3.6, 1.2, 1.2); scene.add(sign2);
+
+  const table = new THREE.Group(); scene.add(table);
+  const texL = new THREE.TextureLoader();
+  const wood = texL.load('wood.jpg'); wood.colorSpace = THREE.SRGBColorSpace; wood.anisotropy = 8;
+  const woodMat = new THREE.MeshStandardMaterial({ map: wood, roughness: .56, metalness: 0, color: 0xcdb7a6 });
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0x7a3b22, roughness: .5 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0xd8d2c8, metalness: .75, roughness: .32 });
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.14, .22, 128), [edgeMat, woodMat, edgeMat]); table.add(top);
+  // diner-counter trim: a band of brushed steel round the edge
+  const band = new THREE.Mesh(new THREE.TorusGeometry(3.19, .045, 14, 180), steel); band.rotation.x = Math.PI / 2; band.position.y = TOP - .01; table.add(band);
+  // lazy-susan hub, turned on a lathe profile
+  const hubPts = [[0, .0], [.74, .0], [.76, .03], [.72, .07], [.3, .09], [.22, .12], [0, .12]].map(([x, y]) => new THREE.Vector2(x, y));
+  const hub = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 96), new THREE.MeshStandardMaterial({ color: 0x4a2112, roughness: .38 })); hub.position.y = TOP; table.add(hub);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(.2, .22, .05, 48), steel); cap.position.y = TOP + .135; table.add(cap);
+  // a ring of light under the lip that comes on with the sign
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xff4fa3, transparent: true, opacity: 0, depthWrite: false });
+  const underGlow = new THREE.Mesh(new THREE.TorusGeometry(3.02, .07, 10, 160), glowMat); underGlow.rotation.x = Math.PI / 2; underGlow.position.y = -.2; scene.add(underGlow);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.45, .5, 96), new THREE.MeshStandardMaterial({ color: 0x1a0d08, roughness: .85 })); base.position.y = -.37; scene.add(base);
+
+  // soft contact shadow: one radial gradient drawn on a canvas, laid flat under every plate
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d');
+  const grd = sx.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(14,4,1,.85)'); grd.addColorStop(.62, 'rgba(14,4,1,.7)'); grd.addColorStop(.84, 'rgba(14,4,1,.22)'); grd.addColorStop(1, 'rgba(18,6,2,0)');
+  sx.fillStyle = grd; sx.fillRect(0, 0, 128, 128);
+  const shadowMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false });
+  const shadowGeo = new THREE.PlaneGeometry(1, 1);
+
+  // dishes: photographed plates as camera-facing cutouts, anchored at the middle of the plate
+  const slots = DISHES.map((d, i) => {
+    const a = i * STEP, x = Math.sin(a) * R, z = Math.cos(a) * R;
+    const sh = new THREE.Mesh(shadowGeo, shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.set(x, TOP + .004, z); sh.scale.set(d.w * 1.42, d.w * 1.42, 1); sh.renderOrder = 1; table.add(sh);
+    const mat = new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, opacity: 0 });
+    const sp = new THREE.Sprite(mat); sp.center.set(.5, d.cy); sp.userData.dish = i; sp.visible = false;
+    const pivot = new THREE.Object3D(); pivot.position.set(x, TOP + .02, z); table.add(pivot);
+    scene.add(sp);
+    texL.load(d.id + '.webp', (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.needsUpdate = true; sp.userData.ratio = t.image.height / t.image.width; sp.visible = true; needs = true; });
+    return { sp, mat, pivot, sh, d, fade: 0 };
+  });
+
+  // layout: keep the whole table in frame on wide screens, let it run off the sides on a phone so the front plate stays big
+  let mobile = false;
+  const look = new THREE.Vector3();
+  function resize() {
+    const w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight; mobile = w < 760 && h >= w;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.fov = mobile ? 36 : 27;
+    const dist = mobile ? Math.min(19, Math.max(12.5, 6.9 / camera.aspect)) : Math.max(13.6, 22.2 / camera.aspect);
+    camera.position.set(0, dist * .515, dist * .857);              // about 31 degrees above the table, same as the photographs
+    const side = h < 520 && w > h;                                // phone on its side: table to the left, console to the right
+    look.set(0, mobile ? .2 : side ? .1 : -.32, 0);
+    if (side) camera.setViewOffset(w, h, w * .2, 0, w, h); else camera.clearViewOffset();
+    camera.lookAt(look); camera.updateProjectionMatrix();
+    if (shownA >= 0) { fitRow(rowA); fitRow(rowB); }
+    needs = true;
+  }
+  addEventListener('resize', resize);
+
+  // drag with inertia, snap to the nearest dish; a tap on a dish brings it round
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  const pick = (e) => {
+    const r = stage.getBoundingClientRect();
+    ptr.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(slots.map((s) => s.sp).filter((s) => s.visible), false)[0];
+    return hit ? hit.object.userData.dish : -1;
+  };
+  let drag = null;
+  const hoverable = matchMedia('(hover: hover)').matches;
+  stage.addEventListener('pointerdown', (e) => {
+    drag = { x0: e.clientX, x: e.clientX, t0: target, moved: 0, v: 0, at: performance.now() };
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {} stage.classList.add('dragging');
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) { if (hoverable) stage.classList.toggle('over', pick(e) >= 0); return; }
+    const k = (mobile ? 3.2 : 4.2) / Math.min(stage.clientWidth, 1400), now = performance.now();
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x0));
+    const v = (e.clientX - drag.x) * k / Math.max(now - drag.at, 8) * 1000; drag.v = lerp(drag.v, v, .5); drag.x = e.clientX; drag.at = now;
+    target = drag.t0 - (e.clientX - drag.x0) * k;
+  });
+  const endDrag = (e) => {
+    if (!drag) return; const d = drag; drag = null; stage.classList.remove('dragging');
+    if (d.moved < 6) { target = d.t0; const i = e.type === 'pointerup' ? pick(e) : -1; if (i >= 0) goTo(i); return; }
+    const coast = reduce || performance.now() - d.at > 120 ? 0 : Math.max(-2.2, Math.min(2.2, d.v * .22));
+    target = Math.round((target - coast) / STEP) * STEP; nudged();
+  };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+
+  const col = new THREE.Color(), v3 = new THREE.Vector3();
+  let needs = true;
+  function render() {
+    table.rotation.y = -angle; table.updateMatrixWorld(true);
+    const [sr, sg, sb] = light.sun; sun.color.setRGB(sr / 255, sg / 255, sb / 255, THREE.SRGBColorSpace); sun.intensity = light.sunI;
+    const sa = -(light.f || 0) * .3; sun.position.set(Math.sin(sa) * -5, 8, Math.cos(sa) * 4);
+    hemi.intensity = light.amb; rim.intensity = .5 + light.amb;
+    const [ar, ag, ab] = light.accent; col.setRGB(ar / 255, ag / 255, ab / 255, THREE.SRGBColorSpace);
+    sign.color.copy(col); sign2.color.copy(col); sign.intensity = light.neon * 20; sign2.intensity = light.neon * 14;
+    glowMat.color.copy(col); glowMat.opacity = light.neon * .9;
+    shadowMat.opacity = .55 + .3 * (1 - light.neon);
+    const [tr, tg, tb] = light.tint, dim = .8 + .2 * Math.min(1, light.amb);
+    slots.forEach((s, i) => {
+      s.pivot.getWorldPosition(v3); s.sp.position.copy(v3);
+      // the plate nearest the front leans in a little
+      let da = (i * STEP - angle) % (Math.PI * 2); if (da > Math.PI) da -= Math.PI * 2; if (da < -Math.PI) da += Math.PI * 2;
+      const front = smooth(1 - Math.abs(da) / STEP), back = v3.z < 0 ? Math.min(1, -v3.z / R) : 0;
+      const w = s.d.w * (1 + front * .16);
+      s.sp.scale.set(w, w * (s.sp.userData.ratio || .58), 1);
+      s.sp.renderOrder = 10 + Math.round((v3.z + 4) * 10);
+      s.mat.color.setRGB(tr / 255 * dim * (1 - back * .22), tg / 255 * dim * (1 - back * .22), tb / 255 * dim * (1 - back * .18), THREE.SRGBColorSpace);
+      s.mat.opacity = s.sp.visible ? 1 : 0;
+      s.sh.scale.setScalar(s.d.w * (s.d.w < 1.3 ? 1.1 : 1.42) * (1 + front * .16));
+    });
+    renderer.render(scene, camera);
+  }
+  resize();
+  return { render, resize, wake: () => { needs = true; }, get needs() { return needs; }, set needs(v) { needs = v; } };
+}
+
+// ---------- loop: the angle eases to its target, and styles are written only while something moves
+let last = performance.now(), lastF = NaN;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  const ease = reduce ? 1 : 1 - Math.exp(-dt * 6);
+  angle += (target - angle) * ease;
+  if (Math.abs(target - angle) < 2e-4) angle = target;
+  const f = angle / STEP;
+  if (f !== lastF) { setTitle(f); paintHour(f); lastF = f; if (gl) gl.needs = true; }
+  if (gl && gl.needs) { gl.needs = false; gl.render(); }
+  requestAnimationFrame(frame);
+}
+setTitle(0, true); paintHour(0);
+if (gl) gl.render();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitRow(rowA); fitRow(rowB); });
+if (!gl) addEventListener('resize', () => { fitRow(rowA); fitRow(rowB); });
+requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>

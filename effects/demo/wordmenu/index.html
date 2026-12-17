@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ventanita café menu</title>
+<style>
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+@font-face{font-family:'Anton';font-style:normal;font-display:swap;font-weight:400;src:url(../../vendor/fonts/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-display:swap;font-weight:100 1000;src:url(../../vendor/fonts/dm-sans-latin-wght-normal.woff2) format('woff2')}
+</style>
+</head>
+<body>
+<style>
+@property --bg{syntax:'<color>';inherits:true;initial-value:#f1e3cf}
+@property --ac{syntax:'<color>';inherits:true;initial-value:#6b3415}
+:root{--bg:#f1e3cf;--ac:#6b3415;--on:#fff6ea;--ink:#231509;--soft:rgba(35,21,9,.62);color-scheme:light;transition:--bg .7s ease,--ac .7s ease}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;overflow-x:hidden}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;padding-block:22px 0;font-weight:800;letter-spacing:.34em;font-size:14px;text-transform:uppercase}
+.stage{position:relative;height:min(64svh,620px);min-height:380px;display:grid;place-items:center;touch-action:pan-y;user-select:none;overflow:hidden}
+.word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:var(--gap,300px);font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:var(--fs,200px);line-height:1;color:var(--ac);letter-spacing:.01em;pointer-events:none;white-space:nowrap}
+.word span{display:inline-block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s}
+.word.out span{opacity:0;filter:blur(14px);transform:translateY(40px)}
+.word.out.fwd span{transform:translateX(-60px)}
+.word.out.back span{transform:translateX(60px)}
+.cup{position:relative;z-index:2;height:86%;aspect-ratio:3/4;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.cup.out{opacity:0}
+.cup.out.fwd{transform:translateX(-22vw) rotate(-10deg)}
+.cup.out.back{transform:translateX(22vw) rotate(10deg)}
+.cup svg,.cup canvas{position:absolute;inset:0;width:100%;height:100%}
+.cup canvas{pointer-events:none}
+#art img,.mini img{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);max-width:100%;max-height:92%;filter:drop-shadow(0 18px 22px rgba(35,21,9,.22))}
+.mini{position:relative}
+.arrow{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:2px solid var(--ac);background:var(--bg);color:var(--ac);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.arrow:hover{background:var(--ac);color:var(--on)}
+.arrow.l{left:max(16px,env(safe-area-inset-left,0px))}.arrow.r{right:max(16px,env(safe-area-inset-right,0px))}
+.info{max-width:560px;margin:0 auto;text-align:center;padding-block:6px 10px}
+.info h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;letter-spacing:.02em;margin:0;display:inline-flex;gap:12px;align-items:center;text-transform:uppercase}
+.pill{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:var(--ac);color:var(--on)}
+.info p{margin:10px 0 16px;color:var(--soft);line-height:1.5}
+.buy{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.price{font-weight:800;font-size:22px}
+.btn{font:800 16px "DM Sans",sans-serif;background:var(--ac);color:var(--on);border:0;border-radius:999px;padding:14px 26px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.btn:focus-visible,.arrow:focus-visible,.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-block:18px 34px}
+.tabs button{font:700 14px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:0;color:var(--soft);padding:10px 14px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tabs button i{width:9px;height:9px;border-radius:50%;background:currentColor;display:block}
+.tabs button[aria-selected=true]{color:var(--ink);background:rgba(35,21,9,.08)}
+dialog{border:0;border-radius:22px;padding:0;width:min(680px,calc(100vw - 24px));background:#fffaf2;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,12,5,.55)}
+.step{padding:24px}
+.step h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;margin:0 0 4px;text-transform:uppercase}
+.head{display:flex;gap:16px;align-items:center;background:var(--bg);margin:-24px -24px 18px;padding:18px 24px;border-radius:22px 22px 0 0}
+.head .mini{width:64px;height:84px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(35,21,9,.1);min-height:48px}
+.row input{width:22px;height:22px;accent-color:var(--ac)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.seg label{flex:1;min-width:70px;text-align:center;padding:10px 6px;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(35,21,9,.14);font-weight:700;font-size:15px;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg input:checked+span{color:var(--ac)}
+.seg label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ac)}
+.qty{display:flex;align-items:center;gap:14px;font-weight:800}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ac);background:transparent;color:var(--ac);font-size:20px;cursor:pointer}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:14px;display:block}
+.print{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}
+.stamp{display:inline-block;font-family:Anton,sans-serif;font-size:34px;color:#2e7d4f;border:4px solid #2e7d4f;border-radius:10px;padding:2px 14px;transform:rotate(-9deg);letter-spacing:.08em}
+.printer{position:relative;padding-top:268px}
+.slot{position:absolute;left:8%;right:8%;top:0;height:272px;overflow:hidden}
+.paper{position:absolute;left:6%;right:6%;bottom:0;background:#fff;color:#222;font-size:13px;line-height:1.5;padding:16px 14px 20px;transform:translateY(100%);transition:transform 3s linear;
+ -webkit-mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/14px 8px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/14px 8px repeat-x,linear-gradient(#000 0 0) 0 8px/100% calc(100% - 16px) no-repeat;
+ mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/14px 8px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/14px 8px repeat-x,linear-gradient(#000 0 0) 0 8px/100% calc(100% - 16px) no-repeat}
+.paper.up{transform:translateY(0)}
+.paper.torn{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(-14px) rotate(-5deg)}
+.paper b{display:block;text-align:center;font-family:Anton,sans-serif;font-size:20px;letter-spacing:.1em;font-weight:400}
+.paper .l{display:flex;justify-content:space-between;gap:8px}
+.paper .bar{height:30px;margin-top:8px;background:repeating-linear-gradient(90deg,#222 0 2px,#fff 2px 4px,#222 4px 7px,#fff 7px 9px)}
+.body{position:relative;background:#2b2622;border-radius:16px;padding:16px;color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.12)}
+.body::before{content:"";position:absolute;left:8%;right:8%;top:-5px;height:10px;background:#141210;border-radius:6px}
+.lcd{background:#0d2a17;color:#7dffa4;border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;min-height:62px;text-shadow:0 0 8px rgba(125,255,164,.7);letter-spacing:.06em}
+.cells{display:flex;gap:3px;margin-top:6px}.cells i{flex:1;height:8px;background:rgba(125,255,164,.18);border-radius:2px}.cells i.on{background:#7dffa4}
+.lights{display:flex;gap:14px;margin:12px 0;font-size:11px;font-weight:800;letter-spacing:.12em;color:#9a918a}
+.lights span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4a433d;margin-right:6px}
+.lights span.on::before{background:#ffb347;box-shadow:0 0 8px #ffb347}
+.lights span.blink::before{animation:bl .6s steps(2) infinite}
+.enter{width:100%;font:800 16px "DM Sans",sans-serif;letter-spacing:.14em;background:#f2792b;color:#fff;border:0;border-radius:12px;padding:16px;cursor:pointer;box-shadow:0 5px 0 #b3541a}
+.enter.wait{animation:pu 1.1s ease-in-out infinite}
+.enter:active{transform:translateY(3px);box-shadow:0 2px 0 #b3541a}
+@keyframes bl{50%{opacity:.2}}@keyframes pu{50%{filter:brightness(1.25)}}
+@media (max-width:760px){
+ .arrow{display:none}.stage{height:52svh}#art img{max-width:64%}.info h1{font-size:32px}
+ .print{grid-template-columns:1fr}.step{padding:18px}.head{margin:-18px -18px 14px;padding:14px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+
+<header class="wrap">Ventanita</header>
+<main>
+  <section class="stage" id="stage" aria-roledescription="carousel" aria-label="Drinks">
+    <div class="word" id="word" aria-hidden="true"><div id="wl"></div><div id="wr"></div></div>
+    <div class="cup" id="cup"><div id="art"></div><canvas id="fx"></canvas></div>
+    <button class="arrow l" id="prev" aria-label="Previous drink">&#8592;</button>
+    <button class="arrow r" id="next" aria-label="Next drink">&#8594;</button>
+  </section>
+  <section class="info wrap" aria-live="polite">
+    <h1><span id="name"></span><span class="pill" id="temp"></span></h1>
+    <p id="desc"></p>
+    <div class="buy"><span class="price" id="price"></span><button class="btn" id="open">Make it yours</button></div>
+  </section>
+  <div class="tabs wrap" role="tablist" id="tabs"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <form method="dialog" class="step" id="s1">
+    <div class="head"><div class="mini" id="mini"></div><div><h2 id="dh">Make it yours</h2><span id="dsub"></span></div></div>
+    <span class="k">Extras</span>
+    <label class="row"><span>Extra shot <small>+$0.75</small></span><input type="checkbox" data-x="0.75" data-n="Extra shot"></label>
+    <label class="row"><span>Leche evaporada <small>+$0.50</small></span><input type="checkbox" data-x="0.5" data-n="Leche evaporada"></label>
+    <label class="row"><span>Extra espumita <small>+$0.50</small></span><input type="checkbox" data-x="0.5" data-n="Extra espumita"></label>
+    <span class="k">Sweetness</span>
+    <div class="seg" id="sweet">
+      <label><input type="radio" name="sw" value="None"><span>None</span></label>
+      <label><input type="radio" name="sw" value="Light"><span>Light</span></label>
+      <label><input type="radio" name="sw" value="Cuban" checked><span>Cuban</span></label>
+      <label><input type="radio" name="sw" value="Extra"><span>Extra</span></label>
+    </div>
+    <div class="row" style="border:0"><span class="k" style="margin:0">Quantity</span>
+      <div class="qty"><button type="button" id="minus" aria-label="Fewer">&minus;</button><span id="q">1</span><button type="button" id="plus" aria-label="More">+</button></div></div>
+    <div class="foot"><button class="btn ghost" type="button" data-close>Back to the menu</button><button class="btn" type="button" id="review">Review order</button></div>
+  </form>
+  <div class="step" id="s2" hidden>
+    <h2>Your order</h2>
+    <div id="lines"></div>
+    <p class="note">Demo checkout. No payment is taken.</p>
+    <div class="foot"><button class="btn ghost" type="button" id="back">Back to extras</button><button class="btn" type="button" id="pay">Pay</button></div>
+  </div>
+  <div class="step" id="s3" hidden>
+    <div class="print">
+      <div><span class="stamp">PAID</span><h2 style="margin-top:16px">Order received</h2><p class="price" id="amt"></p>
+        <p class="note">Press ENTER to print your ticket, then again to tear it off.</p>
+        <button class="btn ghost" type="button" data-close style="margin-top:14px">Back to the menu</button></div>
+      <div class="printer">
+        <div class="slot"><div class="paper" id="paper"></div></div>
+        <div class="body">
+          <div class="lcd"><div id="lcd">PAID</div><div class="cells" id="cells"></div></div>
+          <div class="lights"><span id="lp">PRINT</span><span id="lt">TEAR</span><span id="ld">DONE</span></div>
+          <button class="enter wait" id="enter" type="button">ENTER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ART={
+ cafecito:'<img src="cafecito.webp" alt="A cafecito in a small white cup with espumita on top">',
+ cortadito:'<img src="cortadito.webp" alt="A cortadito in a small glass on a white saucer">',
+ guava:'<img src="guava.webp" alt="An iced guava batido in a tall glass with a striped straw">'
+};
+const DRINKS=[
+ {id:'cafecito',l:'CAFE',r:'CITO',name:'Cafecito',temp:'HOT',price:1.75,desc:'A short, sweet Cuban espresso whipped with its own espumita. Made to share at the window.',bg:'#f1e3cf',ac:'#6b3415',fx:'steam',sy:.42},
+ {id:'cortadito',l:'CORTA',r:'DITO',name:'Cortadito',temp:'HOT',price:2.75,desc:'Cuban espresso cut with steamed evaporated milk. Small glass, big afternoon.',bg:'#ead9c6',ac:'#8a4a22',fx:'steam',sy:.36},
+ {id:'guava',l:'GUA',r:'VA',name:'Batido de guava',temp:'ICED',price:5.5,desc:'Pink guava blended with cold milk and ice. Thick, tart and gone too fast.',bg:'#ffe1dc',ac:'#c2334a',fx:'beads'}
+];
+let cur=0,busy=false;
+const word=$('#word'),cup=$('#cup'),fx=$('#fx'),ctx=fx.getContext('2d');
+const money=n=>'$'+n.toFixed(2);
+function letters(el,t){el.innerHTML='';[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.transitionDelay=(i*40)+'ms';el.appendChild(s)})}
+function fit(){const st=$('#stage'),w=st.clientWidth,h=st.clientHeight,im=$('#art img'),iw=im&&im.offsetWidth?im.offsetWidth:h*.5,gap=Math.min(iw*.96,w*.52);word.style.setProperty('--fs','100px');word.style.setProperty('--gap','0px');const tw=$('#wl').offsetWidth+$('#wr').offsetWidth;const fs=Math.min(h*.62,(w*.97-gap)/tw*100);word.style.setProperty('--fs',fs+'px');word.style.setProperty('--gap',gap+'px')}
+function paint(){const d=DRINKS[cur];document.documentElement.style.setProperty('--bg',d.bg);document.documentElement.style.setProperty('--ac',d.ac);
+ letters($('#wl'),d.l);letters($('#wr'),d.r);$('#art').innerHTML=ART[d.id];$('#name').textContent=d.name;$('#temp').textContent=d.temp;$('#desc').textContent=d.desc;$('#price').textContent=money(d.price);
+ document.querySelectorAll('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===cur);b.tabIndex=i===cur?0:-1});const im=$('#art img');im.onload=()=>{fit();resetFx()};fit();resetFx()}
+function go(n,dir){if(busy||n===cur)return;busy=true;const c=dir>0?'fwd':'back';word.className='word out '+c;cup.className='cup out '+c;
+ setTimeout(()=>{cur=(n+DRINKS.length)%DRINKS.length;const o=dir>0?'back':'fwd';word.className='word out '+o;cup.className='cup out '+o;paint();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{word.className='word';cup.className='cup';setTimeout(()=>busy=false,reduce?0:450)}))},reduce?0:380)}
+DRINKS.forEach((d,i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML='<i></i>'+d.name;b.onclick=()=>go(i,i>cur?1:-1);$('#tabs').appendChild(b)});
+$('#prev').onclick=()=>go(cur-1,-1);$('#next').onclick=()=>go(cur+1,1);
+addEventListener('keydown',e=>{if($('#dlg').open)return;if(e.key==='ArrowLeft')go(cur-1,-1);if(e.key==='ArrowRight')go(cur+1,1)});
+let sx=null;$('#stage').addEventListener('pointerdown',e=>sx=e.clientX);
+$('#stage').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1),dx<0?1:-1)});
+
+/* live canvas: steam on hot drinks; on iced, lens beads and sliding drops masked to the photo */
+let P=[],B=[],W=0,H=0,raf=0,last=0,R=null,spawn=0;
+function size(){const r=cup.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;fx.width=W*d;fx.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ const im=$('#art img');R=null;if(im&&im.complete&&im.naturalWidth){R={im,x:im.offsetLeft-im.offsetWidth/2,y:im.offsetTop,w:im.offsetWidth,h:im.offsetHeight,k:im.naturalWidth/im.offsetWidth}}}
+function resetFx(){P=[];B=[];size();const d=DRINKS[cur];
+ if(d.fx==='beads'){if(R)for(let i=0;i<Math.round(R.w*.55);i++)B.push(bead());draw(0)}else if(reduce){for(let i=0;i<14;i++){const p=puff(d);p.a=Math.random()*.4;p.y-=Math.random()*H*.3;P.push(p)}draw(0)}}
+function puff(d){const cx=R?R.x+R.w*.44:W*.5,cy=R?R.y+R.h*.2:H*d.sy,sw=R?R.w:W;return{x:cx+(Math.random()-.5)*sw*.2,y:cy,r:sw*(.05+Math.random()*.05),a:0,life:0,max:2.6+Math.random()*1.8,ph:Math.random()*6.28,vx:(Math.random()-.5)*8}}
+function bead(big){const t=Math.random(),half=.43-.06*t;return{x:R.x+R.w*(.5+(Math.random()*2-1)*half),y:R.y+R.h*(.34+t*.58),r:big?4+Math.random()*2:1.2+Math.pow(Math.random(),2)*2.8,v:0,vx:0,wait:big?.8+Math.random()*2:0,big:!!big}}
+function lens(x,y,rx,ry){const m=2.3,k=R.k;
+ ctx.fillStyle='rgba(90,20,35,.2)';ctx.beginPath();ctx.ellipse(x+.4,y+ry*.25,rx*1.04,ry,0,0,6.3);ctx.fill();
+ ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,6.3);ctx.clip();ctx.translate(x,y);ctx.scale(1,-1);
+ ctx.drawImage(R.im,(x-R.x-rx*m)*k,(y-R.y-ry*m)*k,rx*2*m*k,ry*2*m*k,-rx,-ry,rx*2,ry*2);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,6.3);ctx.clip();
+ const g=ctx.createRadialGradient(x,y-ry*.25,0,x,y,Math.max(rx,ry)*1.05);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(.85,'rgba(60,10,25,.2)');g.addColorStop(1,'rgba(60,10,25,.45)');
+ ctx.fillStyle=g;ctx.fillRect(x-rx,y-ry,rx*2,ry*2);ctx.restore();
+ ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.ellipse(x-rx*.32,y-ry*.4,Math.max(.6,rx*.24),Math.max(.45,ry*.16),-.5,0,6.3);ctx.fill()}
+function draw(dt){ctx.clearRect(0,0,W,H);const d=DRINKS[cur];
+ if(d.fx==='steam'){
+  if(!reduce&&Math.random()<dt*9)P.push(puff(d));
+  for(const p of P){p.life+=dt;const t=p.life/p.max;p.y-=dt*H*.085;p.x+=(Math.sin(p.ph+p.life*1.7)*14+p.vx)*dt;p.r+=dt*W*.022;if(!reduce)p.a=Math.sin(Math.min(1,t)*Math.PI)*.42;
+   const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba(255,255,255,'+p.a+')');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fill()}
+  P=P.filter(p=>p.life<p.max);
+ }else if(R){
+  if(dt){spawn-=dt;if(spawn<=0&&B.filter(b=>b.big).length<5){spawn=1+Math.random()*1.6;const b=bead(true);b.y=R.y+R.h*(.34+Math.random()*.3);B.push(b)}}
+  const bottom=R.y+R.h*.93;
+  for(const b of B){if(!b.big||!dt)continue;
+   if(!b.v){b.wait-=dt;b.r+=dt*.3;if(b.wait<=0){b.v=30+Math.random()*60;b.vx=(Math.random()-.5)*.5*b.v;b.wait=.1+Math.random()*.35}}
+   else{b.wait-=dt;if(b.wait<=0){if(Math.random()<.3){b.v=0;b.wait=.2+Math.random()*.8}else{b.v=30+Math.random()*60;b.vx=(Math.random()-.5)*.5*b.v;b.wait=.1+Math.random()*.35}}
+    b.y+=b.v*dt;b.x+=b.vx*dt;for(const o of B)if(!o.big&&!o.dead&&Math.hypot(o.x-b.x,o.y-b.y)<b.r+o.r){o.dead=1;b.r=Math.min(8,b.r+o.r*.08)}
+    if(Math.random()<dt*5)B.push({x:b.x+(Math.random()-.5)*2,y:b.y-b.r*1.8,r:1.1+Math.random(),v:0,big:false});
+    if(b.y>bottom)b.dead=1}}
+  B=B.filter(b=>!b.dead);
+  if(dt&&B.length<R.w*.55&&Math.random()<dt*6)B.push(bead());
+  for(const b of B)lens(b.x,b.y,b.r,b.r*(b.big&&b.v?1.22:1.06));
+  ctx.globalCompositeOperation='destination-in';ctx.drawImage(R.im,R.x,R.y,R.w,R.h);ctx.globalCompositeOperation='source-over';
+ }}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);raf=requestAnimationFrame(loop)}
+function play(on){cancelAnimationFrame(raf);raf=0;if(on&&!reduce&&!document.hidden&&!$('#dlg').open){last=performance.now();raf=requestAnimationFrame(loop)}}
+document.addEventListener('visibilitychange',()=>play(true));addEventListener('resize',()=>{fit();resetFx()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+/* order flow */
+const dlg=$('#dlg');let qty=1,num=0;
+const steps=[$('#s1'),$('#s2'),$('#s3')];function step(i){steps.forEach((s,k)=>s.hidden=k!==i)}
+function total(){const d=DRINKS[cur];let x=0;document.querySelectorAll('[data-x]:checked').forEach(c=>x+=+c.dataset.x);return(d.price+x)*qty}
+function upd(){$('#q').textContent=qty;$('#review').textContent='Review order · '+money(total())}
+$('#open').onclick=()=>{const d=DRINKS[cur];qty=1;document.querySelectorAll('[data-x]').forEach(c=>c.checked=false);$('#mini').innerHTML=ART[d.id];$('#dsub').textContent=d.name+' · '+money(d.price);upd();step(0);dlg.showModal();play(false)};
+dlg.addEventListener('close',()=>play(true));dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+$('#s1').addEventListener('change',upd);$('#minus').onclick=()=>{qty=Math.max(1,qty-1);upd()};$('#plus').onclick=()=>{qty=Math.min(9,qty+1);upd()};
+function lines(){const d=DRINKS[cur],L=[[qty+' × '+d.name,money(d.price*qty)]];document.querySelectorAll('[data-x]:checked').forEach(c=>L.push(['+ '+c.dataset.n,money(c.dataset.x*qty)]));L.push(['Sweetness',document.querySelector('[name=sw]:checked').value]);return L}
+$('#review').onclick=()=>{$('#lines').innerHTML=lines().map(l=>'<div class="row"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>').join('')+'<div class="row" style="border:0"><b>Total</b><b class="price">'+money(total())+'</b></div>';step(1)};
+$('#back').onclick=()=>step(0);
+const paper=$('#paper'),lcd=$('#lcd'),cells=$('#cells'),enter=$('#enter');let pstate=0;
+$('#pay').onclick=()=>{num=Math.floor(100+Math.random()*900);$('#amt').textContent=money(total());
+ paper.className='paper';paper.innerHTML='<b>VENTANITA</b><div style="text-align:center">Café cubano · Demo payment</div><div class="l"><span>Order</span><span>#'+num+'</span></div><div class="l"><span>'+new Date().toLocaleDateString()+'</span><span>'+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</span></div><hr>'+lines().map(l=>'<div class="l"><span>'+l[0]+'</span><span>'+l[1]+'</span></div>').join('')+'<div class="l"><b style="font-family:inherit;font-size:14px;font-weight:800">TOTAL</b><span><strong>'+money(total())+'</strong></span></div><div class="bar"></div><div style="text-align:center;margin-top:6px">Gracias, nos vemos en la ventanita</div>';
+ cells.innerHTML='<i></i>'.repeat(12);lcd.textContent='PAID  '+money(total());['#lp','#lt','#ld'].forEach(s=>$(s).className='');enter.className='enter wait';pstate=0;step(2);
+ if(reduce){paper.classList.add('up');lcd.textContent='DONE / THANKS';$('#ld').className='on';enter.className='enter';pstate=3}};
+enter.onclick=()=>{if(pstate===0){pstate=1;enter.className='enter';$('#lp').className='on';lcd.textContent='PRINTING';paper.classList.add('up');let i=0;const c=[...cells.children];const iv=setInterval(()=>{if(i<12)c[i++].classList.add('on');else{clearInterval(iv);pstate=2;lcd.textContent='READY / TEAR HERE';$('#lp').className='';$('#lt').className='on blink';enter.className='enter wait'}},250)}
+ else if(pstate===2){pstate=3;paper.classList.add('torn');$('#lt').className='';$('#ld').className='on';lcd.textContent='DONE / THANKS';enter.className='enter'}};
+paint();play(true);
+</script>
+
+</body>
+</html>
